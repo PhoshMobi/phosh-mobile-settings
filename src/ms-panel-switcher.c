@@ -79,6 +79,9 @@ populate_sidebar (MsPanelSwitcher *self)
   AdwSidebarSection *section = NULL;
 
   for (i = 0; i < n; i++) {
+    AdwSidebarItem *item;
+    GdkTexture *icon;
+
     page = g_list_model_get_item (self->pages, i);
 
     if (!section || adw_view_stack_page_get_starts_section (page)) {
@@ -90,6 +93,11 @@ populate_sidebar (MsPanelSwitcher *self)
     }
 
     add_item (self, section, page, i);
+
+    item = g_hash_table_lookup (self->items, page);
+    icon = g_object_get_data (G_OBJECT (page), "ms-tweaks-icon");
+    if (item && icon)
+      adw_sidebar_item_set_icon_paintable (item, GDK_PAINTABLE (icon));
   }
 
   if (section)
