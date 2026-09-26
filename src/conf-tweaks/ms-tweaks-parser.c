@@ -31,6 +31,8 @@
 #define CONF_TWEAKS_DEFAULT_WEIGHT 50
 
 #define CONF_TWEAKS_DEFAULT_NAME NULL
+/* NULL means fallback icon. */
+#define CONF_TWEAKS_DEFAULT_ICON NULL
 #define CONF_TWEAKS_DEFAULT_TYPE MS_TWEAKS_TYPE_UNKNOWN
 #define CONF_TWEAKS_DEFAULT_GTYPE MS_TWEAKS_GTYPE_UNKNOWN
 #define CONF_TWEAKS_DEFAULT_STYPE MS_TWEAKS_STYPE_UNKNOWN
@@ -62,6 +64,7 @@ typedef enum {
 
   MS_TWEAKS_STATE_PAGE,               /* Page entry. */
   MS_TWEAKS_STATE_PAGE_NAME,          /* Page name. */
+  MS_TWEAKS_STATE_PAGE_ICON,          /* Page icon. */
   MS_TWEAKS_STATE_PAGE_WEIGHT,        /* Page weight. */
 
   MS_TWEAKS_STATE_SECTION,            /* Section entry. */
@@ -117,6 +120,7 @@ static const char *ms_tweaks_state[] = {
 
   [MS_TWEAKS_STATE_PAGE] = "PAGE",
   [MS_TWEAKS_STATE_PAGE_NAME] = "PAGE_NAME",
+  [MS_TWEAKS_STATE_PAGE_ICON] = "PAGE_ICON",
   [MS_TWEAKS_STATE_PAGE_WEIGHT] = "PAGE_WEIGHT",
 
   [MS_TWEAKS_STATE_SETTING] = "SETTING",
@@ -243,6 +247,7 @@ ms_tweaks_page_copy (const MsTweaksPage *page)
   new_page->weight = page->weight;
   new_page->name = g_strdup (page->name);
   new_page->name_i18n = g_strdup (page->name_i18n);
+  new_page->icon = g_strdup (page->icon);
   if (page->section_table)
     new_page->section_table = g_hash_table_ref (page->section_table);
 
@@ -291,6 +296,7 @@ ms_tweaks_page_free (MsTweaksPage *page)
 {
   g_free (page->name);
   g_free (page->name_i18n);
+  g_free (page->icon);
 
   g_clear_pointer (&page->section_table, g_hash_table_unref);
 
@@ -535,12 +541,17 @@ merge_sections (MsTweaksSection *into, const MsTweaksSection *from)
  * values in `from`.
  */
 static void
-merge_pages (MsTweaksPage *into, const MsTweaksPage *from)
+merge_pages (MsTweaksPage *into, MsTweaksPage *from)
 {
   gpointer section_to_insert_name = NULL, section_to_insert = NULL;
   GHashTableIter iter;
 
   merge_weights (&into->weight, from->weight);
+
+  if (into->icon == CONF_TWEAKS_DEFAULT_ICON)
+    into->icon = g_steal_pointer (&from->icon);
+  else
+    g_clear_pointer (&from->icon, g_free);
 
   /* Merge sections. */
   g_hash_table_iter_init (&iter, from->section_table);
@@ -740,6 +751,8 @@ consume_event (MsTweaksParser *self, const yaml_event_t *event, GError **error)
 
       if (strcmp (prop_name, "name") == 0)
         self->state = MS_TWEAKS_STATE_PAGE_NAME;
+      else if (strcmp (prop_name, "icon") == 0)
+        self->state = MS_TWEAKS_STATE_PAGE_ICON;
       else if (strcmp (prop_name, "weight") == 0)
         self->state = MS_TWEAKS_STATE_PAGE_WEIGHT;
       else if (strcmp (prop_name, "sections") == 0)
@@ -833,6 +846,20 @@ consume_event (MsTweaksParser *self, const yaml_event_t *event, GError **error)
                             self->current_page);
       self->current_page_inserted = TRUE;
 
+      self->state = MS_TWEAKS_STATE_PAGE;
+      break;
+    default:
+      report_error (self->state, event, error);
+      remove_current_page (self);
+      return FALSE;
+    }
+    break;
+  case MS_TWEAKS_STATE_PAGE_ICON:
+    switch (event->type) {
+    case YAML_SCALAR_EVENT:
+      g_assert (self->current_page);
+
+      g_set_str (&self->current_page->icon, (char *) event->data.scalar.value);
       self->state = MS_TWEAKS_STATE_PAGE;
       break;
     default:

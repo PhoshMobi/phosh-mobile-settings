@@ -111,6 +111,7 @@ typedef struct {
 typedef struct {
   int weight;
   char *name;
+  char *icon;
   GHashTable *section_table; /* key: char *, value: MsTweaksSection * */
 
   /* i18n properties. */
