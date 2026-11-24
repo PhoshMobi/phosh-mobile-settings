@@ -204,11 +204,15 @@ on_drag_begin (MsPluginRow *self, GdkDrag *drag)
 {
   MsPluginRow *plugin_row;
   GtkWidget *drag_icon;
+  const char *title;
 
   self->drag_widget = GTK_LIST_BOX (gtk_list_box_new ());
 
+  title = adw_preferences_row_get_title (ADW_PREFERENCES_ROW (self));
+
   plugin_row = g_object_new (MS_TYPE_PLUGIN_ROW,
                              "plugin-name", self->name,
+                             "title", title,
                              "subtitle", self->subtitle,
                              "enabled", self->enabled,
                              "filename", self->filename,
