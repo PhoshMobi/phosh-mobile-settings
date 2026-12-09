@@ -2,9 +2,7 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <template class="MsOverviewPanel" parent="MsPanel">
-    <child>
-      <object class="AdwToastOverlay" id="toast_overlay">
-        <property name="child">
+    <property name="content">
           <object class="GtkScrolledWindow">
             <child>
               <object class="AdwPreferencesPage">
@@ -119,8 +117,6 @@
               </object> <!-- AdwPreferencesPage -->
             </child>
           </object> <!-- GtkScrolledWindow -->
-        </property>
-      </object>
-    </child>
+    </property>
   </template>
 </interface>
