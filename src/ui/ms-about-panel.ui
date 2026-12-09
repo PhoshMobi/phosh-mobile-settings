@@ -2,7 +2,10 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <template class="MsAboutPanel" parent="MsPanel">
+
     <child>
+      <object class="AdwBottomSheet" id="sensitive_sheet">
+    <property name="content">
       <object class="GtkScrolledWindow">
         <child>
           <object class="GtkBox">
@@ -52,6 +55,16 @@
                     <child>
                       <object class="AdwActionRow" id="device_row">
                         <property name="title" translatable="yes">Hardware Model</property>
+                        <property name="activatable-widget">sensitive_info_button</property>
+                        <child>
+                          <object class="GtkButton" id="sensitive_info_button">
+                            <property name="icon-name">right-large-symbolic</property>
+                            <signal name="clicked" handler="on_sensitive_info_clicked" swapped="yes"/>
+                            <style>
+                              <class name="flat"/>
+                            </style>
+                          </object>
+                        </child>
                         <style>
                           <class name="property"/>
                         </style>
@@ -84,6 +97,48 @@
             </child>
           </object>
         </child>
+      </object>
+    </property>
+    <property name="sheet">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar"/>
+        </child>
+        <property name="content">
+          <object class="AdwPreferencesPage">
+            <child>
+              <object class="AdwPreferencesGroup">
+                <child>
+                  <object class="AdwActionRow" id="serial_number_row">
+                    <property name="title" translatable="yes">Serial Number</property>
+                    <child type="suffix">
+                      <object class="GtkButton">
+                        <property name="icon-name">edit-copy-symbolic</property>
+                        <property name="valign">center</property>
+                        <property name="action-name">panel.clipboard-copy</property>
+                        <binding name="action-target">
+                          <closure type="GVariant" function="subtitle_to_action_target">
+                            <lookup name="subtitle">serial_number_row</lookup>
+                          </closure>
+                        </binding>
+                        <property name="tooltip-text" translatable="yes">Copy serial number</property>
+                        <style>
+                          <class name="suggested-action"/>
+                        </style>
+                      </object>
+                    </child>
+                    <style>
+                      <class name="property"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>>
+
       </object>
     </child>
   </template>
