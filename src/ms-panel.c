@@ -1,10 +1,13 @@
 /*
  * Copyright (C) 2025 The Phosh Developers
+ *               2026 Phosh.mobi e.V.
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * Author: Rudra Pratap Singh <rudrasingh900@gmail.com>
  */
+
+#define G_LOG_DOMAIN "ms-panel"
 
 #include "ms-panel.h"
 #include "ms-util.h"
