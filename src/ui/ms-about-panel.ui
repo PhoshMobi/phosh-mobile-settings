@@ -2,8 +2,7 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <template class="MsAboutPanel" parent="MsPanel">
-
-    <child>
+    <property name="content">
       <object class="AdwBottomSheet" id="sensitive_sheet">
     <property name="content">
       <object class="GtkScrolledWindow">
@@ -140,6 +139,6 @@
     </property>>
 
       </object>
-    </child>
+    </property>>
   </template>
 </interface>
