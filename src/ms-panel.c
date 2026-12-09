@@ -35,6 +35,18 @@ G_DEFINE_TYPE_WITH_PRIVATE (MsPanel, ms_panel, ADW_TYPE_BIN)
 
 
 static void
+on_clipboard_copy_action_activated (GtkWidget *widget, const char *action_name, GVariant *target)
+{
+  GdkClipboard *clipboard =  gdk_display_get_clipboard (gdk_display_get_default());
+  const char *text = g_variant_get_string (target, NULL);
+
+  g_debug ("Copying '%s' to clipboard", text);
+
+  gdk_clipboard_set_text (clipboard, text);
+}
+
+
+static void
 ms_panel_set_property (GObject      *object,
                        guint         property_id,
                        const GValue *value,
@@ -95,6 +107,7 @@ static void
 ms_panel_class_init (MsPanelClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
+  GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
   object_class->set_property = ms_panel_set_property;
   object_class->get_property = ms_panel_get_property;
@@ -120,6 +133,11 @@ ms_panel_class_init (MsPanelClass *klass)
                           G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
 
   g_object_class_install_properties (object_class, PROP_LAST_PROP, props);
+
+  gtk_widget_class_install_action (widget_class,
+                                   "panel.clipboard-copy",
+                                   "s",
+                                   on_clipboard_copy_action_activated);
 }
 
 
