@@ -30,24 +30,24 @@
 #define BACKGROUND_KEY_PICTURE_OPTIONS "picture-options"
 
 struct _MsOverviewPanel {
-  MsPanel                  parent;
+  MsPanel              parent;
 
-  GSettings               *settings;
-  GSettings               *background_settings;
+  GSettings           *settings;
+  GSettings           *background_settings;
 
   /* Favorites */
-  AdwPreferencesGroup     *arrange_favs;
-  GtkFlowBox              *fbox;
-  GListStore              *apps;
-  GtkWidget               *reset_btn;
+  AdwPreferencesGroup *arrange_favs;
+  GtkFlowBox          *fbox;
+  GListStore          *apps;
+  GtkWidget           *reset_btn;
   /* App filtering */
-  AdwSwitchRow            *afm_switch_row;
+  AdwSwitchRow        *afm_switch_row;
   /* Wallpaper */
-  AdwSwitchRow            *wallpaper_switch;
+  AdwSwitchRow        *wallpaper_switch;
 
-  AdwToastOverlay         *toast_overlay;
+  AdwToastOverlay     *toast_overlay;
 
-  MsHiddenAppsDialog      *hidden_apps_dialog;
+  MsHiddenAppsDialog  *hidden_apps_dialog;
 };
 
 G_DEFINE_TYPE (MsOverviewPanel, ms_overview_panel, MS_TYPE_PANEL)
@@ -392,7 +392,7 @@ ms_overview_panel_handle_options (MsPanel *panel, GVariant *params)
   dialog = g_variant_get_string (child, NULL);
 
   if (g_strcmp0 (dialog, "hidden-apps") == 0) {
-    g_debug("Opening hidden-apps dialog…");
+    g_debug ("Opening hidden-apps dialog…");
 
     gtk_widget_activate_action (GTK_WIDGET (self), "overview-panel.hidden-apps", NULL);
     return TRUE;
