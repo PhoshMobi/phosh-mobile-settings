@@ -30,24 +30,22 @@
 #define BACKGROUND_KEY_PICTURE_OPTIONS "picture-options"
 
 struct _MsOverviewPanel {
-  MsPanel                  parent;
+  MsPanel              parent;
 
-  GSettings               *settings;
-  GSettings               *background_settings;
+  GSettings           *settings;
+  GSettings           *background_settings;
 
   /* Favorites */
-  AdwPreferencesGroup     *arrange_favs;
-  GtkFlowBox              *fbox;
-  GListStore              *apps;
-  GtkWidget               *reset_btn;
+  AdwPreferencesGroup *arrange_favs;
+  GtkFlowBox          *fbox;
+  GListStore          *apps;
+  GtkWidget           *reset_btn;
   /* App filtering */
-  AdwSwitchRow            *afm_switch_row;
+  AdwSwitchRow        *afm_switch_row;
   /* Wallpaper */
-  AdwSwitchRow            *wallpaper_switch;
+  AdwSwitchRow        *wallpaper_switch;
 
-  AdwToastOverlay         *toast_overlay;
-
-  MsHiddenAppsDialog      *hidden_apps_dialog;
+  MsHiddenAppsDialog  *hidden_apps_dialog;
 };
 
 G_DEFINE_TYPE (MsOverviewPanel, ms_overview_panel, MS_TYPE_PANEL)
@@ -57,13 +55,12 @@ static void
 on_hidden_apps_done (MsOverviewPanel *self, guint n_items)
 {
   g_autofree char *msg = NULL;
-  AdwToast *toast;
 
   msg = g_strdup_printf (ngettext ("%u App Made Visible Again",
                                    "%u Apps Made Visible Again", n_items),
                          n_items);
-  toast = adw_toast_new (msg);
-  adw_toast_overlay_add_toast (self->toast_overlay, toast);
+
+  ms_panel_add_toast (MS_PANEL (self), adw_toast_new (msg));
 
   g_clear_pointer ((AdwDialog**)(&self->hidden_apps_dialog), adw_dialog_close);
   return;
@@ -362,7 +359,7 @@ on_select_wallpaper_ready (GObject *source, GAsyncResult *result, gpointer user_
     AdwToast *toast;
 
     toast = adw_toast_new (_("Failed to set wallpaper for overview"));
-    adw_toast_overlay_add_toast (self->toast_overlay, toast);
+    ms_panel_add_toast (MS_PANEL (self), toast);
     return;
   }
 }
@@ -392,7 +389,7 @@ ms_overview_panel_handle_options (MsPanel *panel, GVariant *params)
   dialog = g_variant_get_string (child, NULL);
 
   if (g_strcmp0 (dialog, "hidden-apps") == 0) {
-    g_debug("Opening hidden-apps dialog…");
+    g_debug ("Opening hidden-apps dialog…");
 
     gtk_widget_activate_action (GTK_WIDGET (self), "overview-panel.hidden-apps", NULL);
     return TRUE;
@@ -436,7 +433,6 @@ ms_overview_panel_class_init (MsOverviewPanelClass *klass)
   gtk_widget_class_bind_template_child (widget_class, MsOverviewPanel, arrange_favs);
   gtk_widget_class_bind_template_child (widget_class, MsOverviewPanel, fbox);
   gtk_widget_class_bind_template_child (widget_class, MsOverviewPanel, reset_btn);
-  gtk_widget_class_bind_template_child (widget_class, MsOverviewPanel, toast_overlay);
   gtk_widget_class_bind_template_child (widget_class, MsOverviewPanel, wallpaper_switch);
 
   gtk_widget_class_bind_template_callback (widget_class, afm_switch_row_cb);

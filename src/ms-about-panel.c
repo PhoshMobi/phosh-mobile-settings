@@ -12,14 +12,21 @@
 
 #include "gmobile.h"
 
-struct _MsAboutPanel {
-  MsPanel       parent;
+#define SERIAL_NUMBER_DT_FILE "/sys/firmware/devicetree/base/serial-number"
+#define KERNEL_CMDLINE_FILE "/proc/cmdline"
+#define ANDROID_SERIAL_PARAM "androidboot.serialno="
 
-  AdwActionRow *device_row;
-  AdwActionRow *image_row;
-  AdwActionRow *os_row;
-  AdwActionRow *version_row;
-  GtkPicture   *logo;
+struct _MsAboutPanel {
+  MsPanel         parent;
+
+  AdwBottomSheet *sensitive_sheet;
+  AdwActionRow   *device_row;
+  AdwActionRow   *image_row;
+  AdwActionRow   *os_row;
+  AdwActionRow   *version_row;
+  AdwActionRow   *serial_number_row;
+  GtkButton      *sensitive_info_button;
+  GtkPicture     *logo;
 };
 
 G_DEFINE_TYPE (MsAboutPanel, ms_about_panel, MS_TYPE_PANEL)
@@ -85,10 +92,65 @@ ms_about_panel_get_device_info (void)
 }
 
 
+static char *
+ms_about_panel_get_serial_number (void)
+{
+  g_autoptr (GError) err = NULL;
+  g_auto (GStrv) parts = NULL;
+  gboolean success;
+  char *contents;
+
+  /* Try serial from /sys/firmware/ first */
+  success = g_file_get_contents (SERIAL_NUMBER_DT_FILE, &contents, NULL, &err);
+  if (success)
+    return contents;
+
+  if (!success)
+    g_debug ("Can't get serial number from " SERIAL_NUMBER_DT_FILE ": %s", err->message);
+  g_clear_error (&err);
+
+  /* Android kernel command line for non u-boot devices */
+  success = g_file_get_contents (KERNEL_CMDLINE_FILE, &contents, NULL, &err);
+  if (!success) {
+    g_warning ("Can't read " KERNEL_CMDLINE_FILE ": %s", err->message);
+    return NULL;
+  }
+
+  parts = g_strsplit (contents, " ", -1);
+  for (guint i = 0; parts[i]; i++) {
+    if (g_str_has_prefix (parts[i], ANDROID_SERIAL_PARAM)) {
+      g_autofree char *serial = g_strdup (parts[i] + strlen (ANDROID_SERIAL_PARAM));
+
+      if (!gm_str_is_null_or_empty (serial))
+        return g_steal_pointer (&serial);
+      else
+        break;
+    }
+  }
+
+  /* No sensible serial found */
+  return NULL;
+}
+
+
 static void
 on_donate_clicked (MsAboutPanel *self)
 {
   g_app_info_launch_default_for_uri ("https://ev.phosh.mobi/donate/", NULL, NULL);
+}
+
+
+static void
+on_sensitive_info_clicked (MsAboutPanel *self)
+{
+  adw_bottom_sheet_set_open (self->sensitive_sheet, TRUE);
+}
+
+
+static GVariant *
+subtitle_to_action_target (gpointer unused, const char *subtitle)
+{
+  return g_variant_new_string (subtitle);
 }
 
 
@@ -102,11 +164,16 @@ ms_about_panel_class_init (MsAboutPanelClass *klass)
 
   gtk_widget_class_bind_template_child (widget_class, MsAboutPanel, device_row);
   gtk_widget_class_bind_template_child (widget_class, MsAboutPanel, image_row);
-  gtk_widget_class_bind_template_child (widget_class, MsAboutPanel, os_row);
-  gtk_widget_class_bind_template_child (widget_class, MsAboutPanel, version_row);
   gtk_widget_class_bind_template_child (widget_class, MsAboutPanel, logo);
+  gtk_widget_class_bind_template_child (widget_class, MsAboutPanel, os_row);
+  gtk_widget_class_bind_template_child (widget_class, MsAboutPanel, sensitive_info_button);
+  gtk_widget_class_bind_template_child (widget_class, MsAboutPanel, sensitive_sheet);
+  gtk_widget_class_bind_template_child (widget_class, MsAboutPanel, serial_number_row);
+  gtk_widget_class_bind_template_child (widget_class, MsAboutPanel, version_row);
 
   gtk_widget_class_bind_template_callback (widget_class, on_donate_clicked);
+  gtk_widget_class_bind_template_callback (widget_class, on_sensitive_info_clicked);
+  gtk_widget_class_bind_template_callback (widget_class, subtitle_to_action_target);
 }
 
 
@@ -133,8 +200,17 @@ ms_about_panel_init (MsAboutPanel *self)
     gtk_widget_set_visible (GTK_WIDGET (self->image_row), FALSE);
 
   device_info = ms_about_panel_get_device_info ();
-  if (device_info)
+  if (device_info) {
+    g_autofree char *serial_number = NULL;
+
     adw_action_row_set_subtitle (self->device_row, device_info);
-  else
+
+    serial_number = ms_about_panel_get_serial_number ();
+    if (serial_number)
+      adw_action_row_set_subtitle (self->serial_number_row, serial_number);
+    else
+      gtk_widget_set_visible (GTK_WIDGET (self->sensitive_info_button), FALSE);
+  } else {
     gtk_widget_set_visible (GTK_WIDGET (self->device_row), FALSE);
+  }
 }
