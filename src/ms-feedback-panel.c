@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2022 Purism SPC
- *               2023-2025 Phosh.mobi e.V.
+ *               2023-2026 Phosh.mobi e.V.
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
@@ -10,11 +10,13 @@
 #define G_LOG_DOMAIN "ms-feedback-panel"
 
 #include "mobile-settings-config.h"
+
 #include "ms-enums.h"
 #include "ms-audio-devices.h"
 #include "ms-audio-device-row.h"
 #include "ms-enum-types.h"
 #include "ms-feedback-row.h"
+#include "ms-panel.h"
 #include "ms-sound-row.h"
 #include "ms-feedback-panel.h"
 #include "ms-util.h"
@@ -99,7 +101,6 @@ struct _MsFeedbackPanel {
   GSoundContext             *sound_context;
   GCancellable              *sound_cancel;
 
-  AdwToastOverlay           *toast_overlay;
   AdwToast                  *toast;
 
   AdwComboRow               *notificationssettings_row;
@@ -150,7 +151,7 @@ display_toast_message (MsFeedbackPanel *self, const char *msg)
 {
   self->toast = adw_toast_new (msg);
   adw_toast_set_timeout (self->toast, 3);
-  adw_toast_overlay_add_toast (self->toast_overlay, g_object_ref (self->toast));
+  ms_panel_add_toast (MS_PANEL (self), g_object_ref (self->toast));
 }
 
 
@@ -379,7 +380,7 @@ play_sound_activated  (GtkWidget *widget,  const char* action_name, GVariant *pa
 
   title = g_strdup_printf (_("Playing %s"), basename);
   adw_toast_set_title (self->toast, title);
-  adw_toast_overlay_add_toast (self->toast_overlay, g_object_ref (self->toast));
+  ms_panel_add_toast (MS_PANEL (self), g_object_ref (self->toast));
 
   self->sound_cancel = g_cancellable_new ();
   gsound_context_play_full (self->sound_context,
@@ -966,7 +967,6 @@ ms_feedback_panel_class_init (MsFeedbackPanelClass *klass)
   gtk_widget_class_bind_template_child (widget_class, MsFeedbackPanel, volume_slider_mute_btn);
   gtk_widget_class_bind_template_child (widget_class, MsFeedbackPanel, sounds_listbox);
   gtk_widget_class_bind_template_child (widget_class, MsFeedbackPanel, quick_silent_switch);
-  gtk_widget_class_bind_template_child (widget_class, MsFeedbackPanel, toast_overlay);
   gtk_widget_class_bind_template_callback (widget_class, item_feedback_profile_name);
 
   gtk_widget_class_bind_template_child (widget_class, MsFeedbackPanel, notificationssettings_row);
