@@ -2,9 +2,7 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <template class="MsUpdatesPanel" parent="MsPanel">
-    <property name="child">
-      <object class="AdwToastOverlay" id="toast_overlay">
-        <property name="child">
+    <property name="content">
           <object class="GtkBox">
             <property name="orientation">vertical</property>
             <child>
@@ -159,8 +157,6 @@
               </object>
             </child>
           </object>
-        </property>
-      </object>
     </property>
   </template>
 </interface>
