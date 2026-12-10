@@ -83,7 +83,6 @@ struct _MsOskPanel {
   GSettings           *a11y_settings;
   GtkWidget           *osk_enable_switch;
   GtkWidget           *osk_layout_prefs;
-  AdwToastOverlay     *toast_overlay;
 
   GSettings           *phosh_settings;
   GtkWidget           *long_press_combo;
@@ -560,7 +559,7 @@ on_reset_terminal_shortcuts_activated (GtkWidget  *widget,
   adw_toast_set_button_label (toast, C_("undo shortcuts", "_Undo"));
   adw_toast_set_action_name (toast, "osk-panel.undo-reset-terminal-shortcuts");
 
-  adw_toast_overlay_add_toast (self->toast_overlay, toast);
+  ms_panel_add_toast (MS_PANEL (self), toast);
 }
 
 
@@ -597,7 +596,6 @@ ms_osk_panel_class_init (MsOskPanelClass *klass)
   gtk_widget_class_bind_template_child (widget_class, MsOskPanel, key_indicator_switch);
   gtk_widget_class_bind_template_child (widget_class, MsOskPanel, osk_enable_switch);
   gtk_widget_class_bind_template_child (widget_class, MsOskPanel, osk_layout_prefs);
-  gtk_widget_class_bind_template_child (widget_class, MsOskPanel, toast_overlay);
   gtk_widget_class_bind_template_callback (widget_class, on_key_indicator_switch_activate_changed);
 
   /* OSK handling */
