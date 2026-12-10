@@ -28,7 +28,6 @@ struct _MsUpdatesPanel {
   GtkProgressBar      *fetch_progress;
   AdwStatusPage       *install_page;
   GtkProgressBar      *install_progress;
-  AdwToastOverlay     *toast_overlay;
   GtkSvg              *download_svg;
   /* Features page */
   AdwViewStackPage    *features_page;
@@ -203,7 +202,7 @@ on_os_updater_install_update_ready (GObject *source_object, GAsyncResult *res, g
     g_warning ("Failed to update OS image: %s", err->message);
     msg = g_strdup_printf (_("OS update failed: %s"), err->message);
     toast = adw_toast_new (msg);
-    adw_toast_overlay_add_toast (self->toast_overlay, toast);
+    ms_panel_add_toast (MS_PANEL (self), toast);
 
     uninhibit (self);
     return;
@@ -241,7 +240,7 @@ on_os_updater_fetch_update_ready (GObject *source_object, GAsyncResult *res, gpo
     g_warning ("Failed to fetch OS image: %s", err->message);
     msg = g_strdup_printf (_("OS update failed: %s"), err->message);
     toast = adw_toast_new (msg);
-    adw_toast_overlay_add_toast (self->toast_overlay, toast);
+    ms_panel_add_toast (MS_PANEL (self), toast);
 
     uninhibit (self);
     return;
@@ -291,7 +290,7 @@ on_os_updater_cancel_fetch_update_ready (GObject      *source_object,
     g_warning ("Failed to cancel OS update: %s", err->message);
     msg = g_strdup_printf (_("Canceling OS update failed: %s"), err->message);
     toast = adw_toast_new (msg);
-    adw_toast_overlay_add_toast (self->toast_overlay, toast);
+    ms_panel_add_toast (MS_PANEL (self), toast);
     uninhibit (self);
     return;
   }
@@ -353,7 +352,7 @@ on_update_activated (GtkWidget *widget,  const char* action_name, GVariant *para
 
     g_warning ("OS Update already in progress");
     toast = adw_toast_new (_("OS Update already in progress"));
-    adw_toast_overlay_add_toast (self->toast_overlay, toast);
+    ms_panel_add_toast (MS_PANEL (self), toast);
     return;
   }
 
@@ -416,7 +415,7 @@ on_set_feature_enabled_ready (GObject *source_object, GAsyncResult *res, gpointe
     g_warning ("Failed to change OS feature: %s", err->message);
     msg = g_strdup_printf (_("Changing OS feature failed: %s"), err->message);
     toast = adw_toast_new (msg);
-    adw_toast_overlay_add_toast (self->toast_overlay, toast);
+    ms_panel_add_toast (MS_PANEL (self), toast);
   }
 
   /* Re-read features so the rows reflect the actual state */
@@ -516,8 +515,7 @@ on_list_features_ready (GObject *source_object, GAsyncResult *res, gpointer user
     }
 
     g_warning ("Failed to list OS features: %s", err->message);
-    adw_toast_overlay_add_toast (self->toast_overlay,
-                                 adw_toast_new (_("Failed to get OS features")));
+    ms_panel_add_toast (MS_PANEL (self), adw_toast_new (_("Failed to get OS features")));
     return;
   }
 
@@ -607,7 +605,6 @@ ms_updates_panel_class_init (MsUpdatesPanelClass *klass)
   gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, reboot_banner);
   gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, stack);
   gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, start_update_btn);
-  gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, toast_overlay);
   gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, updates_page);
 
   gtk_widget_class_install_action (widget_class,

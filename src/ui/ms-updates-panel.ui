@@ -2,7 +2,7 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <template class="MsUpdatesPanel" parent="MsPanel">
-    <property name="child">
+    <property name="content">
       <object class="AdwBreakpointBin">
         <property name="width-request">300</property>
         <property name="height-request">100</property>
@@ -29,8 +29,6 @@
               </object>
             </child>
             <property name="content">
-              <object class="AdwToastOverlay" id="toast_overlay">
-                <property name="child">
                   <object class="AdwViewStack" id="view_stack">
                     <child>
                       <object class="AdwViewStackPage" id="updates_page">
@@ -213,8 +211,6 @@
                       </object>
                     </child>
                   </object>
-                </property>
-              </object>
             </property>
           </object>
         </property>
