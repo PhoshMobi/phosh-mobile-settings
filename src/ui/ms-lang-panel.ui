@@ -2,9 +2,7 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <template class="MsLangPanel" parent="MsPanel">
-    <property name="child">
-      <object class="AdwToastOverlay" id="toast_overlay">
-        <property name="child">
+    <property name="content">
           <object class="GtkScrolledWindow">
             <property name="child">
               <object class="AdwPreferencesPage">
@@ -37,8 +35,6 @@
               </object>
             </property>
           </object>
-        </property>
-      </object>
     </property>
   </template>
   <object class="AdwBanner" id="restart_banner">
