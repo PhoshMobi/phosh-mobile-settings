@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: phosh-mobile-settings main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/"
 "issues\n"
-"POT-Creation-Date: 2026-11-04 19:14+0000\n"
-"PO-Revision-Date: 2026-11-09 17:11+0330\n"
+"POT-Creation-Date: 2026-12-10 14:57+0000\n"
+"PO-Revision-Date: 2026-12-11 01:26+0330\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian <fa@li.org>\n"
 "Language: fa\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.10\n"
 
 #: data/mobi.phosh.MobileSettings.desktop.in:2 src/ui/ms-window.ui:6
 msgid "Mobile Settings"
@@ -169,7 +169,7 @@ msgstr "دیگر…"
 msgid "Select Language"
 msgstr "گزینش زبان"
 
-#: libpms/lang/ms-language-chooser.ui:15 src/ms-overview-panel.c:108
+#: libpms/lang/ms-language-chooser.ui:15 src/ms-overview-panel.c:105
 #: src/ui/ms-hidden-apps-dialog.ui:15
 msgid "_Cancel"
 msgstr "_لغو"
@@ -292,8 +292,8 @@ msgstr "هویت‌سنجی لغو شد"
 #, c-format
 msgid "%i error occurred while saving"
 msgid_plural "%i errors occurred while saving"
-msgstr[0] "هنکام ذخیره کردن %Ii خطا رخ داد"
-msgstr[1] "هنکام ذخیره کردن %Ii خطا رخ دادند"
+msgstr[0] "هنگام ذخیره کردن %Ii خطا رخ داد"
+msgstr[1] "هنگام ذخیره کردن %Ii خطا رخ دادند"
 
 #: src/conf-tweaks/ms-tweaks-preferences-page.c:903
 msgid "You need to authenticate as administrator to save some settings"
@@ -389,6 +389,10 @@ msgstr "شکست در تنظیم اقلیم سامانه"
 msgid "Failed to set lockscreen wallpaper"
 msgstr "شکست در تنظیم کاغذدیواری صفحهٔ قفل"
 
+#: src/ms-panel.c:54
+msgid "Copied to clipboard"
+msgstr "در تخته‌گیره رونوشت شد"
+
 #: src/ms-osk-panel.c:550
 msgid "Shortcuts reset to defaults"
 msgstr "میان‌برها به پیش‌گزیده بازنشانی شدند"
@@ -412,26 +416,26 @@ msgstr "تکمیلگر پیش‌گزیده به دست صفحعه‌کلید م�
 msgid "No information available for this completer"
 msgstr "هیچ اطّلاعاتی از این رایانه موجود نیست"
 
-#: src/ms-overview-panel.c:62
+#: src/ms-overview-panel.c:59
 #, c-format
 msgid "%u App Made Visible Again"
 msgid_plural "%u Apps Made Visible Again"
 msgstr[0] "‏%Iu کاره دوباره نمایان شد"
 msgstr[1] "‏%Iu کاره دوباره نمایان شدند"
 
-#: src/ms-overview-panel.c:102
+#: src/ms-overview-panel.c:99
 msgid "Reset favorites?"
 msgstr "بازنشانی برگزیده‌ها؟"
 
-#: src/ms-overview-panel.c:105
+#: src/ms-overview-panel.c:102
 msgid "Reset list of favorite applications to the default?"
 msgstr "بازنشانی سیاههٔ برنامه‌های برگزیده به پیش‌گزیده؟"
 
-#: src/ms-overview-panel.c:109
+#: src/ms-overview-panel.c:106
 msgid "_Reset"
 msgstr "_بازنشانی"
 
-#: src/ms-overview-panel.c:364
+#: src/ms-overview-panel.c:361
 msgid "Failed to set wallpaper for overview"
 msgstr "شکست در تنظیم کاغذدیواری نمای کلی"
 
@@ -558,37 +562,45 @@ msgstr "سیخونک‌های قابل پیکربندی"
 msgid "Device"
 msgstr "افزاره"
 
-#: src/ui/ms-about-panel.ui:19
+#: src/ui/ms-about-panel.ui:21
 msgid "Phosh logo"
 msgstr "نشان فوش"
 
-#: src/ui/ms-about-panel.ui:30
+#: src/ui/ms-about-panel.ui:32
 msgid "Phosh Version"
 msgstr "نگارش فوش"
 
-#: src/ui/ms-about-panel.ui:38
+#: src/ui/ms-about-panel.ui:40
 msgid "Operating System"
 msgstr "سیستم‌عامل"
 
-#: src/ui/ms-about-panel.ui:46
+#: src/ui/ms-about-panel.ui:48
 msgid "Operating System Version"
 msgstr "نگارش سیستم‌عامل"
 
-#: src/ui/ms-about-panel.ui:54
+#: src/ui/ms-about-panel.ui:56
 msgid "Hardware Model"
 msgstr "مدل سخت‌افزار"
 
-#: src/ui/ms-about-panel.ui:66
+#: src/ui/ms-about-panel.ui:78
 msgid "Support Phosh"
 msgstr "پشتیبانی از فوش"
 
-#: src/ui/ms-about-panel.ui:67
+#: src/ui/ms-about-panel.ui:79
 msgid "Your donations make our work possible"
 msgstr "اعانه‌تان کارمان را ممکن می‌کند"
 
-#: src/ui/ms-about-panel.ui:70
+#: src/ui/ms-about-panel.ui:82
 msgid "D_onate"
 msgstr "ا_عانه"
+
+#: src/ui/ms-about-panel.ui:112
+msgid "Serial Number"
+msgstr "شمارهٔ سریال"
+
+#: src/ui/ms-about-panel.ui:123
+msgid "Copy serial number"
+msgstr "رونوشت از شمارهٔ سریال"
 
 #: src/ui/ms-alerts-panel.ui:17
 msgid "Unable To Receive Alerts"
@@ -941,19 +953,19 @@ msgstr "تأخیر قفل صفحهٔ خودکار"
 msgid "Seconds from screen blank to screen lock"
 msgstr "ثانیه‌ها از سیاه شدن صفحه تا قفل"
 
-#: src/ui/ms-lockscreen-panel.ui:52 src/ui/ms-overview-panel.ui:94
+#: src/ui/ms-lockscreen-panel.ui:52 src/ui/ms-overview-panel.ui:92
 msgid "Background"
 msgstr "پس‌زمینه"
 
-#: src/ui/ms-lockscreen-panel.ui:58 src/ui/ms-overview-panel.ui:100
+#: src/ui/ms-lockscreen-panel.ui:58 src/ui/ms-overview-panel.ui:98
 msgid "_Select Wallpaper…"
 msgstr "_گزینش کاغذدیواری…"
 
-#: src/ui/ms-lockscreen-panel.ui:70 src/ui/ms-overview-panel.ui:112
+#: src/ui/ms-lockscreen-panel.ui:70 src/ui/ms-overview-panel.ui:110
 msgid "Use wallpaper"
 msgstr "استفاده از کاغذدیواری"
 
-#: src/ui/ms-lockscreen-panel.ui:71 src/ui/ms-overview-panel.ui:113
+#: src/ui/ms-lockscreen-panel.ui:71 src/ui/ms-overview-panel.ui:111
 msgid "Whether to show a colorful wallpaper"
 msgstr "این که کاغذدیواری رنگی نشان داده شود یا نه"
 
@@ -1139,47 +1151,47 @@ msgstr "بازنشانی به پیش‌گزیده"
 msgid "Reset the shortcut bar to its default layout"
 msgstr "بازنشانی نوار میان‌برها به چینش پیش‌گزیده‌اش"
 
-#: src/ui/ms-overview-panel.ui:13 src/ui/ms-window.ui:139
+#: src/ui/ms-overview-panel.ui:11 src/ui/ms-window.ui:139
 msgid "Favorites"
 msgstr "محبوب‌ها"
 
-#: src/ui/ms-overview-panel.ui:22
+#: src/ui/ms-overview-panel.ui:20
 msgid "Organize Favorites"
 msgstr "سازمان‌دهی محبوب‌ها"
 
-#: src/ui/ms-overview-panel.ui:23
+#: src/ui/ms-overview-panel.ui:21
 msgid "Drag and drop the apps below to rearrange your favorite apps"
 msgstr "برای تغییر جایگاه کاره‌های محبوبتان آن‌ها را کشیده و در زیر رها کنید"
 
-#: src/ui/ms-overview-panel.ui:48
+#: src/ui/ms-overview-panel.ui:46
 msgid "Reset Favorites"
 msgstr "بازنشانی برگزیده‌ها"
 
-#: src/ui/ms-overview-panel.ui:49
+#: src/ui/ms-overview-panel.ui:47
 msgid "Set list of favorite apps back to the default"
 msgstr "تنظیم دوبارهٔ سیاههٔ کاره‌های محبوب به پیش‌گزیده"
 
-#: src/ui/ms-overview-panel.ui:53
+#: src/ui/ms-overview-panel.ui:51
 msgid "Reset"
 msgstr "بازنشانی"
 
-#: src/ui/ms-overview-panel.ui:64
+#: src/ui/ms-overview-panel.ui:62
 msgid "App Filtering and Hiding"
 msgstr "نهفتن و پالودن کاره"
 
-#: src/ui/ms-overview-panel.ui:67
+#: src/ui/ms-overview-panel.ui:65
 msgid "Set Application Filter Mode"
 msgstr "تنظیم حالت پالایش برنامه"
 
-#: src/ui/ms-overview-panel.ui:68
+#: src/ui/ms-overview-panel.ui:66
 msgid "Show only mobile apps in the overview"
 msgstr "فقط نمایش کاره‌های همراه در نمای کلی"
 
-#: src/ui/ms-overview-panel.ui:74
+#: src/ui/ms-overview-panel.ui:72
 msgid "_Manage Hidden Apps"
 msgstr "_مدیریت کاره‌های پنهان"
 
-#: src/ui/ms-overview-panel.ui:75
+#: src/ui/ms-overview-panel.ui:73
 msgid "Make apps you disabled in the overview visible again"
 msgstr "نمایان کردن دوبارهٔ کاره‌هایی که در نمای کلی از کار انداختید"
 
