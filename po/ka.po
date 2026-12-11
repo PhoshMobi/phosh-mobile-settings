@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: phosh-mobile-settings main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh-mobile-"
 "settings/-/issues\n"
-"POT-Creation-Date: 2026-11-04 19:14+0000\n"
-"PO-Revision-Date: 2026-11-08 03:21+0100\n"
+"POT-Creation-Date: 2026-12-10 14:57+0000\n"
+"PO-Revision-Date: 2026-12-11 07:29+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
@@ -171,7 +171,7 @@ msgstr "სხვა…"
 msgid "Select Language"
 msgstr "აირჩიეთ ენა"
 
-#: libpms/lang/ms-language-chooser.ui:15 src/ms-overview-panel.c:108
+#: libpms/lang/ms-language-chooser.ui:15 src/ms-overview-panel.c:105
 #: src/ui/ms-hidden-apps-dialog.ui:15
 msgid "_Cancel"
 msgstr "გაუ_ქმება"
@@ -392,6 +392,10 @@ msgstr "სისტემის ლოკალის დაყენება 
 msgid "Failed to set lockscreen wallpaper"
 msgstr "დაბლოკვის ეკრანის ფონის სურათის დაყენება ჩავარდა"
 
+#: src/ms-panel.c:54
+msgid "Copied to clipboard"
+msgstr "დაკოპირდა გაცვლის ბაფერში"
+
 #: src/ms-osk-panel.c:550
 msgid "Shortcuts reset to defaults"
 msgstr "მალსახმობების აღდგენა ნაგულისხმევზე"
@@ -415,26 +419,26 @@ msgstr "ნაგულისხმევი დასრულების ძ�
 msgid "No information available for this completer"
 msgstr "ამ დამსრულებლისთვის ინფორმაცია ხელმისაწვდომი არა"
 
-#: src/ms-overview-panel.c:62
+#: src/ms-overview-panel.c:59
 #, c-format
 msgid "%u App Made Visible Again"
 msgid_plural "%u Apps Made Visible Again"
 msgstr[0] "%u აპლიკაცია ისევ ხილულია"
 msgstr[1] "%u აპლიკაცია ისევ ხილულია"
 
-#: src/ms-overview-panel.c:102
+#: src/ms-overview-panel.c:99
 msgid "Reset favorites?"
 msgstr "ჩამოვყარო რჩეულები?"
 
-#: src/ms-overview-panel.c:105
+#: src/ms-overview-panel.c:102
 msgid "Reset list of favorite applications to the default?"
 msgstr "ჩამოვყარო რჩეული აპლიკაციების სია ნაგულისხმევზე?"
 
-#: src/ms-overview-panel.c:109
+#: src/ms-overview-panel.c:106
 msgid "_Reset"
 msgstr "ჩამოყ_რა"
 
-#: src/ms-overview-panel.c:364
+#: src/ms-overview-panel.c:361
 msgid "Failed to set wallpaper for overview"
 msgstr "მიმოხილვის ეკრანის ფონის სურათის დაყენება ჩავარდა"
 
@@ -561,37 +565,45 @@ msgstr "მორგებადი შესწორებები"
 msgid "Device"
 msgstr "მოწყობილობა"
 
-#: src/ui/ms-about-panel.ui:19
+#: src/ui/ms-about-panel.ui:21
 msgid "Phosh logo"
 msgstr "Phosh-ის ლოგო"
 
-#: src/ui/ms-about-panel.ui:30
+#: src/ui/ms-about-panel.ui:32
 msgid "Phosh Version"
 msgstr "Phosh-ის ვერსია"
 
-#: src/ui/ms-about-panel.ui:38
+#: src/ui/ms-about-panel.ui:40
 msgid "Operating System"
 msgstr "ოპერაციული სისტემა"
 
-#: src/ui/ms-about-panel.ui:46
+#: src/ui/ms-about-panel.ui:48
 msgid "Operating System Version"
 msgstr "ოპერაციული სისტემის ვერსია"
 
-#: src/ui/ms-about-panel.ui:54
+#: src/ui/ms-about-panel.ui:56
 msgid "Hardware Model"
 msgstr "აპარატურის მოდელი"
 
-#: src/ui/ms-about-panel.ui:66
+#: src/ui/ms-about-panel.ui:78
 msgid "Support Phosh"
 msgstr "დაუჭირეთ მხარი Phosh-ს"
 
-#: src/ui/ms-about-panel.ui:67
+#: src/ui/ms-about-panel.ui:79
 msgid "Your donations make our work possible"
 msgstr "თქვენი დონაციებით შესაძლებელია, ვიმუშაოთ"
 
-#: src/ui/ms-about-panel.ui:70
+#: src/ui/ms-about-panel.ui:82
 msgid "D_onate"
 msgstr "შემ_ოწირვა"
+
+#: src/ui/ms-about-panel.ui:112
+msgid "Serial Number"
+msgstr "სერიული ნომერი"
+
+#: src/ui/ms-about-panel.ui:123
+msgid "Copy serial number"
+msgstr "სერიული ნომრის კოპირება"
 
 #: src/ui/ms-alerts-panel.ui:17
 msgid "Unable To Receive Alerts"
@@ -953,19 +965,19 @@ msgstr "ეკრანის ავტომატური დაბლოკ�
 msgid "Seconds from screen blank to screen lock"
 msgstr "ეკრანის დასაბლოკად მისი დაბნელების დრო"
 
-#: src/ui/ms-lockscreen-panel.ui:52 src/ui/ms-overview-panel.ui:94
+#: src/ui/ms-lockscreen-panel.ui:52 src/ui/ms-overview-panel.ui:92
 msgid "Background"
 msgstr "ფონი"
 
-#: src/ui/ms-lockscreen-panel.ui:58 src/ui/ms-overview-panel.ui:100
+#: src/ui/ms-lockscreen-panel.ui:58 src/ui/ms-overview-panel.ui:98
 msgid "_Select Wallpaper…"
 msgstr "ფონის _სურათის არჩევა…"
 
-#: src/ui/ms-lockscreen-panel.ui:70 src/ui/ms-overview-panel.ui:112
+#: src/ui/ms-lockscreen-panel.ui:70 src/ui/ms-overview-panel.ui:110
 msgid "Use wallpaper"
 msgstr "ფონის სურათის გამოყენება"
 
-#: src/ui/ms-lockscreen-panel.ui:71 src/ui/ms-overview-panel.ui:113
+#: src/ui/ms-lockscreen-panel.ui:71 src/ui/ms-overview-panel.ui:111
 msgid "Whether to show a colorful wallpaper"
 msgstr "იქნება, თუ არა გამოყენებული ფერადი ფონი"
 
@@ -1159,47 +1171,47 @@ msgstr "ნაგულისხმევზე ჩამოყრა"
 msgid "Reset the shortcut bar to its default layout"
 msgstr "მალსახმობების პანელის ჩამოყრა ნაგულისხმევ განლაგებაზე"
 
-#: src/ui/ms-overview-panel.ui:13 src/ui/ms-window.ui:139
+#: src/ui/ms-overview-panel.ui:11 src/ui/ms-window.ui:139
 msgid "Favorites"
 msgstr "სანიშნეები"
 
-#: src/ui/ms-overview-panel.ui:22
+#: src/ui/ms-overview-panel.ui:20
 msgid "Organize Favorites"
 msgstr "სანიშნეების დალაგება"
 
-#: src/ui/ms-overview-panel.ui:23
+#: src/ui/ms-overview-panel.ui:21
 msgid "Drag and drop the apps below to rearrange your favorite apps"
 msgstr "გადაათრიეთ და დაყარეთ აპები ქვემოთ, რომ გადაალაგოთ თქვენი რჩეული აპები"
 
-#: src/ui/ms-overview-panel.ui:48
+#: src/ui/ms-overview-panel.ui:46
 msgid "Reset Favorites"
 msgstr "სანიშნეების ჩამოყრა"
 
-#: src/ui/ms-overview-panel.ui:49
+#: src/ui/ms-overview-panel.ui:47
 msgid "Set list of favorite apps back to the default"
 msgstr "რჩეული აპების სიის ნაგულისხმევზე დაყენება"
 
-#: src/ui/ms-overview-panel.ui:53
+#: src/ui/ms-overview-panel.ui:51
 msgid "Reset"
 msgstr "საწყის მნიშვნელობებზე დაბრუნება"
 
-#: src/ui/ms-overview-panel.ui:64
+#: src/ui/ms-overview-panel.ui:62
 msgid "App Filtering and Hiding"
 msgstr "აპების გაფილტვრა და დამალვა"
 
-#: src/ui/ms-overview-panel.ui:67
+#: src/ui/ms-overview-panel.ui:65
 msgid "Set Application Filter Mode"
 msgstr "აპლიკაციის ფილტრის რეჟიმის დაყენება"
 
-#: src/ui/ms-overview-panel.ui:68
+#: src/ui/ms-overview-panel.ui:66
 msgid "Show only mobile apps in the overview"
 msgstr "გადახედვაში, მხოლოდ, მობილური აპების ჩვენება"
 
-#: src/ui/ms-overview-panel.ui:74
+#: src/ui/ms-overview-panel.ui:72
 msgid "_Manage Hidden Apps"
 msgstr "დამალული აპების _მართვა"
 
-#: src/ui/ms-overview-panel.ui:75
+#: src/ui/ms-overview-panel.ui:73
 msgid "Make apps you disabled in the overview visible again"
 msgstr "გახადეთ ისევ ხილული აპები, რომლებიც მიმოხილვაში დამალეთ"
 
