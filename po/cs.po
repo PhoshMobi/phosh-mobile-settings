@@ -9,16 +9,16 @@ msgstr ""
 "Project-Id-Version: phosh-mobile-settings main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh-mobile-"
 "settings/-/issues\n"
-"POT-Creation-Date: 2026-11-04 19:14+0000\n"
-"PO-Revision-Date: 2026-11-06 20:33+0100\n"
-"Last-Translator: Patrik Sivek <patriksivek@gnome.org>\n"
+"POT-Creation-Date: 2026-12-10 14:57+0000\n"
+"PO-Revision-Date: 2026-12-11 10:58+0100\n"
+"Last-Translator: Daniel Rusek <mail@asciiwolf.com>\n"
 "Language-Team: Czech\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Gtranslator 51.0\n"
+"X-Generator: Poedit 3.10\n"
 
 #: data/mobi.phosh.MobileSettings.desktop.in:2 src/ui/ms-window.ui:6
 msgid "Mobile Settings"
@@ -172,7 +172,7 @@ msgstr "Ostatní…"
 msgid "Select Language"
 msgstr "Výběr jazyka"
 
-#: libpms/lang/ms-language-chooser.ui:15 src/ms-overview-panel.c:108
+#: libpms/lang/ms-language-chooser.ui:15 src/ms-overview-panel.c:105
 #: src/ui/ms-hidden-apps-dialog.ui:15
 msgid "_Cancel"
 msgstr "_Zrušit"
@@ -398,6 +398,10 @@ msgstr "Nastavení národního prostředí systému se nezdařilo"
 msgid "Failed to set lockscreen wallpaper"
 msgstr "Nastavení pozadí zamykací obrazovky se nezdařilo"
 
+#: src/ms-panel.c:54
+msgid "Copied to clipboard"
+msgstr "Zkopírováno do schránky"
+
 #: src/ms-osk-panel.c:550
 msgid "Shortcuts reset to defaults"
 msgstr "Zkratky vráceny na výchozí nastavení"
@@ -421,7 +425,7 @@ msgstr "Výchozí nástroj pro doplnění vybraný OSK"
 msgid "No information available for this completer"
 msgstr "Pro tento nástroj pro doplnění nejsou k dispozici žádné informace"
 
-#: src/ms-overview-panel.c:62
+#: src/ms-overview-panel.c:59
 #, c-format
 msgid "%u App Made Visible Again"
 msgid_plural "%u Apps Made Visible Again"
@@ -429,19 +433,19 @@ msgstr[0] "%u aplikace opět zviditelněna"
 msgstr[1] "%u aplikace opět zviditelněny"
 msgstr[2] "%u aplikací opět zviditelněno"
 
-#: src/ms-overview-panel.c:102
+#: src/ms-overview-panel.c:99
 msgid "Reset favorites?"
 msgstr "Resetovat oblíbené?"
 
-#: src/ms-overview-panel.c:105
+#: src/ms-overview-panel.c:102
 msgid "Reset list of favorite applications to the default?"
 msgstr "Vrátit seznam oblíbených aplikací zpět na výchozí?"
 
-#: src/ms-overview-panel.c:109
+#: src/ms-overview-panel.c:106
 msgid "_Reset"
 msgstr "_Výchozí"
 
-#: src/ms-overview-panel.c:364
+#: src/ms-overview-panel.c:361
 msgid "Failed to set wallpaper for overview"
 msgstr "Nastavení pozadí pro přehled se nezdařilo"
 
@@ -568,37 +572,45 @@ msgstr "Nastavitelná vyladění"
 msgid "Device"
 msgstr "Zařízení"
 
-#: src/ui/ms-about-panel.ui:19
+#: src/ui/ms-about-panel.ui:21
 msgid "Phosh logo"
 msgstr "Logo Phosh"
 
-#: src/ui/ms-about-panel.ui:30
+#: src/ui/ms-about-panel.ui:32
 msgid "Phosh Version"
 msgstr "Verze Phosh"
 
-#: src/ui/ms-about-panel.ui:38
+#: src/ui/ms-about-panel.ui:40
 msgid "Operating System"
 msgstr "Operační systém"
 
-#: src/ui/ms-about-panel.ui:46
+#: src/ui/ms-about-panel.ui:48
 msgid "Operating System Version"
 msgstr "Verze operačního systému"
 
-#: src/ui/ms-about-panel.ui:54
+#: src/ui/ms-about-panel.ui:56
 msgid "Hardware Model"
 msgstr "Model hardwaru"
 
-#: src/ui/ms-about-panel.ui:66
+#: src/ui/ms-about-panel.ui:78
 msgid "Support Phosh"
 msgstr "Podpořit Phosh"
 
-#: src/ui/ms-about-panel.ui:67
+#: src/ui/ms-about-panel.ui:79
 msgid "Your donations make our work possible"
 msgstr "Vaše dary umožňují naši práci"
 
-#: src/ui/ms-about-panel.ui:70
+#: src/ui/ms-about-panel.ui:82
 msgid "D_onate"
 msgstr "Věn_ovat dar"
+
+#: src/ui/ms-about-panel.ui:112
+msgid "Serial Number"
+msgstr "Sériové číslo"
+
+#: src/ui/ms-about-panel.ui:123
+msgid "Copy serial number"
+msgstr "Kopírovat sériové číslo"
 
 #: src/ui/ms-alerts-panel.ui:17
 msgid "Unable To Receive Alerts"
@@ -960,19 +972,19 @@ msgstr "Automatické zpoždění uzamknutí obrazovky"
 msgid "Seconds from screen blank to screen lock"
 msgstr "Počet sekund od ztmavení obrazovky po její uzamknutí"
 
-#: src/ui/ms-lockscreen-panel.ui:52 src/ui/ms-overview-panel.ui:94
+#: src/ui/ms-lockscreen-panel.ui:52 src/ui/ms-overview-panel.ui:92
 msgid "Background"
 msgstr "Pozadí"
 
-#: src/ui/ms-lockscreen-panel.ui:58 src/ui/ms-overview-panel.ui:100
+#: src/ui/ms-lockscreen-panel.ui:58 src/ui/ms-overview-panel.ui:98
 msgid "_Select Wallpaper…"
 msgstr "_Vybrat pozadí…"
 
-#: src/ui/ms-lockscreen-panel.ui:70 src/ui/ms-overview-panel.ui:112
+#: src/ui/ms-lockscreen-panel.ui:70 src/ui/ms-overview-panel.ui:110
 msgid "Use wallpaper"
 msgstr "Použít pozadí"
 
-#: src/ui/ms-lockscreen-panel.ui:71 src/ui/ms-overview-panel.ui:113
+#: src/ui/ms-lockscreen-panel.ui:71 src/ui/ms-overview-panel.ui:111
 msgid "Whether to show a colorful wallpaper"
 msgstr "Zda zobrazit barevné pozadí"
 
@@ -1164,48 +1176,48 @@ msgstr "Vrátit na výchozí"
 msgid "Reset the shortcut bar to its default layout"
 msgstr "Obnovit výchozí rozložení panelu zkratek"
 
-#: src/ui/ms-overview-panel.ui:13 src/ui/ms-window.ui:139
+#: src/ui/ms-overview-panel.ui:11 src/ui/ms-window.ui:139
 msgid "Favorites"
 msgstr "Oblíbené"
 
-#: src/ui/ms-overview-panel.ui:22
+#: src/ui/ms-overview-panel.ui:20
 msgid "Organize Favorites"
 msgstr "Uspořádejte si oblíbené"
 
-#: src/ui/ms-overview-panel.ui:23
+#: src/ui/ms-overview-panel.ui:21
 msgid "Drag and drop the apps below to rearrange your favorite apps"
 msgstr ""
 "Přetažením níže uvedených aplikací přeuspořádejte své oblíbené aplikace"
 
-#: src/ui/ms-overview-panel.ui:48
+#: src/ui/ms-overview-panel.ui:46
 msgid "Reset Favorites"
 msgstr "Resetovat oblíbené"
 
-#: src/ui/ms-overview-panel.ui:49
+#: src/ui/ms-overview-panel.ui:47
 msgid "Set list of favorite apps back to the default"
 msgstr "Nastavit seznam oblíbených aplikací zpět na výchozí"
 
-#: src/ui/ms-overview-panel.ui:53
+#: src/ui/ms-overview-panel.ui:51
 msgid "Reset"
 msgstr "Výchozí"
 
-#: src/ui/ms-overview-panel.ui:64
+#: src/ui/ms-overview-panel.ui:62
 msgid "App Filtering and Hiding"
 msgstr "Filtrování a skrývání aplikací"
 
-#: src/ui/ms-overview-panel.ui:67
+#: src/ui/ms-overview-panel.ui:65
 msgid "Set Application Filter Mode"
 msgstr "Nastavte režim filtru aplikací"
 
-#: src/ui/ms-overview-panel.ui:68
+#: src/ui/ms-overview-panel.ui:66
 msgid "Show only mobile apps in the overview"
 msgstr "V přehledu zobrazovat pouze mobilní aplikace"
 
-#: src/ui/ms-overview-panel.ui:74
+#: src/ui/ms-overview-panel.ui:72
 msgid "_Manage Hidden Apps"
 msgstr "_Spravovat skryté aplikace"
 
-#: src/ui/ms-overview-panel.ui:75
+#: src/ui/ms-overview-panel.ui:73
 msgid "Make apps you disabled in the overview visible again"
 msgstr "Znovu zviditelnit aplikace, které jste v přehledu zakázali"
 
