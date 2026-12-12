@@ -20,6 +20,7 @@ typedef struct {
                                                                 strlen (yaml_definition), \
                                                                 &fixture->error)
 
+#define SAMPLE_ICON "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAa1JREFUOMvF0z1rk2EUxvFfkidN62ObmLRBaIlVLO526FK6VHwDCU5adXPo5CfpJihkEVz8ADWgBRffcJKCWxUsFl8gFWtqQ580LzqYirGpuHkvN+fwPxfnnPu6+d8n1jO7IJQzpc+4tsi2Z+at9UITPQUumZF10YirUo7aseGsqrLqn2h8T3FJwaBJGWe01STlZRUNmP63Di5IG3JO07pNj8XEDZtDy6wPFr3vLXDLYUVZgVGRd7Ys2/ZEzKABJ6SMa9p0yoqyrW6BkoK0ooyitqaKB25YUVZ1XlxSXr8J3+3Y9FzZ512BQElBYNSgKQmH1Cx3jXTdC3fl1H3stYNAxmWhSQ0VG5Y0rDqi0UVFnoq86kTVbh889EjSsE9uuubOvo4pKUiYAC1vdn0RlzarpSaloKTwV9uNmDNi7vcnDXy1pN8xfcaEpt2T0W9cS13dqpigQ+YEhmUVtWwp/XRnYMOihJw+eRA6KeO0tkjkraS8QFpTtXNXDJnxxX2sBa64/av1wKik1745IC4Uk+oaodlZYENl/8+0IHRQKG5MUkbK8T1M07rIS/PWfgABz3ewFk5zxgAAAABJRU5ErkJggg=="
 
 static void
 test_copy_setting (void)
@@ -168,6 +169,7 @@ test_copy_page (void)
 
   page->weight = 2000;
   page->name = g_strdup ("Pagure");
+  page->icon = g_strdup (SAMPLE_ICON);
   page->section_table = g_hash_table_new (g_str_hash, g_str_equal);
 
   page_copied = ms_tweaks_page_copy (page);
@@ -178,6 +180,8 @@ test_copy_page (void)
   g_assert_cmpint (page->weight, ==, page->weight);
   g_assert_true (page->name != page_copied->name);
   g_assert_cmpstr (page->name, ==, page_copied->name);
+  g_assert_true (page->icon != page_copied->icon);
+  g_assert_cmpstr (page->icon, ==, page_copied->icon);
   g_assert_true (page->section_table == page_copied->section_table);
 
   ms_tweaks_page_free (page_copied);
@@ -237,6 +241,27 @@ test_parse_basic (ParserTestFixture *fixture, gconstpointer unused)
   g_assert_true (fixture->parser->page_table);
   g_assert_cmpint (g_hash_table_size (fixture->parser->page_table), ==, 1);
   g_assert_true (g_hash_table_lookup (fixture->parser->page_table, "Phosh"));
+}
+
+
+static void
+test_parse_page (ParserTestFixture *fixture, gconstpointer unused)
+{
+  MsTweaksPage *conference_page = NULL;
+
+  parse ("- name: postmarketOSandAlpineLinuxConference2026\n"
+         "  icon: " SAMPLE_ICON "\n"
+         "  weight: 67\n");
+
+  g_assert_true (fixture->parser->page_table);
+  g_assert_cmpint (g_hash_table_size (fixture->parser->page_table), ==, 1);
+
+  conference_page = g_hash_table_lookup (fixture->parser->page_table,
+                                         "postmarketOSandAlpineLinuxConference2026");
+  g_assert_true (conference_page);
+  g_assert_cmpstr (conference_page->icon, ==, SAMPLE_ICON);
+  g_assert_cmpint (conference_page->weight, ==, 67);
+  g_assert_cmpint (g_hash_table_size (conference_page->section_table), ==, 0);
 }
 
 
@@ -816,6 +841,8 @@ main (int argc, char *argv[])
                    test_parse_nothing);
   PARSER_TEST_ADD ("/phosh-mobile-settings/test-tweaks-parser-parse-basic",
                    test_parse_basic);
+  PARSER_TEST_ADD ("/phosh-mobile-settings/test-tweaks-parser-parse-page",
+                   test_parse_page);
   PARSER_TEST_ADD ("/phosh-mobile-settings/test-tweaks-parser-parse-section",
                    test_parse_section);
   PARSER_TEST_ADD ("/phosh-mobile-settings/test-tweaks-parser-parse-setting",

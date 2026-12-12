@@ -144,6 +144,18 @@ on_panel_enabled_changed (MsWindow *self, GParamSpec *pspec, MsPanel *panel)
 }
 
 
+static GdkTexture *
+create_icon (const char *base64_image, GError **error)
+{
+  g_autoptr (GBytes) texture_bytes = NULL;
+  gsize image_size;
+
+  guchar *image = g_base64_decode (base64_image, &image_size);
+  texture_bytes = g_bytes_new_take (image, image_size);
+  return gdk_texture_new_from_bytes (texture_bytes, error);
+}
+
+
 static void
 add_ms_tweaks_page (gpointer value, gpointer user_data)
 {
@@ -166,8 +178,19 @@ add_ms_tweaks_page (gpointer value, gpointer user_data)
                             G_CALLBACK (on_panel_enabled_changed),
                             self);
 
-  /* TODO: Read icon from base64 property of settings definitions. */
-  adw_view_stack_page_set_icon_name (stack_page, "conf-tweaks-symbolic");
+  if (page_data->icon) {
+    g_autoptr (GError) error = NULL;
+    GdkTexture *icon = create_icon (page_data->icon, &error);
+
+    if (icon) {
+      g_object_set_data_full (G_OBJECT (stack_page), "ms-tweaks-icon", icon, g_object_unref);
+    } else {
+      g_warning ("[Page '%s'] Failed to make icon: %s", page_data->name, error->message);
+      adw_view_stack_page_set_icon_name (stack_page, "dialog-question-symbolic");
+    }
+  } else {
+    adw_view_stack_page_set_icon_name (stack_page, "conf-tweaks-symbolic");
+  }
   if (section_started)
     return;
 
