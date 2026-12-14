@@ -158,7 +158,6 @@ handle_zwlr_output_head_current_mode (void                       *data,
 {
   MsHead *head = data;
 
-  g_free (head->current_mode);
   head->current_mode = mode;
 }
 
