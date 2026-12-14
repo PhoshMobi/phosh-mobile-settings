@@ -369,6 +369,9 @@ on_update_activated (GtkWidget *widget,  const char* action_name, GVariant *para
   self->inhibitor = gtk_application_inhibit (app,
                                              window,
                                              (GTK_APPLICATION_INHIBIT_LOGOUT |
+                                              /* Work around animated SVG aborting the app on
+                                               * blanked screen #138 */
+                                              GTK_APPLICATION_INHIBIT_IDLE |
                                               GTK_APPLICATION_INHIBIT_SWITCH |
                                               GTK_APPLICATION_INHIBIT_SUSPEND),
                                              _("OS update in progress"));
