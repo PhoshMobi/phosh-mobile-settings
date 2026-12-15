@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: phosh-mobile-settings main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh-mobile-setti"
 "ngs/-/issues\n"
-"POT-Creation-Date: 2026-11-04 19:14+0000\n"
-"PO-Revision-Date: 2026-11-05 18:42+0200\n"
+"POT-Creation-Date: 2026-12-14 20:48+0000\n"
+"PO-Revision-Date: 2026-12-15 16:56+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -175,7 +175,7 @@ msgstr "Інше…"
 msgid "Select Language"
 msgstr "Виберіть мову"
 
-#: libpms/lang/ms-language-chooser.ui:15 src/ms-overview-panel.c:108
+#: libpms/lang/ms-language-chooser.ui:15 src/ms-overview-panel.c:105
 #: src/ui/ms-hidden-apps-dialog.ui:15
 msgid "_Cancel"
 msgstr "_Скасувати"
@@ -405,6 +405,10 @@ msgstr "Не вдалося встановити локаль системи"
 msgid "Failed to set lockscreen wallpaper"
 msgstr "Не вдалося встановити фонове зображення вікна блокування"
 
+#: src/ms-panel.c:54
+msgid "Copied to clipboard"
+msgstr "Скопійовано до буфера обміну"
+
 #: src/ms-osk-panel.c:550
 msgid "Shortcuts reset to defaults"
 msgstr "Відновлено типові скорочення"
@@ -428,7 +432,7 @@ msgstr "Типовий засіб доповнення, який вибрано 
 msgid "No information available for this completer"
 msgstr "Немає даних для цього засобу доповнення"
 
-#: src/ms-overview-panel.c:62
+#: src/ms-overview-panel.c:59
 #, c-format
 msgid "%u App Made Visible Again"
 msgid_plural "%u Apps Made Visible Again"
@@ -437,19 +441,19 @@ msgstr[1] "%u програми знову видимі"
 msgstr[2] "%u програм знову видимі"
 msgstr[3] "%u програма знову видима"
 
-#: src/ms-overview-panel.c:102
+#: src/ms-overview-panel.c:99
 msgid "Reset favorites?"
 msgstr "Відновити типові улюблені?"
 
-#: src/ms-overview-panel.c:105
+#: src/ms-overview-panel.c:102
 msgid "Reset list of favorite applications to the default?"
 msgstr "Відновити типовий список улюблених програм?"
 
-#: src/ms-overview-panel.c:109
+#: src/ms-overview-panel.c:106
 msgid "_Reset"
 msgstr "С_кинути"
 
-#: src/ms-overview-panel.c:364
+#: src/ms-overview-panel.c:361
 msgid "Failed to set wallpaper for overview"
 msgstr "Не вдалося встановити фон для огляду"
 
@@ -568,45 +572,53 @@ msgstr "Беззвучно"
 msgid "Choose Wallpaper"
 msgstr "Виберіть фонове зображення"
 
-#: src/ms-window.c:175
+#: src/ms-window.c:198
 msgid "Configurable Tweaks"
 msgstr "Налаштовувані коригування"
 
-#: src/ms-window.c:213
+#: src/ms-window.c:236
 msgid "Device"
 msgstr "Пристрій"
 
-#: src/ui/ms-about-panel.ui:19
+#: src/ui/ms-about-panel.ui:21
 msgid "Phosh logo"
 msgstr "Логотип Phosh"
 
-#: src/ui/ms-about-panel.ui:30
+#: src/ui/ms-about-panel.ui:32
 msgid "Phosh Version"
 msgstr "Версія Phosh"
 
-#: src/ui/ms-about-panel.ui:38
+#: src/ui/ms-about-panel.ui:40
 msgid "Operating System"
 msgstr "Операційна система"
 
-#: src/ui/ms-about-panel.ui:46
+#: src/ui/ms-about-panel.ui:48
 msgid "Operating System Version"
 msgstr "Версія операційної системи"
 
-#: src/ui/ms-about-panel.ui:54
+#: src/ui/ms-about-panel.ui:56
 msgid "Hardware Model"
 msgstr "Модель обладнання"
 
-#: src/ui/ms-about-panel.ui:66
+#: src/ui/ms-about-panel.ui:78
 msgid "Support Phosh"
 msgstr "Підтримати Phosh"
 
-#: src/ui/ms-about-panel.ui:67
+#: src/ui/ms-about-panel.ui:79
 msgid "Your donations make our work possible"
 msgstr "Ваші пожертви уможливлюють нашу роботу"
 
-#: src/ui/ms-about-panel.ui:70
+#: src/ui/ms-about-panel.ui:82
 msgid "D_onate"
 msgstr "Підтримати _фінансово"
+
+#: src/ui/ms-about-panel.ui:112
+msgid "Serial Number"
+msgstr "Серійний номер"
+
+#: src/ui/ms-about-panel.ui:123
+msgid "Copy serial number"
+msgstr "Скопіювати серійний номер"
 
 #: src/ui/ms-alerts-panel.ui:17
 msgid "Unable To Receive Alerts"
@@ -965,19 +977,19 @@ msgstr "Затримка автоматичного блокування екр�
 msgid "Seconds from screen blank to screen lock"
 msgstr "К-ть секунд від спорожнення до блокування екрана"
 
-#: src/ui/ms-lockscreen-panel.ui:52 src/ui/ms-overview-panel.ui:94
+#: src/ui/ms-lockscreen-panel.ui:52 src/ui/ms-overview-panel.ui:92
 msgid "Background"
 msgstr "Фонове зображення"
 
-#: src/ui/ms-lockscreen-panel.ui:58 src/ui/ms-overview-panel.ui:100
+#: src/ui/ms-lockscreen-panel.ui:58 src/ui/ms-overview-panel.ui:98
 msgid "_Select Wallpaper…"
 msgstr "_Вибрати фонове зображення…"
 
-#: src/ui/ms-lockscreen-panel.ui:70 src/ui/ms-overview-panel.ui:112
+#: src/ui/ms-lockscreen-panel.ui:70 src/ui/ms-overview-panel.ui:110
 msgid "Use wallpaper"
 msgstr "Використовувати фонове зображення"
 
-#: src/ui/ms-lockscreen-panel.ui:71 src/ui/ms-overview-panel.ui:113
+#: src/ui/ms-lockscreen-panel.ui:71 src/ui/ms-overview-panel.ui:111
 msgid "Whether to show a colorful wallpaper"
 msgstr "Визначає, чи слід використовувати кольорове фонове зображення"
 
@@ -1177,49 +1189,49 @@ msgstr "Повернення до типових параметрів"
 msgid "Reset the shortcut bar to its default layout"
 msgstr "Відновити типове компонування панелі скорочень"
 
-#: src/ui/ms-overview-panel.ui:13 src/ui/ms-window.ui:139
+#: src/ui/ms-overview-panel.ui:11 src/ui/ms-window.ui:139
 msgid "Favorites"
 msgstr "Улюблене"
 
-#: src/ui/ms-overview-panel.ui:22
+#: src/ui/ms-overview-panel.ui:20
 msgid "Organize Favorites"
 msgstr "Упорядкувати улюблене"
 
-#: src/ui/ms-overview-panel.ui:23
+#: src/ui/ms-overview-panel.ui:21
 msgid "Drag and drop the apps below to rearrange your favorite apps"
 msgstr ""
 "Перетягніть і скиньте програми у списку нижче, щоб перевпорядкувати ваші "
 "улюблені програми"
 
-#: src/ui/ms-overview-panel.ui:48
+#: src/ui/ms-overview-panel.ui:46
 msgid "Reset Favorites"
 msgstr "Відновити типові улюблені"
 
-#: src/ui/ms-overview-panel.ui:49
+#: src/ui/ms-overview-panel.ui:47
 msgid "Set list of favorite apps back to the default"
 msgstr "Відновити типовий стан списку улюблених програм"
 
-#: src/ui/ms-overview-panel.ui:53
+#: src/ui/ms-overview-panel.ui:51
 msgid "Reset"
 msgstr "Скинути"
 
-#: src/ui/ms-overview-panel.ui:64
+#: src/ui/ms-overview-panel.ui:62
 msgid "App Filtering and Hiding"
 msgstr "Фільтрування і приховування програм"
 
-#: src/ui/ms-overview-panel.ui:67
+#: src/ui/ms-overview-panel.ui:65
 msgid "Set Application Filter Mode"
 msgstr "Встановити режим фільтрування програм"
 
-#: src/ui/ms-overview-panel.ui:68
+#: src/ui/ms-overview-panel.ui:66
 msgid "Show only mobile apps in the overview"
 msgstr "Показувати на панелі огляду лише мобільні програми"
 
-#: src/ui/ms-overview-panel.ui:74
+#: src/ui/ms-overview-panel.ui:72
 msgid "_Manage Hidden Apps"
 msgstr "_Керування прихованими програмами"
 
-#: src/ui/ms-overview-panel.ui:75
+#: src/ui/ms-overview-panel.ui:73
 msgid "Make apps you disabled in the overview visible again"
 msgstr ""
 "Зробити програми, які ви вимкнули у попередньому перегляді, знову видимими"
