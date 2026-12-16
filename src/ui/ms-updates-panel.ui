@@ -19,11 +19,13 @@
               <object class="AdwViewSwitcher">
                 <property name="policy">wide</property>
                 <property name="stack">view_stack</property>
+                <property name="visible" bind-source="features_page" bind-property="visible" bind-flags="sync-create"/>
               </object>
             </child>
             <child type="bottom">
               <object class="AdwViewSwitcherBar" id="switcher_bar">
                 <property name="stack">view_stack</property>
+                <property name="visible" bind-source="features_page" bind-property="visible" bind-flags="sync-create"/>
               </object>
             </child>
             <property name="content">
@@ -187,6 +189,23 @@
                                     </child>
                                   </object>
                                 </property>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwViewStackPage" id="features_page">
+                        <property name="name">features</property>
+                        <property name="title" translatable="yes">OS Features</property>
+                        <property name="icon-name">application-x-addon-symbolic</property>
+                        <property name="child">
+                          <object class="AdwPreferencesPage">
+                            <child>
+                              <object class="AdwPreferencesGroup" id="features_group">
+                                <!-- translators: This is an OS feature. E.g. "development tools" or "Waydroid" -->
+                                <property name="description" translatable="yes">Features become available after the next OS update</property>
                               </object>
                             </child>
                           </object>

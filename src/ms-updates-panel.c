@@ -17,22 +17,25 @@
 #include <glib/gi18n.h>
 
 struct _MsUpdatesPanel {
-  MsPanel          parent;
+  MsPanel              parent;
 
-  GtkStack        *stack;
-  GtkStack        *update_stack;
-  GtkButton       *start_update_btn;
-  AdwStatusPage   *fetch_page;
-  GtkProgressBar  *fetch_progress;
-  AdwStatusPage   *install_page;
-  GtkProgressBar  *install_progress;
-  AdwToastOverlay *toast_overlay;
-  GtkSvg          *download_svg;
+  GtkStack            *stack;
+  GtkStack            *update_stack;
+  GtkButton           *start_update_btn;
+  AdwStatusPage       *fetch_page;
+  GtkProgressBar      *fetch_progress;
+  AdwStatusPage       *install_page;
+  GtkProgressBar      *install_progress;
+  AdwToastOverlay     *toast_overlay;
+  GtkSvg              *download_svg;
+  AdwViewStackPage    *features_page;
+  AdwPreferencesGroup *features_group;
 
-  MsOsUpdater     *os_updater;
-  MsOsUpdate      *os_update;
-  AdwBanner       *reboot_banner;
-  GCancellable    *cancel;
+  MsOsUpdater         *os_updater;
+  MsOsUpdate          *os_update;
+  AdwBanner           *reboot_banner;
+  GCancellable        *cancel;
+  GCancellable        *features_cancel;
 
   guint inhibitor;
 };
@@ -387,6 +390,176 @@ on_latest_update_changed (MsUpdatesPanel *self, GParamSpec *pspec, MsOsUpdater *
 }
 
 
+static void load_features (MsUpdatesPanel *self);
+
+
+static void
+on_set_feature_enabled_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
+{
+  MsUpdatesPanel *self;
+  g_autoptr (GError) err = NULL;
+
+  if (!ms_os_updater_set_feature_enabled_finish (MS_OS_UPDATER (source_object), res, &err)) {
+    AdwToast *toast;
+    g_autofree char *msg = NULL;
+
+    if (g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+      return;
+
+    self = MS_UPDATES_PANEL (user_data);
+    g_warning ("Failed to change OS feature: %s", err->message);
+    msg = g_strdup_printf (_("Changing OS feature failed: %s"), err->message);
+    toast = adw_toast_new (msg);
+    adw_toast_overlay_add_toast (self->toast_overlay, toast);
+  }
+
+  /* Re-read features so the rows reflect the actual state */
+  self = MS_UPDATES_PANEL (user_data);
+  g_cancellable_cancel (self->features_cancel);
+  g_clear_object (&self->features_cancel);
+  load_features (self);
+}
+
+
+static void
+on_feature_switch_active_changed (MsUpdatesPanel *self, GParamSpec *pspec, GtkSwitch *sw)
+{
+  MsOsFeature *feature = g_object_get_data (G_OBJECT (sw), "feature");
+  gboolean active = gtk_switch_get_active (sw);
+
+  g_debug ("%s feature %s", active ? "Enabling" : "Disabling", ms_os_feature_get_name (feature));
+
+  gtk_widget_set_sensitive (GTK_WIDGET (sw), FALSE);
+  ms_os_updater_set_feature_enabled (self->os_updater,
+                                     ms_os_feature_get_name (feature),
+                                     active,
+                                     self->cancel,
+                                     on_set_feature_enabled_ready,
+                                     self);
+}
+
+
+static GtkWidget *
+create_feature_row (gpointer item, gpointer user_data)
+{
+  MsUpdatesPanel *self = MS_UPDATES_PANEL (user_data);
+  MsOsFeature *feature = MS_OS_FEATURE (item);
+  const char * const *documentation = ms_os_feature_get_documentation (feature);
+  GtkWidget *row, *sw;
+
+  row = adw_action_row_new ();
+  /* Set before the labels as notifications are frozen during construction */
+  adw_preferences_row_set_use_markup (ADW_PREFERENCES_ROW (row), FALSE);
+  adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row), ms_os_feature_get_name (feature));
+  adw_action_row_set_subtitle (ADW_ACTION_ROW (row), ms_os_feature_get_description (feature));
+
+  for (int i = 0; documentation && documentation[i]; i++) {
+    GtkWidget *link;
+
+    if (!g_str_has_prefix (documentation[i], "https://") &&
+        !g_str_has_prefix (documentation[i], "http://"))
+      continue;
+
+    link = gtk_link_button_new (documentation[i]);
+    gtk_button_set_icon_name (GTK_BUTTON (link), "adw-external-link-symbolic");
+    gtk_widget_set_valign (link, GTK_ALIGN_CENTER);
+    gtk_widget_add_css_class (link, "flat");
+    gtk_accessible_update_property (GTK_ACCESSIBLE (link),
+                                    GTK_ACCESSIBLE_PROPERTY_LABEL, _("Documentation"),
+                                    -1);
+    adw_action_row_add_suffix (ADW_ACTION_ROW (row), link);
+    break;
+  }
+
+  sw = gtk_switch_new ();
+  gtk_widget_set_valign (sw, GTK_ALIGN_CENTER);
+  gtk_switch_set_active (GTK_SWITCH (sw), ms_os_feature_get_enabled (feature));
+  adw_action_row_add_suffix (ADW_ACTION_ROW (row), sw);
+  adw_action_row_set_activatable_widget (ADW_ACTION_ROW (row), sw);
+
+  g_object_set_data_full (G_OBJECT (sw), "feature", g_object_ref (feature), g_object_unref);
+  g_signal_connect_object (sw,
+                           "notify::active",
+                           G_CALLBACK (on_feature_switch_active_changed),
+                           self,
+                           G_CONNECT_SWAPPED);
+
+  return row;
+}
+
+
+static void
+on_list_features_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
+{
+  MsUpdatesPanel *self;
+  guint n_items;
+  g_autoptr (GListModel) features = NULL;
+  g_autoptr (GError) err = NULL;
+
+  features = ms_os_updater_list_features_finish (MS_OS_UPDATER (source_object), res, &err);
+  if (!features) {
+    if (g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+      return;
+
+    self = MS_UPDATES_PANEL (user_data);
+    g_clear_object (&self->features_cancel);
+    if (g_error_matches (err, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED)) {
+      g_debug ("OS features not supported");
+      adw_view_stack_page_set_visible (self->features_page, FALSE);
+      return;
+    }
+
+    g_warning ("Failed to list OS features: %s", err->message);
+    adw_toast_overlay_add_toast (self->toast_overlay,
+                                 adw_toast_new (_("Failed to get OS features")));
+    return;
+  }
+
+  self = MS_UPDATES_PANEL (user_data);
+  g_clear_object (&self->features_cancel);
+  adw_preferences_group_bind_model (self->features_group,
+                                    features,
+                                    create_feature_row,
+                                    self,
+                                    NULL);
+  n_items = g_list_model_get_n_items (features);
+  g_debug ("Found %u OS features", n_items);
+  adw_view_stack_page_set_visible (self->features_page, n_items > 0);
+}
+
+
+static void
+load_features (MsUpdatesPanel *self)
+{
+  if (!ms_os_updater_get_supported (self->os_updater)) {
+    g_debug ("OS updates not supported, not loading features");
+    return;
+  }
+
+  /* Already loading */
+  if (self->features_cancel)
+    return;
+
+  self->features_cancel = g_cancellable_new ();
+  ms_os_updater_list_features (self->os_updater,
+                               self->features_cancel,
+                               on_list_features_ready,
+                               self);
+}
+
+
+static void
+ms_updates_panel_map (GtkWidget *widget)
+{
+  MsUpdatesPanel *self = MS_UPDATES_PANEL (widget);
+
+  GTK_WIDGET_CLASS (ms_updates_panel_parent_class)->map (widget);
+
+  /* There's no change notification for features */
+  load_features (self);
+}
+
+
 static void
 ms_updates_panel_finalize (GObject *object)
 {
@@ -394,6 +567,8 @@ ms_updates_panel_finalize (GObject *object)
 
   g_cancellable_cancel (self->cancel);
   g_clear_object (&self->cancel);
+  g_cancellable_cancel (self->features_cancel);
+  g_clear_object (&self->features_cancel);
 
   g_clear_object (&self->os_updater);
 
@@ -411,10 +586,14 @@ ms_updates_panel_class_init (MsUpdatesPanelClass *klass)
 
   object_class->finalize = ms_updates_panel_finalize;
 
+  widget_class->map = ms_updates_panel_map;
+
   gtk_widget_class_set_template_from_resource (widget_class,
                                                "/mobi/phosh/MobileSettings/ui/ms-updates-panel.ui");
 
   gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, download_svg);
+  gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, features_group);
+  gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, features_page);
   gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, fetch_page);
   gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, fetch_progress);
   gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, install_page);
