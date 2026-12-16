@@ -108,6 +108,56 @@ ms_os_updater_cancel_install_update_finish_default (MsOsUpdater  *self,
 
 
 static void
+ms_os_updater_list_features_default (MsOsUpdater        *self,
+                                     GCancellable       *cancel,
+                                     GAsyncReadyCallback callback,
+                                     gpointer            userdata)
+{
+  g_task_report_new_error (self, callback, userdata, ms_os_updater_list_features_default,
+                           G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
+                           "Optional features not supported");
+}
+
+
+static GListModel *
+ms_os_updater_list_features_finish_default (MsOsUpdater  *self,
+                                            GAsyncResult *res,
+                                            GError      **error)
+{
+  g_assert (G_IS_TASK (res));
+  g_assert (!error || !*error);
+
+  return g_task_propagate_pointer (G_TASK (res), error);
+}
+
+
+static void
+ms_os_updater_set_feature_enabled_default (MsOsUpdater        *self,
+                                           const char         *name,
+                                           gboolean            enabled,
+                                           GCancellable       *cancel,
+                                           GAsyncReadyCallback callback,
+                                           gpointer            userdata)
+{
+  g_task_report_new_error (self, callback, userdata, ms_os_updater_set_feature_enabled_default,
+                           G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
+                           "Optional features not supported");
+}
+
+
+static gboolean
+ms_os_updater_set_feature_enabled_finish_default (MsOsUpdater  *self,
+                                                  GAsyncResult *res,
+                                                  GError      **error)
+{
+  g_assert (G_IS_TASK (res));
+  g_assert (!error || !*error);
+
+  return g_task_propagate_boolean (G_TASK (res), error);
+}
+
+
+static void
 ms_os_updater_class_init (MsOsUpdaterClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
@@ -119,6 +169,10 @@ ms_os_updater_class_init (MsOsUpdaterClass *klass)
   os_updater_class->cancel_fetch_update_finish = ms_os_updater_cancel_fetch_update_finish_default;
   os_updater_class->install_update_finish = ms_os_updater_install_update_finish_default;
   os_updater_class->cancel_install_update_finish = ms_os_updater_cancel_install_update_finish_default;
+  os_updater_class->list_features = ms_os_updater_list_features_default;
+  os_updater_class->list_features_finish = ms_os_updater_list_features_finish_default;
+  os_updater_class->set_feature_enabled = ms_os_updater_set_feature_enabled_default;
+  os_updater_class->set_feature_enabled_finish = ms_os_updater_set_feature_enabled_finish_default;
 
   /**
    * MsOsUpdater:supported:
@@ -353,4 +407,83 @@ ms_os_updater_cancel_install_update_finish (MsOsUpdater *self, GAsyncResult *res
   g_assert (MS_IS_OS_UPDATER (self));
 
   return MS_OS_UPDATER_GET_CLASS (self)->cancel_install_update_finish (self, res, error);
+}
+
+/**
+ * ms_os_updater_list_features:
+ * @self: The updater
+ * @cancel: (nullable): A cancellable
+ * @callback: The callback
+ * @userdata: The callback's user data
+ *
+ * List the optional features of the installed OS. Fails with
+ * `G_IO_ERROR_NOT_SUPPORTED` if the OS doesn't support optional features.
+ */
+void
+ms_os_updater_list_features (MsOsUpdater        *self,
+                             GCancellable       *cancel,
+                             GAsyncReadyCallback callback,
+                             gpointer            userdata)
+{
+  g_return_if_fail (MS_IS_OS_UPDATER (self));
+
+  MS_OS_UPDATER_GET_CLASS (self)->list_features (self, cancel, callback, userdata);
+}
+
+/**
+ * ms_os_updater_list_features_finish:
+ * @self: The updater
+ * @res: The result
+ * @error: The error
+ *
+ * Finish listing features.
+ *
+ * Returns:(transfer full): The features sorted by name.
+ */
+GListModel *
+ms_os_updater_list_features_finish (MsOsUpdater *self, GAsyncResult *res, GError **error)
+{
+  g_assert (MS_IS_OS_UPDATER (self));
+
+  return MS_OS_UPDATER_GET_CLASS (self)->list_features_finish (self, res, error);
+}
+
+/**
+ * ms_os_updater_set_feature_enabled:
+ * @self: The updater
+ * @name: The feature's name
+ * @enabled: Whether to enable or disable the feature
+ * @cancel: (nullable): A cancellable
+ * @callback: The callback
+ * @userdata: The callback's user data
+ *
+ * Enable or disable an optional feature. The change takes effect with
+ * the next update.
+ */
+void
+ms_os_updater_set_feature_enabled (MsOsUpdater        *self,
+                                   const char         *name,
+                                   gboolean            enabled,
+                                   GCancellable       *cancel,
+                                   GAsyncReadyCallback callback,
+                                   gpointer            userdata)
+{
+  g_return_if_fail (MS_IS_OS_UPDATER (self));
+  g_return_if_fail (name != NULL);
+
+  MS_OS_UPDATER_GET_CLASS (self)->set_feature_enabled (self,
+                                                       name,
+                                                       enabled,
+                                                       cancel,
+                                                       callback,
+                                                       userdata);
+}
+
+
+gboolean
+ms_os_updater_set_feature_enabled_finish (MsOsUpdater *self, GAsyncResult *res, GError **error)
+{
+  g_assert (MS_IS_OS_UPDATER (self));
+
+  return MS_OS_UPDATER_GET_CLASS (self)->set_feature_enabled_finish (self, res, error);
 }

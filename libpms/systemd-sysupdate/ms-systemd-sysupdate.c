@@ -12,6 +12,7 @@
 
 #include "mobile-settings-config.h"
 
+#include "ms-os-feature-priv.h"
 #include "ms-os-update-priv.h"
 #include "ms-os-updater-priv.h"
 #include "ms-dbus-phosh-os-updater.h"
@@ -29,8 +30,10 @@
  * MsSystemdSysupdate:
  *
  * Perform host updates via systemd's sysupdated sysupdate1 DBus
- * interface. Available updates are taken from phosh-os-updater's
- * `mobi.phosh.OsUpdater` interface.
+ * interface. Available updates and optional features are taken from
+ * phosh-os-updater's `mobi.phosh.OsUpdater` interface.
+ *
+ * Features are currently enabled via `updatectl`.
  */
 
 /* We can use the session bus for easy mocking, to enable use
@@ -546,6 +549,152 @@ ms_systemd_sysupdate_fetch_update (MsOsUpdater        *updater,
 }
 
 
+static int
+compare_feature (gconstpointer a, gconstpointer b, gpointer user_data)
+{
+  return g_strcmp0 (ms_os_feature_get_name (MS_OS_FEATURE ((gpointer)a)),
+                    ms_os_feature_get_name (MS_OS_FEATURE ((gpointer)b)));
+}
+
+
+static void
+on_list_features_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
+{
+  g_autoptr (GTask) task = G_TASK (user_data);
+  g_autoptr (GListStore) features = g_list_store_new (MS_TYPE_OS_FEATURE);
+  g_autoptr (GVariant) ret = NULL;
+  g_autoptr (GError) err = NULL;
+  GVariantIter iter;
+  const char *name;
+  GVariant *dict;
+
+  if (!ms_dbus_os_updater_call_list_features_finish (MS_DBUS_OS_UPDATER (source_object),
+                                                     &ret,
+                                                     res,
+                                                     &err)) {
+    /* UnknownMethod: phosh-os-updater predates ListFeatures */
+    if (g_error_matches (err, G_DBUS_ERROR, G_DBUS_ERROR_NOT_SUPPORTED) ||
+        g_error_matches (err, G_DBUS_ERROR, G_DBUS_ERROR_UNKNOWN_METHOD)) {
+      g_task_return_new_error (task, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
+                               "Optional features not supported");
+      return;
+    }
+
+    g_dbus_error_strip_remote_error (err);
+    g_task_return_error (task, g_steal_pointer (&err));
+    return;
+  }
+
+  g_variant_iter_init (&iter, ret);
+  while (g_variant_iter_next (&iter, "{&s@a{sv}}", &name, &dict)) {
+    g_autoptr (MsOsFeature) feature = NULL;
+    g_autofree const char **documentation = NULL;
+    const char *description = NULL;
+    gboolean enabled = FALSE;
+
+    g_variant_lookup (dict, "Description", "&s", &description);
+    g_variant_lookup (dict, "Documentation", "^a&s", &documentation);
+    g_variant_lookup (dict, "Enabled", "b", &enabled);
+
+    feature = ms_os_feature_new (name, description, documentation, enabled);
+    g_list_store_append (features, feature);
+    g_variant_unref (dict);
+  }
+  g_list_store_sort (features, compare_feature, NULL);
+
+  g_task_return_pointer (task, g_steal_pointer (&features), g_object_unref);
+}
+
+
+static void
+ms_systemd_sysupdate_list_features (MsOsUpdater        *updater,
+                                    GCancellable       *cancel,
+                                    GAsyncReadyCallback callback,
+                                    gpointer            user_data)
+{
+  MsSystemdSysupdate *self = MS_SYSTEMD_SYSUPDATE (updater);
+  g_autoptr (GTask) task = NULL;
+
+  task = g_task_new (self, cancel, callback, user_data);
+  g_task_set_source_tag (task, ms_systemd_sysupdate_list_features);
+
+  if (!ms_os_updater_get_supported (updater)) {
+    g_task_return_new_error (task, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
+                             "Optional features not supported");
+    return;
+  }
+
+  ms_dbus_os_updater_call_list_features (self->os_updater,
+                                         G_DBUS_CALL_FLAGS_NONE,
+                                         -1,
+                                         cancel,
+                                         on_list_features_ready,
+                                         g_steal_pointer (&task));
+}
+
+
+static void
+on_updatectl_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
+{
+  GSubprocess *updatectl = G_SUBPROCESS (source_object);
+  g_autoptr (GTask) task = G_TASK (user_data);
+  g_autofree char *stderr_buf = NULL;
+  g_autoptr (GError) err = NULL;
+
+  if (!g_subprocess_communicate_utf8_finish (updatectl, res, NULL, &stderr_buf, &err)) {
+    g_task_return_error (task, g_steal_pointer (&err));
+    return;
+  }
+
+  if (!g_subprocess_get_successful (updatectl)) {
+    g_task_return_new_error (task, G_IO_ERROR, G_IO_ERROR_FAILED, "%s",
+                             stderr_buf ? g_strstrip (stderr_buf) : "updatectl failed");
+    return;
+  }
+
+  g_task_return_boolean (task, TRUE);
+}
+
+
+static void
+ms_systemd_sysupdate_set_feature_enabled (MsOsUpdater        *updater,
+                                          const char         *name,
+                                          gboolean            enabled,
+                                          GCancellable       *cancel,
+                                          GAsyncReadyCallback callback,
+                                          gpointer            user_data)
+{
+  MsSystemdSysupdate *self = MS_SYSTEMD_SYSUPDATE (updater);
+  g_autoptr (GSubprocess) updatectl = NULL;
+  g_autoptr (GTask) task = NULL;
+  g_autoptr (GError) err = NULL;
+
+  task = g_task_new (self, cancel, callback, user_data);
+  g_task_set_source_tag (task, ms_systemd_sysupdate_set_feature_enabled);
+
+  /* TODO: Use sysupdate's varlink API once available. */
+  /* This triggers an ugly polkit prompt atm */
+  updatectl = g_subprocess_new (G_SUBPROCESS_FLAGS_STDIN_PIPE |
+                                G_SUBPROCESS_FLAGS_STDOUT_SILENCE |
+                                G_SUBPROCESS_FLAGS_STDERR_PIPE,
+                                &err,
+                                "updatectl",
+                                enabled ? "enable" : "disable",
+                                name,
+                                NULL);
+  if (updatectl == NULL) {
+    g_task_return_error (task, g_steal_pointer (&err));
+    return;
+  }
+
+  g_subprocess_communicate_utf8_async (updatectl,
+                                       NULL,
+                                       cancel,
+                                       on_updatectl_ready,
+                                       g_steal_pointer (&task));
+}
+
+
 static Version *
 get_version (MsSystemdSysupdate *self, const char *ver)
 {
@@ -749,6 +898,8 @@ ms_systemd_sysupdate_class_init (MsSystemdSysupdateClass *klass)
   os_updater_class->cancel_fetch_update = ms_systemd_sysupdate_cancel_fetch_update;
   os_updater_class->install_update = ms_systemd_sysupdate_install_update;
   os_updater_class->cancel_install_update = ms_systemd_sysupdate_cancel_install_update;
+  os_updater_class->list_features = ms_systemd_sysupdate_list_features;
+  os_updater_class->set_feature_enabled = ms_systemd_sysupdate_set_feature_enabled;
 }
 
 
