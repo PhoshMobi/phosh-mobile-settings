@@ -19,6 +19,8 @@
 struct _MsUpdatesPanel {
   MsPanel              parent;
 
+  /* Updates page */
+  AdwViewStackPage    *updates_page;
   GtkStack            *stack;
   GtkStack            *update_stack;
   GtkButton           *start_update_btn;
@@ -28,6 +30,7 @@ struct _MsUpdatesPanel {
   GtkProgressBar      *install_progress;
   AdwToastOverlay     *toast_overlay;
   GtkSvg              *download_svg;
+  /* Features page */
   AdwViewStackPage    *features_page;
   AdwPreferencesGroup *features_group;
 
@@ -174,6 +177,7 @@ on_reboot_button_clicked (MsUpdatesPanel *self)
 {
   g_message ("Rebooting…");
 
+  ms_panel_set_needs_attention (MS_PANEL (self), FALSE);
   ms_util_end_session (MS_END_SESSION_MODE_REBOOT);
 }
 
@@ -208,6 +212,8 @@ on_os_updater_install_update_ready (GObject *source_object, GAsyncResult *res, g
   self = MS_UPDATES_PANEL (user_data);
   g_debug ("Updates OS image");
   set_latest_os_update (self, NULL);
+
+  ms_panel_set_needs_attention (MS_PANEL (self), TRUE);
   adw_banner_set_revealed (self->reboot_banner, TRUE);
   uninhibit (self);
 }
@@ -602,6 +608,7 @@ ms_updates_panel_class_init (MsUpdatesPanelClass *klass)
   gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, stack);
   gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, start_update_btn);
   gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, toast_overlay);
+  gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, updates_page);
 
   gtk_widget_class_install_action (widget_class,
                                    "updates-panel.start-update",
@@ -627,6 +634,10 @@ ms_updates_panel_init (MsUpdatesPanel *self)
   self->os_updater = ms_get_default_os_updater_sync ();
   g_object_bind_property (self->os_updater, "supported",
                           self, "enabled",
+                          G_BINDING_SYNC_CREATE);
+
+  g_object_bind_property (self, "needs-attention",
+                          self->updates_page, "needs-attention",
                           G_BINDING_SYNC_CREATE);
 
   /* No property binding as we don't want newly available updates to change text during an

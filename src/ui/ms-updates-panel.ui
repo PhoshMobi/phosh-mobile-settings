@@ -33,7 +33,7 @@
                 <property name="child">
                   <object class="AdwViewStack" id="view_stack">
                     <child>
-                      <object class="AdwViewStackPage">
+                      <object class="AdwViewStackPage" id="updates_page">
                         <property name="name">updates</property>
                         <property name="title" translatable="yes">OS Updates</property>
                         <property name="icon-name">software-update-available-symbolic</property>
