@@ -10,8 +10,8 @@ msgstr ""
 "Project-Id-Version: phosh-mobile-settings main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh-mobile-"
 "settings/-/issues\n"
-"POT-Creation-Date: 2026-11-04 19:14+0000\n"
-"PO-Revision-Date: 2026-11-10 08:00+0300\n"
+"POT-Creation-Date: 2026-12-14 20:48+0000\n"
+"PO-Revision-Date: 2026-12-17 08:00+0300\n"
 "Last-Translator: Emin Tufan Çetin <etcetin@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
 "Language: tr\n"
@@ -173,7 +173,7 @@ msgstr "Diğer…"
 msgid "Select Language"
 msgstr "Dil Seç"
 
-#: libpms/lang/ms-language-chooser.ui:15 src/ms-overview-panel.c:108
+#: libpms/lang/ms-language-chooser.ui:15 src/ms-overview-panel.c:105
 #: src/ui/ms-hidden-apps-dialog.ui:15
 msgid "_Cancel"
 msgstr "İ_ptal"
@@ -391,6 +391,10 @@ msgstr "Sistem yereli ayarlanamadı"
 msgid "Failed to set lockscreen wallpaper"
 msgstr "Kilit ekranı duvar kağıdı belirlenemedi"
 
+#: src/ms-panel.c:54
+msgid "Copied to clipboard"
+msgstr "Panoya kopyalandı"
+
 #: src/ms-osk-panel.c:550
 msgid "Shortcuts reset to defaults"
 msgstr "Kısayolları öntanımlılara sıfırla"
@@ -414,25 +418,25 @@ msgstr "Ekran klavyesince seçilen öntanımlı tamamlayıcı"
 msgid "No information available for this completer"
 msgstr "Bu tamamlayıcı için bilgi yok"
 
-#: src/ms-overview-panel.c:62
+#: src/ms-overview-panel.c:59
 #, c-format
 msgid "%u App Made Visible Again"
 msgid_plural "%u Apps Made Visible Again"
 msgstr[0] "%u Uygulama Yeniden Görünür Yapıldı"
 
-#: src/ms-overview-panel.c:102
+#: src/ms-overview-panel.c:99
 msgid "Reset favorites?"
 msgstr "Gözdeler sıfırlansın mı?"
 
-#: src/ms-overview-panel.c:105
+#: src/ms-overview-panel.c:102
 msgid "Reset list of favorite applications to the default?"
 msgstr "Gözde uygulamalar listesi öntanımlıya sıfırlansın mı?"
 
-#: src/ms-overview-panel.c:109
+#: src/ms-overview-panel.c:106
 msgid "_Reset"
 msgstr "_Sıfırla"
 
-#: src/ms-overview-panel.c:364
+#: src/ms-overview-panel.c:361
 msgid "Failed to set wallpaper for overview"
 msgstr "Genel görünüm için duvar kağıdı belirlenemedi"
 
@@ -551,45 +555,53 @@ msgstr "Sessiz"
 msgid "Choose Wallpaper"
 msgstr "Duvar Kağıdı Seç"
 
-#: src/ms-window.c:175
+#: src/ms-window.c:198
 msgid "Configurable Tweaks"
 msgstr "Yapılandırılabilir İnce Ayarlar"
 
-#: src/ms-window.c:213
+#: src/ms-window.c:236
 msgid "Device"
 msgstr "Aygıt"
 
-#: src/ui/ms-about-panel.ui:19
+#: src/ui/ms-about-panel.ui:21
 msgid "Phosh logo"
 msgstr "Phosh logosu"
 
-#: src/ui/ms-about-panel.ui:30
+#: src/ui/ms-about-panel.ui:32
 msgid "Phosh Version"
 msgstr "Phosh Sürümü"
 
-#: src/ui/ms-about-panel.ui:38
+#: src/ui/ms-about-panel.ui:40
 msgid "Operating System"
 msgstr "İşletim Sistemi"
 
-#: src/ui/ms-about-panel.ui:46
+#: src/ui/ms-about-panel.ui:48
 msgid "Operating System Version"
 msgstr "İşletim Sistemi Sürümü"
 
-#: src/ui/ms-about-panel.ui:54
+#: src/ui/ms-about-panel.ui:56
 msgid "Hardware Model"
 msgstr "Donanım Modeli"
 
-#: src/ui/ms-about-panel.ui:66
+#: src/ui/ms-about-panel.ui:78
 msgid "Support Phosh"
 msgstr "Phoshʼu Destekle"
 
-#: src/ui/ms-about-panel.ui:67
+#: src/ui/ms-about-panel.ui:79
 msgid "Your donations make our work possible"
 msgstr "Bağışlarınız çalışmalarımızı olanaklı kılıyor"
 
-#: src/ui/ms-about-panel.ui:70
+#: src/ui/ms-about-panel.ui:82
 msgid "D_onate"
 msgstr "_Bağış Yap"
+
+#: src/ui/ms-about-panel.ui:112
+msgid "Serial Number"
+msgstr "Seri Numarası"
+
+#: src/ui/ms-about-panel.ui:123
+msgid "Copy serial number"
+msgstr "Seri numarasını kopyala"
 
 #: src/ui/ms-alerts-panel.ui:17
 msgid "Unable To Receive Alerts"
@@ -947,19 +959,19 @@ msgstr "Kendiliğinden ekran kilidi gecikmesi"
 msgid "Seconds from screen blank to screen lock"
 msgstr "Boş ekrandan ekran kilidine dek geçen saniye"
 
-#: src/ui/ms-lockscreen-panel.ui:52 src/ui/ms-overview-panel.ui:94
+#: src/ui/ms-lockscreen-panel.ui:52 src/ui/ms-overview-panel.ui:92
 msgid "Background"
 msgstr "Arka Plan"
 
-#: src/ui/ms-lockscreen-panel.ui:58 src/ui/ms-overview-panel.ui:100
+#: src/ui/ms-lockscreen-panel.ui:58 src/ui/ms-overview-panel.ui:98
 msgid "_Select Wallpaper…"
 msgstr "Duvar Kağıdı _Seç…"
 
-#: src/ui/ms-lockscreen-panel.ui:70 src/ui/ms-overview-panel.ui:112
+#: src/ui/ms-lockscreen-panel.ui:70 src/ui/ms-overview-panel.ui:110
 msgid "Use wallpaper"
 msgstr "Duvar kağıdı kullan"
 
-#: src/ui/ms-lockscreen-panel.ui:71 src/ui/ms-overview-panel.ui:113
+#: src/ui/ms-lockscreen-panel.ui:71 src/ui/ms-overview-panel.ui:111
 msgid "Whether to show a colorful wallpaper"
 msgstr "Renkli duvar kağıdının gösterilmesi"
 
@@ -1154,49 +1166,49 @@ msgstr "Öntanımlıya sıfırla"
 msgid "Reset the shortcut bar to its default layout"
 msgstr "Kısayol çubuğunu öntanımlı düzenine sıfırla"
 
-#: src/ui/ms-overview-panel.ui:13 src/ui/ms-window.ui:139
+#: src/ui/ms-overview-panel.ui:11 src/ui/ms-window.ui:139
 msgid "Favorites"
 msgstr "Gözdeler"
 
-#: src/ui/ms-overview-panel.ui:22
+#: src/ui/ms-overview-panel.ui:20
 msgid "Organize Favorites"
 msgstr "Gözdeleri Düzenle"
 
-#: src/ui/ms-overview-panel.ui:23
+#: src/ui/ms-overview-panel.ui:21
 msgid "Drag and drop the apps below to rearrange your favorite apps"
 msgstr ""
 "Gözde uygulamalarınızı düzenlemek için aşağıdaki uygulamaları sürükleyip "
 "bırakın"
 
-#: src/ui/ms-overview-panel.ui:48
+#: src/ui/ms-overview-panel.ui:46
 msgid "Reset Favorites"
 msgstr "Gözdeleri Sıfırla"
 
-#: src/ui/ms-overview-panel.ui:49
+#: src/ui/ms-overview-panel.ui:47
 msgid "Set list of favorite apps back to the default"
 msgstr "Gözde uygulamalar listesini öntanımlılara geri yükle"
 
-#: src/ui/ms-overview-panel.ui:53
+#: src/ui/ms-overview-panel.ui:51
 msgid "Reset"
 msgstr "Sıfırla"
 
-#: src/ui/ms-overview-panel.ui:64
+#: src/ui/ms-overview-panel.ui:62
 msgid "App Filtering and Hiding"
 msgstr "Uygulama Süzme ve Gizleme"
 
-#: src/ui/ms-overview-panel.ui:67
+#: src/ui/ms-overview-panel.ui:65
 msgid "Set Application Filter Mode"
 msgstr "Uygulama Süzme Kipini Ayarla"
 
-#: src/ui/ms-overview-panel.ui:68
+#: src/ui/ms-overview-panel.ui:66
 msgid "Show only mobile apps in the overview"
 msgstr "Genel görünümde yalnızca mobil uygulamaları göster"
 
-#: src/ui/ms-overview-panel.ui:74
+#: src/ui/ms-overview-panel.ui:72
 msgid "_Manage Hidden Apps"
 msgstr "Gizli Uygulamaları _Yönet"
 
-#: src/ui/ms-overview-panel.ui:75
+#: src/ui/ms-overview-panel.ui:73
 msgid "Make apps you disabled in the overview visible again"
 msgstr ""
 "Genel görünümde devre dışı bıraktığınız uygulamaları yeniden görünür yapın"
