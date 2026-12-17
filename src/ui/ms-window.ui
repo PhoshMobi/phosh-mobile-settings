@@ -362,6 +362,7 @@
                         <property name="title" translatable="yes">OS Updates</property>
                         <property name="name">updates</property>
                         <property name="icon-name">software-update-available-symbolic</property>
+                        <property name="needs-attention" bind-source="os_updates_panel" bind-property="needs-attention" bind-flags="sync-create"/>
                         <property name="child">
                           <object class="MsUpdatesPanel" id="os_updates_panel">
                             <property name="keywords">

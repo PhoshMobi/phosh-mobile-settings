@@ -9,3 +9,14 @@ statuspage.download-status .icon {
     color: white;
   }
 }
+
+ms-panel-switcher .indicator.dot {
+  background: color-mix(in srgb, currentColor 40%, transparent);
+  border-radius: 999px;
+  min-width: 8px;
+  min-height: 8px;
+}
+
+ms-panel-switcher .indicator.needs-attention {
+  background: var(--accent-bg-color);
+}

@@ -18,6 +18,7 @@ enum {
   PROP_0,
   PROP_KEYWORDS,
   PROP_ENABLED,
+  PROP_NEEDS_ATTENTION,
   PROP_CONTENT,
   PROP_LAST_PROP
 };
@@ -32,6 +33,7 @@ static GParamSpec *props[PROP_LAST_PROP];
 typedef struct {
   GtkStringList   *keywords;
   gboolean         enabled;
+  gboolean         needs_attention;
   AdwToastOverlay *toast_overlay;
 } MsPanelPrivate;
 
@@ -70,6 +72,9 @@ ms_panel_set_property (GObject      *object,
   case PROP_ENABLED:
     ms_panel_set_enabled (self, g_value_get_boolean (value));
     break;
+  case PROP_NEEDS_ATTENTION:
+    ms_panel_set_needs_attention (self, g_value_get_boolean (value));
+    break;
   case PROP_CONTENT:
     ms_panel_set_content (self, g_value_get_object (value));
     break;
@@ -95,6 +100,9 @@ ms_panel_get_property (GObject    *object,
     break;
   case PROP_ENABLED:
     g_value_set_boolean (value, ms_panel_get_enabled (self));
+    break;
+  case PROP_NEEDS_ATTENTION:
+    g_value_set_boolean (value, ms_panel_get_needs_attention (self));
     break;
   case PROP_CONTENT:
     g_value_set_object (value, ms_panel_get_content (self));
@@ -159,7 +167,15 @@ ms_panel_class_init (MsPanelClass *klass)
     g_param_spec_boolean ("enabled", "", "",
                           TRUE,
                           G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
-
+  /**
+   * MsPanel:needs-attention:
+   *
+   * Whether this panel needs the user's attention
+   */
+  props[PROP_NEEDS_ATTENTION] =
+    g_param_spec_boolean ("needs-attention", "", "",
+                          FALSE,
+                          G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
   /**
    * MsPanel:content:
    *
@@ -263,6 +279,30 @@ ms_panel_get_enabled (MsPanel *self)
   return priv->enabled;
 }
 
+void
+ms_panel_set_needs_attention (MsPanel *self, gboolean needs_attention)
+{
+  MsPanelPrivate *priv = ms_panel_get_instance_private (self);
+
+  g_return_if_fail (MS_IS_PANEL (self));
+
+  if (priv->needs_attention == needs_attention)
+    return;
+
+  priv->needs_attention = needs_attention;
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_NEEDS_ATTENTION]);
+}
+
+
+gboolean
+ms_panel_get_needs_attention (MsPanel *self)
+{
+  MsPanelPrivate *priv = ms_panel_get_instance_private (self);
+
+  g_return_val_if_fail (MS_IS_PANEL (self), FALSE);
+
+  return priv->needs_attention;
+}
 
 void
 ms_panel_set_content (MsPanel *self, GtkWidget *content)
