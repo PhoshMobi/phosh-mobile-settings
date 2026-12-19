@@ -61,6 +61,10 @@ cc_panel_find_header_bar (GtkWidget *root)
 gboolean     cc_object_storage_has_object (const char *key);
 void         cc_object_storage_add_object (const char *key, gpointer object);
 
+/* From CcPanel */
+typedef struct _CcPanel CcPanel;
+void         cc_panel_deactivate (CcPanel *panel);
+
 /* See CcPanelLoader */
 
 #ifdef MOBILE_SETTINGS_HAVE_GCC_BLUETOOTH_PANEL
@@ -118,7 +122,7 @@ static const MsCcPanelData panel_data[] = {
  * @window: The window
  *
  * Run the g-c-c panels' static initialization, enable their stack
- * pages and create the g-c-c panels.
+ * pages.
  */
 void
 ms_cc_panels_init_all (MsWindow *window)
@@ -136,12 +140,6 @@ ms_cc_panels_init_all (MsWindow *window)
 
     g_type_ensure ((*data->get_type)());
     ms_window_enable_cc_panel (window, data->name);
-  }
-
-  for (gsize i = 0; i < G_N_ELEMENTS (panel_data); i++) {
-    const char *name = panel_data[i].name;
-
-    ms_window_insert_cc_panel (window, name, ms_cc_panels_create_panel (name));
   }
 }
 
@@ -186,6 +184,13 @@ ms_cc_panels_create_panel (const char *name)
   return cc_panel;
 }
 
+
+void
+ms_cc_panels_deactivate (GtkWidget *cc_panel)
+{
+  cc_panel_deactivate ((CcPanel *) cc_panel);
+}
+
 #else
 
 void
@@ -198,6 +203,12 @@ GtkWidget *
 ms_cc_panels_create_panel (const char *name)
 {
   return NULL;
+}
+
+
+void
+ms_cc_panels_deactivate (GtkWidget *cc_panel)
+{
 }
 
 #endif

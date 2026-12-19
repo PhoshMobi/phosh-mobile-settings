@@ -23,8 +23,5 @@ GListModel *     ms_window_get_stack_pages    (MsWindow *self);
 MsPanelSwitcher *ms_window_get_panel_switcher (MsWindow *self);
 void             ms_window_enable_cc_panel    (MsWindow   *self,
                                                const char *name);
-void             ms_window_insert_cc_panel    (MsWindow   *self,
-                                               const char *name,
-                                               GtkWidget  *cc_panel);
 
 G_END_DECLS
