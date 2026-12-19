@@ -2,9 +2,7 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <template class="MsAlertsPanel" parent="MsPanel">
-    <child>
-      <object class="AdwToastOverlay" id="toast_overlay">
-        <child>
+    <property name="content">
           <object class="GtkScrolledWindow">
             <child>
               <object class="GtkStack" id="stack">
@@ -97,8 +95,6 @@
               </object>
             </child>
           </object>
-        </child>
-      </object>
-    </child>
+    </property>>
   </template>
 </interface>

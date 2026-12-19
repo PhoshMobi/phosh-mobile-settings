@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2022 Purism SPC
+ *               2026 Phosh.mobi e.V.
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
@@ -40,7 +41,6 @@ struct _MsLockscreenPanel {
   AdwSwitchRow    *wallpaper_switch;
   GtkWidget       *lock_delay_adjustment;
 
-  AdwToastOverlay *toast_overlay;
   AdwToast        *toast;
 };
 
@@ -60,7 +60,7 @@ on_select_wallpaper_ready (GObject *source, GAsyncResult *result, gpointer user_
     AdwToast *toast;
 
     toast = adw_toast_new (_("Failed to set lockscreen wallpaper"));
-    adw_toast_overlay_add_toast (self->toast_overlay, toast);
+    ms_panel_add_toast (MS_PANEL (self), toast);
     return;
   }
 }
@@ -118,7 +118,6 @@ ms_lockscreen_panel_class_init (MsLockscreenPanelClass *klass)
   gtk_widget_class_bind_template_child (widget_class, MsLockscreenPanel, lock_delay_adjustment);
   gtk_widget_class_bind_template_child (widget_class, MsLockscreenPanel, require_unlock_switch);
   gtk_widget_class_bind_template_child (widget_class, MsLockscreenPanel, shuffle_switch);
-  gtk_widget_class_bind_template_child (widget_class, MsLockscreenPanel, toast_overlay);
   gtk_widget_class_bind_template_child (widget_class, MsLockscreenPanel, wallpaper_switch);
 
   gtk_widget_class_bind_template_callback (widget_class, on_select_wallpaper_clicked);

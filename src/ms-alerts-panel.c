@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025 The Phosh Developers
+ * Copyright (C) 2025-2026 Phosh.mobi e.V.
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
@@ -58,7 +58,6 @@ struct _MsAlertsPanel {
   AdwPreferencesGroup *message_group;
   GtkListBox          *message_list;
   GListModel          *messages;
-  AdwToastOverlay     *toast_overlay;
 };
 
 G_DEFINE_TYPE (MsAlertsPanel, ms_alerts_panel, MS_TYPE_PANEL)
@@ -237,7 +236,7 @@ on_messages_ready (GObject      *object,
       if (self->has_cbs) {
         AdwToast *toast = adw_toast_new (_("Could not get list of cell broadcast messages"));
 
-        adw_toast_overlay_add_toast (self->toast_overlay, toast);
+        ms_panel_add_toast (MS_PANEL (self), toast);
       }
       g_warning ("Could not get cell broadcast messages: %s", error->message);
     }
@@ -372,7 +371,6 @@ ms_alerts_panel_class_init (MsAlertsPanelClass *klass)
   gtk_widget_class_bind_template_child (widget_class, MsAlertsPanel, stack);
   gtk_widget_class_bind_template_child (widget_class, MsAlertsPanel, message_group);
   gtk_widget_class_bind_template_child (widget_class, MsAlertsPanel, message_list);
-  gtk_widget_class_bind_template_child (widget_class, MsAlertsPanel, toast_overlay);
 
   for (guint i = 0; i < G_N_ELEMENTS (level_names); i++) {
     g_autofree char *name = g_strdup_printf ("%s_alerts", level_names[i]);

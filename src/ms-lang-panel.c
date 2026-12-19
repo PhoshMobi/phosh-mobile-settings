@@ -48,8 +48,6 @@ struct _MsLangPanel {
   GCancellable      *cancel;
   GDBusProxy        *localed;
   GPermission       *localed_perm;
-
-  AdwToastOverlay   *toast_overlay;
 };
 
 G_DEFINE_TYPE (MsLangPanel, ms_lang_panel, MS_TYPE_PANEL)
@@ -78,7 +76,7 @@ on_set_locale_ready (GObject* source_object, GAsyncResult* res, gpointer data)
 
     g_warning ("Failed to set locale in localed: %s", err->message);
     toast = adw_toast_new (_("Failed to set system locale"));
-    adw_toast_overlay_add_toast (self->toast_overlay, toast);
+    ms_panel_add_toast (MS_PANEL (self), toast);
     return;
   }
 
@@ -411,7 +409,6 @@ ms_lang_panel_class_init (MsLangPanelClass *klass)
                                                "/mobi/phosh/MobileSettings/ui/ms-lang-panel.ui");
   gtk_widget_class_bind_template_child (widget_class, MsLangPanel, lang_row);
   gtk_widget_class_bind_template_child (widget_class, MsLangPanel, restart_banner);
-  gtk_widget_class_bind_template_child (widget_class, MsLangPanel, toast_overlay);
 
   gtk_widget_class_bind_template_callback (widget_class, on_lang_button_clicked);
   gtk_widget_class_bind_template_callback (widget_class, on_logout_button_clicked);
