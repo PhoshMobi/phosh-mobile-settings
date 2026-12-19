@@ -113,22 +113,35 @@ static const MsCcPanelData panel_data[] = {
   },
 };
 
-
+/**
+ * ms_cc_panels_init_all:
+ * @window: The window
+ *
+ * Run the g-c-c panels' static initialization, enable their stack
+ * pages and create the g-c-c panels.
+ */
 void
-ms_cc_panels_add_all (MsWindow *window)
+ms_cc_panels_init_all (MsWindow *window)
 {
   /* For icons in the Wi-Fi and sound panels */
   gtk_icon_theme_add_resource_path (gtk_icon_theme_get_for_display (gdk_display_get_default ()),
                                     "/org/gnome/Settings/icons");
 
-  /* Create panels in CC compatible ordering */
+  /* Initialize panels in CC compatible ordering */
   for (gsize i = 0; i < G_N_ELEMENTS (panel_data); i++) {
     const MsCcPanelData *data = &panel_data[i];
 
     if (data->init_func)
       (*data->init_func)();
 
-    ms_window_insert_cc_panel (window, data->name, ms_cc_panels_create_panel (data->name));
+    g_type_ensure ((*data->get_type)());
+    ms_window_enable_cc_panel (window, data->name);
+  }
+
+  for (gsize i = 0; i < G_N_ELEMENTS (panel_data); i++) {
+    const char *name = panel_data[i].name;
+
+    ms_window_insert_cc_panel (window, name, ms_cc_panels_create_panel (name));
   }
 }
 
@@ -176,7 +189,7 @@ ms_cc_panels_create_panel (const char *name)
 #else
 
 void
-ms_cc_panels_add_all (MsWindow *window)
+ms_cc_panels_init_all (MsWindow *window)
 {
 }
 
