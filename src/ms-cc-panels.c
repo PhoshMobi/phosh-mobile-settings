@@ -117,8 +117,6 @@ static const MsCcPanelData panel_data[] = {
 void
 ms_cc_panels_add_all (MsWindow *window)
 {
-  GtkWidget *cc_panel;
-
   /* For icons in the Wi-Fi and sound panels */
   gtk_icon_theme_add_resource_path (gtk_icon_theme_get_for_display (gdk_display_get_default ()),
                                     "/org/gnome/Settings/icons");
@@ -126,27 +124,53 @@ ms_cc_panels_add_all (MsWindow *window)
   /* Create panels in CC compatible ordering */
   for (gsize i = 0; i < G_N_ELEMENTS (panel_data); i++) {
     const MsCcPanelData *data = &panel_data[i];
-    AdwHeaderBar *headerbar;
 
     if (data->init_func)
       (*data->init_func)();
 
-    cc_panel = g_object_new ((*data->get_type)(),
-                             "title", "doesnotmatter",
-                             "can-pop", FALSE,
-                             NULL);
-
-    /* Disable headerbar as one is enough */
-    headerbar = cc_panel_find_header_bar (cc_panel);
-    if (headerbar) {
-      gtk_widget_set_visible (GTK_WIDGET (headerbar), FALSE);
-    } else {
-      g_critical ("No header bar found for panel %s", data->name);
-      return;
-    }
-
-    ms_window_insert_cc_panel (window, data->name, cc_panel);
+    ms_window_insert_cc_panel (window, data->name, ms_cc_panels_create_panel (data->name));
   }
+}
+
+/**
+ * ms_cc_panels_create_panel:
+ * @name: The panel's name
+ *
+ * Create the g-c-c panel @name.
+
+ * Returns:(transfer floating)(nullable): The panel or %NULL if @name
+ *   isn't a g-c-c panel
+ */
+GtkWidget *
+ms_cc_panels_create_panel (const char *name)
+{
+  const MsCcPanelData *data = NULL;
+  AdwHeaderBar *headerbar;
+  GtkWidget *cc_panel;
+
+  for (gsize i = 0; i < G_N_ELEMENTS (panel_data); i++) {
+    if (g_strcmp0 (panel_data[i].name, name) == 0) {
+      data = &panel_data[i];
+      break;
+    }
+  }
+
+  if (data == NULL)
+    return NULL;
+
+  cc_panel = g_object_new ((*data->get_type)(),
+                           "title", "doesnotmatter",
+                           "can-pop", FALSE,
+                           NULL);
+
+  /* Disable headerbar as one is enough */
+  headerbar = cc_panel_find_header_bar (cc_panel);
+  if (headerbar)
+    gtk_widget_set_visible (GTK_WIDGET (headerbar), FALSE);
+  else
+    g_critical ("No header bar found for panel %s", data->name);
+
+  return cc_panel;
 }
 
 #else
@@ -154,6 +178,13 @@ ms_cc_panels_add_all (MsWindow *window)
 void
 ms_cc_panels_add_all (MsWindow *window)
 {
+}
+
+
+GtkWidget *
+ms_cc_panels_create_panel (const char *name)
+{
+  return NULL;
 }
 
 #endif
