@@ -12,6 +12,8 @@
 
 G_BEGIN_DECLS
 
-void ms_cc_panels_add_all (MsWindow *self);
+void       ms_cc_panels_init_all     (MsWindow   *window);
+GtkWidget *ms_cc_panels_create_panel (const char *name);
+void       ms_cc_panels_deactivate   (GtkWidget  *cc_panel);
 
 G_END_DECLS

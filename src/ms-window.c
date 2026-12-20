@@ -34,6 +34,7 @@ struct _MsWindow {
   AdwViewStack           *stack;
   MsPanelSwitcher        *panel_switcher;
   GListModel *enabled_pages;
+  MsPanel                *cc_slot;
 
   GSettings *settings;
   MsTweaksParser         *ms_tweaks_parser;
@@ -88,6 +89,34 @@ show_content_cb (MsWindow *self)
     gtk_search_bar_set_search_mode (self->search_bar, FALSE);
     gtk_editable_delete_text (GTK_EDITABLE (self->search_entry), 0, -1);
   }
+}
+
+
+/*
+ * Like g-c-c only keep the shown panel around as panels do work (e.g.
+ * Wi-Fi scans, audio level monitoring) until they're disposed.
+ */
+static void
+on_visible_child_changed (MsWindow *self)
+{
+  GtkWidget *child = adw_view_stack_get_visible_child (self->stack);
+  GtkWidget *cc_panel;
+
+  if (child == GTK_WIDGET (self->cc_slot))
+    return;
+
+  if (self->cc_slot) {
+    ms_cc_panels_deactivate (adw_bin_get_child (ADW_BIN (self->cc_slot)));
+    adw_bin_set_child (ADW_BIN (self->cc_slot), NULL);
+    self->cc_slot = NULL;
+  }
+
+  cc_panel = ms_cc_panels_create_panel (adw_view_stack_get_visible_child_name (self->stack));
+  if (cc_panel == NULL)
+    return;
+
+  self->cc_slot = MS_PANEL (child);
+  adw_bin_set_child (ADW_BIN (self->cc_slot), cc_panel);
 }
 
 
@@ -263,6 +292,7 @@ ms_settings_window_dispose (GObject *object)
   MsWindow *self = MS_WINDOW (object);
 
   g_clear_handle_id (&self->idle_filter_id, g_source_remove);
+  self->cc_slot = NULL;
 
   g_clear_object (&self->enabled_pages);
   g_clear_object (&self->settings);
@@ -331,7 +361,13 @@ ms_window_init (MsWindow *self)
                                                                  GTK_FILTER (enabled_filter)));
 
   show_content_cb (self);
-  ms_cc_panels_add_all (self);
+  ms_cc_panels_init_all (self);
+  g_signal_connect_object (self->stack,
+                           "notify::visible-child",
+                           G_CALLBACK (on_visible_child_changed),
+                           self,
+                           G_CONNECT_SWAPPED);
+  on_visible_child_changed (self);
 
   gtk_search_bar_set_key_capture_widget (self->search_bar, GTK_WIDGET (self));
 }
@@ -356,13 +392,11 @@ ms_window_get_panel_switcher (MsWindow *self)
 
 
 void
-ms_window_insert_cc_panel (MsWindow *self, const char *name, GtkWidget *cc_panel)
+ms_window_enable_cc_panel (MsWindow *self, const char *name)
 {
-
   GtkWidget *child;
 
   g_assert (MS_IS_WINDOW (self));
-  g_assert (ADW_IS_NAVIGATION_PAGE (cc_panel));
 
   child = adw_view_stack_get_child_by_name (self->stack, name);
   if (!child) {
@@ -372,6 +406,5 @@ ms_window_insert_cc_panel (MsWindow *self, const char *name, GtkWidget *cc_panel
 
   g_assert (MS_IS_PANEL (child));
 
-  adw_bin_set_child (ADW_BIN (child), cc_panel);
   ms_panel_set_enabled (MS_PANEL (child), TRUE);
 }
