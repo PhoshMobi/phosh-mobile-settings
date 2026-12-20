@@ -297,7 +297,7 @@ ms_os_updater_cancel_fetch_update_finish (MsOsUpdater *self, GAsyncResult *res, 
 {
   g_assert (MS_IS_OS_UPDATER (self));
 
-  return MS_OS_UPDATER_GET_CLASS (self)->fetch_update_finish (self, res, error);
+  return MS_OS_UPDATER_GET_CLASS (self)->cancel_fetch_update_finish (self, res, error);
 }
 
 
@@ -352,5 +352,5 @@ ms_os_updater_cancel_install_update_finish (MsOsUpdater *self, GAsyncResult *res
 {
   g_assert (MS_IS_OS_UPDATER (self));
 
-  return MS_OS_UPDATER_GET_CLASS (self)->install_update_finish (self, res, error);
+  return MS_OS_UPDATER_GET_CLASS (self)->cancel_install_update_finish (self, res, error);
 }
