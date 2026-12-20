@@ -3,94 +3,94 @@
   <requires lib="gtk" version="4.0"/>
   <template class="MsLockscreenPanel" parent="MsPanel">
     <property name="content">
-          <object class="GtkScrolledWindow">
+      <object class="GtkScrolledWindow">
+        <child>
+          <object class="AdwPreferencesPage">
             <child>
-              <object class="AdwPreferencesPage">
+
+              <object class="AdwPreferencesGroup">
+                <property name="title" translatable="yes">Locking and unlocking</property>
+
                 <child>
-
-                  <object class="AdwPreferencesGroup">
-                    <property name="title" translatable="yes">Locking and unlocking</property>
-
-                    <child>
-                      <object class="AdwSwitchRow" id="shuffle_switch">
-                        <property name="title" translatable="yes">Shuffle keypad</property>
-                        <property name="subtitle" translatable="yes">Whether to shuffle the numbers on the keypad</property>
-                      </object>
-                    </child>
-
-                    <child>
-                      <object class="AdwSwitchRow" id="require_unlock_switch">
-                        <property name="title" translatable="yes">Require authentication to unlock</property>
-                        <property name="subtitle" translatable="yes">Require typing PIN or password to unlock the device</property>
-                      </object>
-                    </child>
-
-                    <child>
-                      <object class="AdwSpinRow">
-                        <property name="title" translatable="yes">Automatic screen lock delay</property>
-                        <property name="subtitle" translatable="yes">Seconds from screen blank to screen lock</property>
-                        <property name="numeric">1</property>
-                        <property name="adjustment">
-                          <object class="GtkAdjustment" id="lock_delay_adjustment">
-                            <property name="lower">0</property>
-                            <property name="upper">4294967295</property>
-                            <property name="value">0</property>
-                            <property name="page-increment">10</property>
-                            <property name="step-increment">1</property>
-                          </object>
-                        </property>
-                      </object>
-                    </child>
-
+                  <object class="AdwSwitchRow" id="shuffle_switch">
+                    <property name="title" translatable="yes">Shuffle keypad</property>
+                    <property name="subtitle" translatable="yes">Whether to shuffle the numbers on the keypad</property>
                   </object>
                 </child>
 
                 <child>
-                  <object class="AdwPreferencesGroup">
-                    <property name="title" translatable="yes">Background</property>
-                    <property name="header-suffix">
-                      <object class="GtkButton">
-                        <child>
-                          <object class="AdwButtonContent">
-                            <property name="icon-name">list-add-symbolic</property>
-                            <property name="label" translatable="yes">_Select Wallpaper…</property>
-                            <property name="use-underline">True</property>
-                          </object>
-                        </child>
-                        <signal name="clicked" handler="on_select_wallpaper_clicked" swapped="yes" />
-                        <style>
-                          <class name="flat"/>
-                        </style>
+                  <object class="AdwSwitchRow" id="require_unlock_switch">
+                    <property name="title" translatable="yes">Require authentication to unlock</property>
+                    <property name="subtitle" translatable="yes">Require typing PIN or password to unlock the device</property>
+                  </object>
+                </child>
+
+                <child>
+                  <object class="AdwSpinRow">
+                    <property name="title" translatable="yes">Automatic screen lock delay</property>
+                    <property name="subtitle" translatable="yes">Seconds from screen blank to screen lock</property>
+                    <property name="numeric">1</property>
+                    <property name="adjustment">
+                      <object class="GtkAdjustment" id="lock_delay_adjustment">
+                        <property name="lower">0</property>
+                        <property name="upper">4294967295</property>
+                        <property name="value">0</property>
+                        <property name="page-increment">10</property>
+                        <property name="step-increment">1</property>
                       </object>
                     </property>
-                    <child>
-                      <object class="AdwSwitchRow" id="wallpaper_switch">
-                        <property name="title" translatable="yes">Use wallpaper</property>
-                        <property name="subtitle" translatable="yes">Whether to show a colorful wallpaper</property>
-                      </object>
-                    </child>
-                  </object>
-                </child>
-
-                <child>
-                  <object class="AdwPreferencesGroup" id="plugins_group">
-                    <property name="title" translatable="yes">Widgets</property>
-                    <property name="description" translatable="yes">Additional widgets for the lock screen</property>
-                    <child>
-                      <object class="MsPluginListBox" id="plugins_listbox">
-                        <property name="plugin-type">lockscreen</property>
-                        <property name="settings-schema">mobi.phosh.shell.plugins</property>
-                        <property name="settings-key">lock-screen</property>
-                        <property name="prefs-extension-point">phosh-lockscreen-widget-prefs</property>
-                      </object>
-                    </child>
                   </object>
                 </child>
 
               </object>
             </child>
 
+            <child>
+              <object class="AdwPreferencesGroup">
+                <property name="title" translatable="yes">Background</property>
+                <property name="header-suffix">
+                  <object class="GtkButton">
+                    <child>
+                      <object class="AdwButtonContent">
+                        <property name="icon-name">list-add-symbolic</property>
+                        <property name="label" translatable="yes">_Select Wallpaper…</property>
+                        <property name="use-underline">True</property>
+                      </object>
+                    </child>
+                    <signal name="clicked" handler="on_select_wallpaper_clicked" swapped="yes" />
+                    <style>
+                      <class name="flat"/>
+                    </style>
+                  </object>
+                </property>
+                <child>
+                  <object class="AdwSwitchRow" id="wallpaper_switch">
+                    <property name="title" translatable="yes">Use wallpaper</property>
+                    <property name="subtitle" translatable="yes">Whether to show a colorful wallpaper</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+
+            <child>
+              <object class="AdwPreferencesGroup" id="plugins_group">
+                <property name="title" translatable="yes">Widgets</property>
+                <property name="description" translatable="yes">Additional widgets for the lock screen</property>
+                <child>
+                  <object class="MsPluginListBox" id="plugins_listbox">
+                    <property name="plugin-type">lockscreen</property>
+                    <property name="settings-schema">mobi.phosh.shell.plugins</property>
+                    <property name="settings-key">lock-screen</property>
+                    <property name="prefs-extension-point">phosh-lockscreen-widget-prefs</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+
           </object>
+        </child>
+
+      </object>
     </property>
   </template>
 </interface>
