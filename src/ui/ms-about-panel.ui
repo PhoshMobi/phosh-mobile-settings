@@ -4,141 +4,140 @@
   <template class="MsAboutPanel" parent="MsPanel">
     <property name="content">
       <object class="AdwBottomSheet" id="sensitive_sheet">
-    <property name="content">
-      <object class="GtkScrolledWindow">
-        <child>
-          <object class="GtkBox">
-            <property name="orientation">vertical</property>
-            <property name="margin-top">6</property>
-            <child>
-              <object class="AdwClamp">
-                <property name="orientation">vertical</property>
-                <property name="maximum-size">256</property>
-                <property name="child">
-                  <object class="GtkPicture" id="logo">
-                    <property name="can-shrink">1</property>
-                    <property name="content-fit">scale-down</property>
-                    <property name="alternative-text" translatable="yes">Phosh logo</property>
-                  </object>
-                </property>
-              </object>
-            </child>
-            <child>
-              <object class="AdwPreferencesPage">
-                <child>
-                  <object class="AdwPreferencesGroup">
-                    <child>
-                      <object class="AdwActionRow" id="version_row">
-                        <property name="title" translatable="yes">Phosh Version</property>
-                        <style>
-                          <class name="property"/>
-                        </style>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="AdwActionRow" id="os_row">
-                        <property name="title" translatable="yes">Operating System</property>
-                        <style>
-                          <class name="property"/>
-                        </style>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="AdwActionRow" id="image_row">
-                        <property name="title" translatable="yes">Operating System Version</property>
-                        <style>
-                          <class name="property"/>
-                        </style>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="AdwActionRow" id="device_row">
-                        <property name="title" translatable="yes">Hardware Model</property>
-                        <property name="activatable-widget">sensitive_info_button</property>
-                        <child>
-                          <object class="GtkButton" id="sensitive_info_button">
-                            <property name="icon-name">right-large-symbolic</property>
-                            <signal name="clicked" handler="on_sensitive_info_clicked" swapped="yes"/>
-                            <style>
-                              <class name="flat"/>
-                            </style>
-                          </object>
-                        </child>
-                        <style>
-                          <class name="property"/>
-                        </style>
-                      </object>
-                    </child>
-                  </object>
-                </child>
-                <child>
-                  <object class="AdwPreferencesGroup">
-                    <child>
-                      <object class="AdwActionRow">
-                        <property name="title" translatable="yes">Support Phosh</property>
-                        <property name="subtitle" translatable="yes">Your donations make our work possible</property>
-                        <child type="suffix">
-                          <object class="GtkButton">
-                            <property name="label" translatable="yes">D_onate</property>
-                            <property name="use-underline">1</property>
-                            <property name="valign">center</property>
-                            <signal name="clicked" handler="on_donate_clicked" swapped="true"/>
-                            <style>
-                              <class name="suggested-action"/>
-                            </style>
-                          </object>
-                        </child>
-                      </object>
-                    </child>
-                  </object>
-                </child>
-              </object>
-            </child>
-          </object>
-        </child>
-      </object>
-    </property>
-    <property name="sheet">
-      <object class="AdwToolbarView">
-        <child type="top">
-          <object class="AdwHeaderBar"/>
-        </child>
         <property name="content">
-          <object class="AdwPreferencesPage">
+          <object class="GtkScrolledWindow">
             <child>
-              <object class="AdwPreferencesGroup">
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="margin-top">6</property>
                 <child>
-                  <object class="AdwActionRow" id="serial_number_row">
-                    <property name="title" translatable="yes">Serial Number</property>
-                    <child type="suffix">
-                      <object class="GtkButton">
-                        <property name="icon-name">edit-copy-symbolic</property>
-                        <property name="valign">center</property>
-                        <property name="action-name">panel.clipboard-copy</property>
-                        <binding name="action-target">
-                          <closure type="GVariant" function="subtitle_to_action_target">
-                            <lookup name="subtitle">serial_number_row</lookup>
-                          </closure>
-                        </binding>
-                        <property name="tooltip-text" translatable="yes">Copy serial number</property>
-                        <style>
-                          <class name="suggested-action"/>
-                        </style>
+                  <object class="AdwClamp">
+                    <property name="orientation">vertical</property>
+                    <property name="maximum-size">256</property>
+                    <property name="child">
+                      <object class="GtkPicture" id="logo">
+                        <property name="can-shrink">1</property>
+                        <property name="content-fit">scale-down</property>
+                        <property name="alternative-text" translatable="yes">Phosh logo</property>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+                <child>
+                  <object class="AdwPreferencesPage">
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <child>
+                          <object class="AdwActionRow" id="version_row">
+                            <property name="title" translatable="yes">Phosh Version</property>
+                            <style>
+                              <class name="property"/>
+                            </style>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="os_row">
+                            <property name="title" translatable="yes">Operating System</property>
+                            <style>
+                              <class name="property"/>
+                            </style>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="image_row">
+                            <property name="title" translatable="yes">Operating System Version</property>
+                            <style>
+                              <class name="property"/>
+                            </style>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="device_row">
+                            <property name="title" translatable="yes">Hardware Model</property>
+                            <property name="activatable-widget">sensitive_info_button</property>
+                            <child>
+                              <object class="GtkButton" id="sensitive_info_button">
+                                <property name="icon-name">right-large-symbolic</property>
+                                <signal name="clicked" handler="on_sensitive_info_clicked" swapped="yes"/>
+                                <style>
+                                  <class name="flat"/>
+                                </style>
+                              </object>
+                            </child>
+                            <style>
+                              <class name="property"/>
+                            </style>
+                          </object>
+                        </child>
                       </object>
                     </child>
-                    <style>
-                      <class name="property"/>
-                    </style>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <child>
+                          <object class="AdwActionRow">
+                            <property name="title" translatable="yes">Support Phosh</property>
+                            <property name="subtitle" translatable="yes">Your donations make our work possible</property>
+                            <child type="suffix">
+                              <object class="GtkButton">
+                                <property name="label" translatable="yes">D_onate</property>
+                                <property name="use-underline">1</property>
+                                <property name="valign">center</property>
+                                <signal name="clicked" handler="on_donate_clicked" swapped="true"/>
+                                <style>
+                                  <class name="suggested-action"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
                   </object>
                 </child>
               </object>
             </child>
           </object>
         </property>
+        <property name="sheet">
+          <object class="AdwToolbarView">
+            <child type="top">
+              <object class="AdwHeaderBar"/>
+            </child>
+            <property name="content">
+              <object class="AdwPreferencesPage">
+                <child>
+                  <object class="AdwPreferencesGroup">
+                    <child>
+                      <object class="AdwActionRow" id="serial_number_row">
+                        <property name="title" translatable="yes">Serial Number</property>
+                        <child type="suffix">
+                          <object class="GtkButton">
+                            <property name="icon-name">edit-copy-symbolic</property>
+                            <property name="valign">center</property>
+                            <property name="action-name">panel.clipboard-copy</property>
+                            <binding name="action-target">
+                              <closure type="GVariant" function="subtitle_to_action_target">
+                                <lookup name="subtitle">serial_number_row</lookup>
+                              </closure>
+                            </binding>
+                            <property name="tooltip-text" translatable="yes">Copy serial number</property>
+                            <style>
+                              <class name="suggested-action"/>
+                            </style>
+                          </object>
+                        </child>
+                        <style>
+                          <class name="property"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </property>
+          </object>
+        </property>
       </object>
-    </property>>
-
-      </object>
-    </property>>
+    </property>
   </template>
 </interface>
