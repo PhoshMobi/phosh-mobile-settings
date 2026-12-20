@@ -26,6 +26,7 @@ struct _MsUpdatesPanel {
   GtkProgressBar  *fetch_progress;
   AdwStatusPage   *install_page;
   GtkProgressBar  *install_progress;
+  AdwToastOverlay *toast_overlay;
   GtkSvg          *download_svg;
 
   MsOsUpdater     *os_updater;
@@ -195,7 +196,7 @@ on_os_updater_install_update_ready (GObject *source_object, GAsyncResult *res, g
     g_warning ("Failed to update OS image: %s", err->message);
     msg = g_strdup_printf (_("OS update failed: %s"), err->message);
     toast = adw_toast_new (msg);
-    ms_panel_add_toast (MS_PANEL (self), toast);
+    adw_toast_overlay_add_toast (self->toast_overlay, toast);
 
     uninhibit (self);
     return;
@@ -231,7 +232,7 @@ on_os_updater_fetch_update_ready (GObject *source_object, GAsyncResult *res, gpo
     g_warning ("Failed to fetch OS image: %s", err->message);
     msg = g_strdup_printf (_("OS update failed: %s"), err->message);
     toast = adw_toast_new (msg);
-    ms_panel_add_toast (MS_PANEL (self), toast);
+    adw_toast_overlay_add_toast (self->toast_overlay, toast);
 
     uninhibit (self);
     return;
@@ -281,7 +282,7 @@ on_os_updater_cancel_fetch_update_ready (GObject      *source_object,
     g_warning ("Failed to cancel OS update: %s", err->message);
     msg = g_strdup_printf (_("Canceling OS update failed: %s"), err->message);
     toast = adw_toast_new (msg);
-    ms_panel_add_toast (MS_PANEL (self), toast);
+    adw_toast_overlay_add_toast (self->toast_overlay, toast);
     uninhibit (self);
     return;
   }
@@ -343,7 +344,7 @@ on_update_activated (GtkWidget *widget,  const char* action_name, GVariant *para
 
     g_warning ("OS Update already in progress");
     toast = adw_toast_new (_("OS Update already in progress"));
-    ms_panel_add_toast (MS_PANEL (self), toast);
+    adw_toast_overlay_add_toast (self->toast_overlay, toast);
     return;
   }
 
@@ -421,6 +422,7 @@ ms_updates_panel_class_init (MsUpdatesPanelClass *klass)
   gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, reboot_banner);
   gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, stack);
   gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, start_update_btn);
+  gtk_widget_class_bind_template_child (widget_class, MsUpdatesPanel, toast_overlay);
 
   gtk_widget_class_install_action (widget_class,
                                    "updates-panel.start-update",
