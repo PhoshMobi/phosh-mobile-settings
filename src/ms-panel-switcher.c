@@ -49,6 +49,31 @@ G_DEFINE_TYPE (MsPanelSwitcher, ms_panel_switcher, ADW_TYPE_BIN)
 
 
 static void
+on_needs_attention_changed (AdwViewStackPage *page, GParamSpec *pspec, AdwSidebarItem *item)
+{
+  GtkWidget *bin = adw_sidebar_item_get_suffix (item);
+  gboolean needs_attention = adw_view_stack_page_get_needs_attention (page);
+
+  if (!needs_attention) {
+    if (bin)
+      adw_sidebar_item_set_suffix (item, NULL);
+    return;
+  }
+
+  if (!bin) {
+    bin = adw_bin_new ();
+    gtk_widget_set_valign (bin, GTK_ALIGN_CENTER);
+    gtk_widget_add_css_class (bin, "indicator");
+    gtk_widget_add_css_class (bin, "dot");
+
+    adw_sidebar_item_set_suffix (item, bin);
+  }
+
+  gtk_widget_add_css_class (bin, "needs-attention");
+}
+
+
+static void
 add_item (MsPanelSwitcher   *self,
           AdwSidebarSection *section,
           AdwViewStackPage  *page,
@@ -62,6 +87,13 @@ add_item (MsPanelSwitcher   *self,
   g_object_bind_property (page, "icon-name", item, "icon-name", G_BINDING_SYNC_CREATE);
   g_object_bind_property (page, "use-underline", item, "use-underline", G_BINDING_SYNC_CREATE);
   g_object_bind_property (page, "visible", item, "visible", G_BINDING_SYNC_CREATE);
+
+  g_signal_connect_object (page,
+                           "notify::needs-attention",
+                           G_CALLBACK (on_needs_attention_changed),
+                           item,
+                           G_CONNECT_DEFAULT);
+  on_needs_attention_changed (page, NULL, item);
 
   g_object_set_data (G_OBJECT (item), "ms-page", page);
 
@@ -368,6 +400,7 @@ ms_panel_switcher_class_init (MsPanelSwitcherClass *klass)
                                                "/mobi/phosh/MobileSettings/ui/ms-panel-switcher.ui");
   gtk_widget_class_bind_template_child (widget_class, MsPanelSwitcher, sidebar);
   gtk_widget_class_bind_template_callback (widget_class, on_activated);
+  gtk_widget_class_set_css_name (widget_class, "ms-panel-switcher");
 }
 
 

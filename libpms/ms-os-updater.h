@@ -66,11 +66,25 @@ struct _MsOsUpdaterClass {
                                             GAsyncResult  *res,
                                             GError       **error);
 
+  void (*list_features) (MsOsUpdater        *self,
+                         GCancellable       *cancel,
+                         GAsyncReadyCallback callback,
+                         gpointer            userdata);
+  GListModel *(*list_features_finish) (MsOsUpdater   *self,
+                                       GAsyncResult  *res,
+                                       GError       **error);
+
+  void (*set_feature_enabled) (MsOsUpdater        *self,
+                               const char         *name,
+                               gboolean            enabled,
+                               GCancellable       *cancel,
+                               GAsyncReadyCallback callback,
+                               gpointer            userdata);
+  gboolean (*set_feature_enabled_finish) (MsOsUpdater   *self,
+                                          GAsyncResult  *res,
+                                          GError       **error);
+
   /* Padding for future expansion */
-  void (*_ms_reserved1) (void);
-  void (*_ms_reserved2) (void);
-  void (*_ms_reserved3) (void);
-  void (*_ms_reserved4) (void);
   void (*_ms_reserved5) (void);
   void (*_ms_reserved6) (void);
   void (*_ms_reserved7) (void);
@@ -128,5 +142,26 @@ PMS_AVAILABLE_IN_ALL
 gboolean     ms_os_updater_cancel_install_update_finish (MsOsUpdater  *self,
                                                          GAsyncResult *res,
                                                          GError      **error);
+
+PMS_AVAILABLE_IN_ALL
+void         ms_os_updater_list_features (MsOsUpdater        *self,
+                                          GCancellable       *cancel,
+                                          GAsyncReadyCallback callback,
+                                          gpointer            userdata);
+PMS_AVAILABLE_IN_ALL
+GListModel  *ms_os_updater_list_features_finish (MsOsUpdater  *self,
+                                                 GAsyncResult *res,
+                                                 GError      **error);
+PMS_AVAILABLE_IN_ALL
+void         ms_os_updater_set_feature_enabled (MsOsUpdater        *self,
+                                                const char         *name,
+                                                gboolean            enabled,
+                                                GCancellable       *cancel,
+                                                GAsyncReadyCallback callback,
+                                                gpointer            userdata);
+PMS_AVAILABLE_IN_ALL
+gboolean     ms_os_updater_set_feature_enabled_finish (MsOsUpdater  *self,
+                                                       GAsyncResult *res,
+                                                       GError      **error);
 
 G_END_DECLS

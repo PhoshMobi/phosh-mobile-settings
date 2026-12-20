@@ -19,6 +19,7 @@
 
 #include "ms-main.h"
 #include "ms-lang.h"
+#include "ms-os-feature.h"
 #include "ms-os-update.h"
 #include "ms-os-updater.h"
 #include "ms-osk-layout-prefs.h"

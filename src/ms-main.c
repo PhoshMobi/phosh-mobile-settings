@@ -49,7 +49,7 @@ ms_init_types (void)
 }
 
 /**
- * ms_init:
+ * ms_internal_init:
  *
  * Initialise the library. This ensures the available types and loads
  * the resources.

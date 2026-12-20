@@ -34,6 +34,7 @@ libpms_public_sources = [
   libpms_enum_sources,
   'ms-main.c',
   'ms-lang.c',
+  'ms-os-feature.c',
   'ms-os-update.c',
   'ms-os-updater.c',
   'ms-osk-layout-prefs.c',
@@ -44,6 +45,7 @@ libpms_public_sources = [
 libpms_public_headers = [
   'ms-main.h',
   'ms-lang.h',
+  'ms-os-feature.h',
   'ms-os-update.h',
   'ms-os-updater.h',
   'ms-osk-layout-prefs.h',
@@ -76,7 +78,7 @@ libpms_generated_sources = [
   libpms_resources,
 ]
 
-libpms_lib = shared_library(
+libpms_lib = library(
   libname,
   libpms_public_sources + libpms_public_headers + libpms_private_sources,
   libpms_generated_sources,

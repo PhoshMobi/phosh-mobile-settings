@@ -12,24 +12,33 @@
 
 #include "mobile-settings-config.h"
 
+#include "ms-os-feature-priv.h"
 #include "ms-os-update-priv.h"
 #include "ms-os-updater-priv.h"
+#include "ms-dbus-phosh-os-updater.h"
 #include "ms-dbus-systemd-sysupdated.h"
 #include "ms-systemd-sysupdate.h"
 
-#include <json-glib/json-glib.h>
-
 #include <gio/gio.h>
+
+#define OS_UPDATER_BUS_NAME "mobi.phosh.OsUpdater"
+#define OS_UPDATER_OBJECT_PATH "/mobi/phosh/OsUpdater"
+
+#define SYSUPDATE_HOST_TARGET_PATH "/org/freedesktop/sysupdate1/target/host"
 
 /**
  * MsSystemdSysupdate:
  *
  * Perform host updates via systemd's sysupdated sysupdate1 DBus
- * interface
+ * interface. Available updates and optional features are taken from
+ * phosh-os-updater's `mobi.phosh.OsUpdater` interface.
+ *
+ * Features are currently enabled via `updatectl`.
  */
 
-/* We can use the session bus for easy mocking */
-#if 0
+/* We can use the session bus for easy mocking, to enable use
+ * CFLAGS=-DMS_SYSUPDATE_USE_SESSION meson setup … */
+#ifdef MS_SYSUPDATE_USE_SESSION
 # define MS_DBUS_BUS (G_BUS_TYPE_SESSION)
 #warning "sysupdate1 is using session bus"
 #else
@@ -41,6 +50,7 @@ struct _MsSystemdSysupdate {
   MsOsUpdater             parent;
 
   MsDBusSysupdateManager *manager;
+  MsDBusOsUpdater        *os_updater;
   GDBusConnection        *bus;
   GCancellable           *cancel;
   GHashTable             *finished_jobs;
@@ -63,10 +73,6 @@ typedef struct _Target {
 typedef struct _Version {
   char       *version;
   Target     *target;
-  gboolean    newest;
-  gboolean    available;
-  gboolean    installed;
-  gboolean    obsolete;
 
   MsDBusSysupdateJob *job_proxy;
   guint64     job_id;
@@ -362,6 +368,8 @@ ms_systemd_sysupdate_install_update (MsOsUpdater        *updater,
 {
   MsSystemdSysupdate *self = MS_SYSTEMD_SYSUPDATE (updater);
   Version *version = g_object_get_data (G_OBJECT (update), "sysupdate-version");
+  /* We only know about the newest version. sysupdate1 allows the user
+   * to install that without creds */
   const char *new_version = "";
   GTask *task;
 
@@ -371,10 +379,6 @@ ms_systemd_sysupdate_install_update (MsOsUpdater        *updater,
   task = g_task_new (self, cancel, callback, user_data);
   g_task_set_source_tag (task, ms_systemd_sysupdate_install_update);
   version->task = g_steal_pointer (&task);
-
-  /* sysupdate1 allows the user to install the latest version, other versions need creds */
-  if (!version->newest)
-    new_version = version->version;
 
   ms_dbus_sysupdate_target_call_install (version->target->target,
                                          new_version,
@@ -522,6 +526,8 @@ ms_systemd_sysupdate_fetch_update (MsOsUpdater        *updater,
 {
   MsSystemdSysupdate *self = MS_SYSTEMD_SYSUPDATE (updater);
   Version *version = g_object_get_data (G_OBJECT (update), "sysupdate-version");
+  /* We only know about the newest version. sysupdate1 allows the user
+   * to install that without creds */
   const char *new_version = "";
   GTask *task;
 
@@ -531,10 +537,6 @@ ms_systemd_sysupdate_fetch_update (MsOsUpdater        *updater,
   task = g_task_new (self, cancel, callback, user_data);
   g_task_set_source_tag (task, ms_systemd_sysupdate_install_update);
   version->task = g_steal_pointer (&task);
-
-  /* sysupdate1 allows the user to install the latest version, other versions need creds */
-  if (!version->newest)
-    new_version = version->version;
 
   ms_dbus_sysupdate_target_call_acquire (version->target->target,
                                          new_version,
@@ -547,125 +549,204 @@ ms_systemd_sysupdate_fetch_update (MsOsUpdater        *updater,
 }
 
 
-static void
-on_target_describe_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
+static int
+compare_feature (gconstpointer a, gconstpointer b, gpointer user_data)
 {
-  gboolean success;
-  g_autoptr (JsonParser) parser = json_parser_new ();
-  g_autofree char *json = NULL;
-  g_autoptr (GError) err = NULL;
-  JsonNode *node;
-  JsonObject *obj;
-  Version *version = user_data;
-
-  success = ms_dbus_sysupdate_target_call_describe_finish (MS_DBUS_SYSUPDATE_TARGET (source_object),
-                                                           &json,
-                                                           res,
-                                                           &err);
-  if (!success) {
-    if (!g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
-      g_warning ("Failed to get describe target version %s: %s", version->version, err->message);
-    return;
-  }
-
-  success = json_parser_load_from_data (parser, json, -1, &err);
-  if (!success) {
-    g_warning ("Failed to parse json %s: %s", json, err->message);
-    return;
-  }
-
-  node = json_parser_get_root (parser);
-  obj = json_node_get_object (node);
-
-  version->newest = json_object_get_boolean_member (obj, "newest");
-  version->available = json_object_get_boolean_member (obj, "available");
-  version->installed = json_object_get_boolean_member (obj, "installed");
-  version->obsolete = json_object_get_boolean_member (obj, "obsolete");
-
-  g_debug ("Parsed %s: newest: %d", version->version, version->newest);
-  if (version->newest && version->available) {
-    if (!version->installed) {
-      MsOsUpdate *os_update = ms_os_update_new (version->version);
-
-      g_debug ("Update %s is usable", version->version);
-      /* TODO: we should use a derived class but this updater will be replaced with systemd 262 */
-      g_object_set_data (G_OBJECT (os_update), "sysupdate-version", version);
-      version->os_update = g_object_ref (os_update);
-      ms_os_update_set_state (version->os_update, MS_OS_UPDATE_STATE_READY);
-
-      ms_os_updater_set_latest_update (MS_OS_UPDATER (version->target->sysupdate), os_update);
-    }
-    ms_os_updater_set_ready (MS_OS_UPDATER (version->target->sysupdate), TRUE);
-  }
+  return g_strcmp0 (ms_os_feature_get_name (MS_OS_FEATURE ((gpointer)a)),
+                    ms_os_feature_get_name (MS_OS_FEATURE ((gpointer)b)));
 }
 
 
 static void
-on_target_list_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
+on_list_features_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
-  gboolean success;
-  Target *target;
-  g_auto (GStrv) versions = NULL;
+  g_autoptr (GTask) task = G_TASK (user_data);
+  g_autoptr (GListStore) features = g_list_store_new (MS_TYPE_OS_FEATURE);
+  g_autoptr (GVariant) ret = NULL;
   g_autoptr (GError) err = NULL;
-  target = user_data;
+  GVariantIter iter;
+  const char *name;
+  GVariant *dict;
 
-  success = ms_dbus_sysupdate_target_call_list_finish (MS_DBUS_SYSUPDATE_TARGET (source_object),
-                                                       &versions,
-                                                       res,
-                                                       &err);
-  if (!success) {
-    if (!g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
-      g_warning ("Failed to get versions for target %s: %s", target->name, err->message);
-    return;
-  }
-
-  for (int i = 0; versions[i]; i++) {
-    Version *version = version_new (versions[i], target);
-
-    g_debug ("Found Version: %s", version->version);
-
-    g_ptr_array_add (target->versions, version);
-
-    ms_dbus_sysupdate_target_call_describe (target->target,
-                                            version->version,
-                                            0, /* flags */
-                                            G_DBUS_CALL_FLAGS_ALLOW_INTERACTIVE_AUTHORIZATION,
-                                            10000,
-                                            target->cancel,
-                                            on_target_describe_ready,
-                                            version);
-  }
-}
-
-
-static void
-on_target_proxy_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
-{
-  Target *target;
-  MsDBusSysupdateTarget *target_proxy;
-  g_autoptr (GError) err = NULL;
-
-  target_proxy = ms_dbus_sysupdate_target_proxy_new_finish (res, &err);
-  if (!target_proxy) {
-    if (g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED)) {
-      g_debug ("Cancelled getting target proxy");
+  if (!ms_dbus_os_updater_call_list_features_finish (MS_DBUS_OS_UPDATER (source_object),
+                                                     &ret,
+                                                     res,
+                                                     &err)) {
+    /* UnknownMethod: phosh-os-updater predates ListFeatures */
+    if (g_error_matches (err, G_DBUS_ERROR, G_DBUS_ERROR_NOT_SUPPORTED) ||
+        g_error_matches (err, G_DBUS_ERROR, G_DBUS_ERROR_UNKNOWN_METHOD)) {
+      g_task_return_new_error (task, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
+                               "Optional features not supported");
       return;
     }
 
-    g_warning ("Failed to get target proxy: %s", err->message);
+    g_dbus_error_strip_remote_error (err);
+    g_task_return_error (task, g_steal_pointer (&err));
     return;
   }
 
-  target = user_data;
-  target->target = target_proxy;
+  g_variant_iter_init (&iter, ret);
+  while (g_variant_iter_next (&iter, "{&s@a{sv}}", &name, &dict)) {
+    g_autoptr (MsOsFeature) feature = NULL;
+    g_autofree const char **documentation = NULL;
+    const char *description = NULL;
+    gboolean enabled = FALSE;
 
-  ms_dbus_sysupdate_target_call_list (target->target,
-                                      0, /* flags */
-                                      G_DBUS_CALL_FLAGS_ALLOW_INTERACTIVE_AUTHORIZATION,
-                                      10000,
-                                      target->cancel,
-                                      on_target_list_ready,
-                                      target);
+    g_variant_lookup (dict, "Description", "&s", &description);
+    g_variant_lookup (dict, "Documentation", "^a&s", &documentation);
+    g_variant_lookup (dict, "Enabled", "b", &enabled);
+
+    feature = ms_os_feature_new (name, description, documentation, enabled);
+    g_list_store_append (features, feature);
+    g_variant_unref (dict);
+  }
+  g_list_store_sort (features, compare_feature, NULL);
+
+  g_task_return_pointer (task, g_steal_pointer (&features), g_object_unref);
+}
+
+
+static void
+ms_systemd_sysupdate_list_features (MsOsUpdater        *updater,
+                                    GCancellable       *cancel,
+                                    GAsyncReadyCallback callback,
+                                    gpointer            user_data)
+{
+  MsSystemdSysupdate *self = MS_SYSTEMD_SYSUPDATE (updater);
+  g_autoptr (GTask) task = NULL;
+
+  task = g_task_new (self, cancel, callback, user_data);
+  g_task_set_source_tag (task, ms_systemd_sysupdate_list_features);
+
+  if (!ms_os_updater_get_supported (updater)) {
+    g_task_return_new_error (task, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
+                             "Optional features not supported");
+    return;
+  }
+
+  ms_dbus_os_updater_call_list_features (self->os_updater,
+                                         G_DBUS_CALL_FLAGS_NONE,
+                                         -1,
+                                         cancel,
+                                         on_list_features_ready,
+                                         g_steal_pointer (&task));
+}
+
+
+static void
+on_updatectl_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
+{
+  GSubprocess *updatectl = G_SUBPROCESS (source_object);
+  g_autoptr (GTask) task = G_TASK (user_data);
+  g_autofree char *stderr_buf = NULL;
+  g_autoptr (GError) err = NULL;
+
+  if (!g_subprocess_communicate_utf8_finish (updatectl, res, NULL, &stderr_buf, &err)) {
+    g_task_return_error (task, g_steal_pointer (&err));
+    return;
+  }
+
+  if (!g_subprocess_get_successful (updatectl)) {
+    g_task_return_new_error (task, G_IO_ERROR, G_IO_ERROR_FAILED, "%s",
+                             stderr_buf ? g_strstrip (stderr_buf) : "updatectl failed");
+    return;
+  }
+
+  g_task_return_boolean (task, TRUE);
+}
+
+
+static void
+ms_systemd_sysupdate_set_feature_enabled (MsOsUpdater        *updater,
+                                          const char         *name,
+                                          gboolean            enabled,
+                                          GCancellable       *cancel,
+                                          GAsyncReadyCallback callback,
+                                          gpointer            user_data)
+{
+  MsSystemdSysupdate *self = MS_SYSTEMD_SYSUPDATE (updater);
+  g_autoptr (GSubprocess) updatectl = NULL;
+  g_autoptr (GTask) task = NULL;
+  g_autoptr (GError) err = NULL;
+
+  task = g_task_new (self, cancel, callback, user_data);
+  g_task_set_source_tag (task, ms_systemd_sysupdate_set_feature_enabled);
+
+  /* TODO: Use sysupdate's varlink API once available. */
+  /* This triggers an ugly polkit prompt atm */
+  updatectl = g_subprocess_new (G_SUBPROCESS_FLAGS_STDIN_PIPE |
+                                G_SUBPROCESS_FLAGS_STDOUT_SILENCE |
+                                G_SUBPROCESS_FLAGS_STDERR_PIPE,
+                                &err,
+                                "updatectl",
+                                enabled ? "enable" : "disable",
+                                name,
+                                NULL);
+  if (updatectl == NULL) {
+    g_task_return_error (task, g_steal_pointer (&err));
+    return;
+  }
+
+  g_subprocess_communicate_utf8_async (updatectl,
+                                       NULL,
+                                       cancel,
+                                       on_updatectl_ready,
+                                       g_steal_pointer (&task));
+}
+
+
+static Version *
+get_version (MsSystemdSysupdate *self, const char *ver)
+{
+  Target *target = g_ptr_array_index (self->targets, 0);
+  Version *version;
+
+  for (guint i = 0; i < target->versions->len; i++) {
+    version = g_ptr_array_index (target->versions, i);
+
+    if (g_strcmp0 (version->version, ver) == 0)
+      return version;
+  }
+
+  version = version_new (ver, target);
+  version->os_update = ms_os_update_new (version->version);
+  /* TODO: we should use a derived class but this updater will be replaced with systemd 262 */
+  g_object_set_data (G_OBJECT (version->os_update), "sysupdate-version", version);
+  ms_os_update_set_state (version->os_update, MS_OS_UPDATE_STATE_READY);
+  g_ptr_array_add (target->versions, version);
+
+  return version;
+}
+
+
+static void
+on_os_updater_update_changed (MsSystemdSysupdate *self)
+{
+  const char *ver = NULL;
+  Version *version;
+
+  if (ms_dbus_os_updater_get_update_available (self->os_updater))
+    ver = ms_dbus_os_updater_get_update_version (self->os_updater);
+
+  if (ver == NULL || ver[0] == '\0') {
+    ms_os_updater_set_latest_update (MS_OS_UPDATER (self), NULL);
+    return;
+  }
+
+  g_debug ("Update %s is available", ver);
+  version = get_version (self, ver);
+  ms_os_updater_set_latest_update (MS_OS_UPDATER (self), version->os_update);
+}
+
+
+static void
+on_os_updater_name_owner_changed (MsSystemdSysupdate *self)
+{
+  g_autofree char *owner = g_dbus_proxy_get_name_owner (G_DBUS_PROXY (self->os_updater));
+
+  g_debug ("%s %s", OS_UPDATER_BUS_NAME, owner ? "present" : "absent");
+  ms_os_updater_set_supported (MS_OS_UPDATER (self), !!owner);
+  ms_os_updater_set_ready (MS_OS_UPDATER (self), !!owner);
 }
 
 
@@ -707,22 +788,20 @@ static void
 check_service (MsSystemdSysupdate *self)
 {
   g_autoptr (GError) err = NULL;
-  const char *class = NULL;
-  const char *name = NULL;
-  const char *object_path = NULL;
-  g_autoptr (GVariant) ret_targets = NULL;
-  g_autoptr (GVariantIter) variant_iter = NULL;
-  gboolean success;
+  g_autoptr (GDBusConnection) session_bus = NULL;
+  Target *target;
 
-  self->manager = ms_dbus_sysupdate_manager_proxy_new_sync (self->bus,
-                                                            G_DBUS_PROXY_FLAGS_NONE,
-                                                            "org.freedesktop.sysupdate1",
-                                                            "/org/freedesktop/sysupdate1",
-                                                            NULL,
-                                                            &err);
+  /* Only talk to sysupdated once we need to fetch or install an update */
+  self->manager =
+    ms_dbus_sysupdate_manager_proxy_new_sync (self->bus,
+                                              G_DBUS_PROXY_FLAGS_DO_NOT_LOAD_PROPERTIES |
+                                              G_DBUS_PROXY_FLAGS_DO_NOT_AUTO_START_AT_CONSTRUCTION,
+                                              "org.freedesktop.sysupdate1",
+                                              "/org/freedesktop/sysupdate1",
+                                              NULL,
+                                              &err);
   if (self->manager == NULL) {
     g_debug ("Failed to get sysupdate_proxy: %s", err->message);
-    ms_os_updater_set_supported (MS_OS_UPDATER (self), FALSE);
     return;
   }
 
@@ -732,48 +811,59 @@ check_service (MsSystemdSysupdate *self)
                            self,
                            G_CONNECT_SWAPPED);
 
-  success = ms_dbus_sysupdate_manager_call_list_targets_sync (self->manager,
-                                                              G_DBUS_CALL_FLAGS_NONE,
-                                                              10000,
-                                                              &ret_targets,
-                                                              NULL,
-                                                              &err);
-  if (!success) {
-    g_debug ("Failed to list sysupdate targets: %s", err->message);
-    ms_os_updater_set_supported (MS_OS_UPDATER (self), FALSE);
+  target = target_new ("host", "host", self);
+  g_ptr_array_add (self->targets, target);
+  target->target =
+    ms_dbus_sysupdate_target_proxy_new_sync (self->bus,
+                                             G_DBUS_PROXY_FLAGS_DO_NOT_LOAD_PROPERTIES |
+                                             G_DBUS_PROXY_FLAGS_DO_NOT_CONNECT_SIGNALS |
+                                             G_DBUS_PROXY_FLAGS_DO_NOT_AUTO_START_AT_CONSTRUCTION,
+                                             "org.freedesktop.sysupdate1",
+                                             SYSUPDATE_HOST_TARGET_PATH,
+                                             NULL,
+                                             &err);
+  if (target->target == NULL) {
+    g_debug ("Failed to get sysupdate target proxy: %s", err->message);
     return;
   }
 
-  g_variant_get (ret_targets, "a(sso)", &variant_iter);
-  /* Get info about all the targets */
-  while (g_variant_iter_loop (variant_iter, "(&s&s&o)", &class, &name, &object_path)) {
-    Target *target;
-
-    g_debug ("Target: %s, class: %s, path: %s", name, class, object_path);
-
-    /* We're only interested in host updates */
-    if (g_strcmp0 (name, "host") || g_strcmp0 (class, "host")) {
-      g_debug ("Skipping %s/%s", name, class);
-      continue;
-    }
-
-    /* Since we can update the host, lets signal that: */
-    ms_os_updater_set_supported (MS_OS_UPDATER (self), TRUE);
-    /* TODO: do we need more than one? Isn't there only one host? */
-    target = target_new (name, class, self);
-    g_ptr_array_add (self->targets, target);
-
-    ms_dbus_sysupdate_target_proxy_new (g_dbus_proxy_get_connection (G_DBUS_PROXY (self->manager)),
-                                        G_DBUS_PROXY_FLAGS_NONE,
-                                        "org.freedesktop.sysupdate1",
-                                        object_path,
-                                        target->cancel,
-                                        on_target_proxy_ready,
-                                        target);
+  session_bus = g_bus_get_sync (G_BUS_TYPE_SESSION, NULL, &err);
+  if (session_bus == NULL) {
+    g_debug ("Failed to get session bus: %s", err->message);
+    return;
   }
+
+  /* phosh-os-updater is assumed always running as it needs to notify about updates */
+  self->os_updater = ms_dbus_os_updater_proxy_new_sync (session_bus,
+                                                        G_DBUS_PROXY_FLAGS_DO_NOT_AUTO_START,
+                                                        OS_UPDATER_BUS_NAME,
+                                                        OS_UPDATER_OBJECT_PATH,
+                                                        NULL,
+                                                        &err);
+  if (self->os_updater == NULL) {
+    g_debug ("Failed to get os-updater proxy: %s", err->message);
+    return;
+  }
+
+  g_signal_connect_object (self->os_updater,
+                           "notify::g-name-owner",
+                           G_CALLBACK (on_os_updater_name_owner_changed),
+                           self,
+                           G_CONNECT_SWAPPED);
+  g_signal_connect_object (self->os_updater,
+                           "notify::update-available",
+                           G_CALLBACK (on_os_updater_update_changed),
+                           self,
+                           G_CONNECT_SWAPPED);
+  g_signal_connect_object (self->os_updater,
+                           "notify::update-version",
+                           G_CALLBACK (on_os_updater_update_changed),
+                           self,
+                           G_CONNECT_SWAPPED);
+
+  on_os_updater_name_owner_changed (self);
+  on_os_updater_update_changed (self);
 }
-
-
 
 
 static void
@@ -786,6 +876,7 @@ ms_systemd_sysupdate_dispose (GObject *object)
   g_cancellable_cancel (self->cancel);
   g_clear_object (&self->cancel);
 
+  g_clear_object (&self->os_updater);
   g_clear_object (&self->manager);
   g_clear_object (&self->bus);
   g_clear_pointer (&self->targets, g_ptr_array_unref);
@@ -807,6 +898,8 @@ ms_systemd_sysupdate_class_init (MsSystemdSysupdateClass *klass)
   os_updater_class->cancel_fetch_update = ms_systemd_sysupdate_cancel_fetch_update;
   os_updater_class->install_update = ms_systemd_sysupdate_install_update;
   os_updater_class->cancel_install_update = ms_systemd_sysupdate_cancel_install_update;
+  os_updater_class->list_features = ms_systemd_sysupdate_list_features;
+  os_updater_class->set_feature_enabled = ms_systemd_sysupdate_set_feature_enabled;
 }
 
 

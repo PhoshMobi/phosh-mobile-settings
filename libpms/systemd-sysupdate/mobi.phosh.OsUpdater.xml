@@ -1,0 +1,9 @@
+<node>
+ <interface name="mobi.phosh.OsUpdater">
+  <property name="UpdateAvailable" type="b" access="read"/>
+  <property name="UpdateVersion" type="s" access="read"/>
+  <method name="ListFeatures">
+   <arg name="features" type="a{sa{sv}}" direction="out"/>
+  </method>
+ </interface>
+</node>
