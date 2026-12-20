@@ -76,7 +76,7 @@ libpms_generated_sources = [
   libpms_resources,
 ]
 
-libpms_lib = shared_library(
+libpms_lib = library(
   libname,
   libpms_public_sources + libpms_public_headers + libpms_private_sources,
   libpms_generated_sources,
