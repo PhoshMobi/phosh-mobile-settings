@@ -198,6 +198,9 @@
                     <property name="name">features</property>
                     <property name="title" translatable="yes">OS Features</property>
                     <property name="icon-name">application-x-addon-symbolic</property>
+                    <!-- TODO: enable one https://gitlab.gnome.org/GNOME/libadwaita/-/merge_requests/1858 is fixed
+                    <property name="visible">0</property>
+                    -->
                     <property name="child">
                       <object class="AdwPreferencesPage">
                         <child>
