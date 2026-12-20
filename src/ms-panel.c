@@ -309,9 +309,7 @@ ms_panel_add_toast (MsPanel *self, AdwToast *toast)
   MsPanelPrivate *priv = ms_panel_get_instance_private (self);
 
   g_return_if_fail (MS_IS_PANEL (self));
-
-  if (priv->toast_overlay == NULL)
-    return;
+  g_return_if_fail (ADW_IS_TOAST_OVERLAY (priv->toast_overlay));
 
   adw_toast_overlay_add_toast (priv->toast_overlay, toast);
 }
