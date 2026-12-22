@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: phosh-mobile-settings main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/"
 "issues\n"
-"POT-Creation-Date: 2026-12-10 14:57+0000\n"
-"PO-Revision-Date: 2026-12-11 01:26+0330\n"
+"POT-Creation-Date: 2026-12-20 12:36+0000\n"
+"PO-Revision-Date: 2026-12-23 01:46+0330\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian <fa@li.org>\n"
 "Language: fa\n"
@@ -122,7 +122,7 @@ msgid "Add Layout"
 msgstr "افزودن چینش"
 
 #: libpms/ms-osk-add-layout-dialog.ui:14 src/ui/ms-osk-add-shortcut-dialog.ui:17
-#: src/ui/ms-updates-panel.ui:96 src/ui/ms-updates-panel.ui:139
+#: src/ui/ms-updates-panel.ui:127 src/ui/ms-updates-panel.ui:170
 msgid "Cancel"
 msgstr "لغو"
 
@@ -130,7 +130,7 @@ msgstr "لغو"
 msgid "Add"
 msgstr "افزودن"
 
-#: libpms/ms-osk-add-layout-dialog.ui:40 src/ui/ms-lang-panel.ui:14
+#: libpms/ms-osk-add-layout-dialog.ui:40 src/ui/ms-lang-panel.ui:12
 #: src/ui/ms-window.ui:318 src/ui/ms-window.ui:326
 msgid "Language"
 msgstr "زبان"
@@ -299,7 +299,7 @@ msgstr[1] "هنگام ذخیره کردن %Ii خطا رخ دادند"
 msgid "You need to authenticate as administrator to save some settings"
 msgstr "ذخیرهٔ برخی تنظیمات نیازمند هوبت‌سنجی است"
 
-#: src/ms-alerts-panel.c:238
+#: src/ms-alerts-panel.c:237
 msgid "Could not get list of cell broadcast messages"
 msgstr "نتوانست سیاههٔ پیام‌های پخش وسیع سلولی ر بگیرد"
 
@@ -340,40 +340,40 @@ msgstr "حجم صدای هشدارهای اضطراری"
 msgid "Message of unknown severity"
 msgstr "پیام با شدّت نامعلوم"
 
-#: src/ms-feedback-panel.c:337
+#: src/ms-feedback-panel.c:338
 msgid "Sound file does not exist"
 msgstr "پروندهٔ صدا وجود ندارد"
 
-#: src/ms-feedback-panel.c:339
+#: src/ms-feedback-panel.c:340
 msgid "Sound file is corrupt"
 msgstr "پروندهٔ صدا خراب است"
 
-#: src/ms-feedback-panel.c:341
+#: src/ms-feedback-panel.c:342
 msgid "Failed to play sound"
 msgstr "شکست در پخش صد"
 
-#: src/ms-feedback-panel.c:380
+#: src/ms-feedback-panel.c:381
 #, c-format
 msgid "Playing %s"
 msgstr "پخش کردن %s"
 
 #. Translators: "low" categorizes notifications with minor importance
-#: src/ms-feedback-panel.c:578
+#: src/ms-feedback-panel.c:579
 msgid "low"
 msgstr "کم"
 
 #. Translators: "normal" categorizes notifications with standard importance
-#: src/ms-feedback-panel.c:581
+#: src/ms-feedback-panel.c:582
 msgid "normal"
 msgstr "معمولی"
 
 #. Translators: "critical" categorizes notifications with urgent importance
-#: src/ms-feedback-panel.c:584
+#: src/ms-feedback-panel.c:585
 msgid "critical"
 msgstr "بحرانی"
 
 #. Translators: "none" is the default for notifications with no specified importance
-#: src/ms-feedback-panel.c:588
+#: src/ms-feedback-panel.c:589
 msgid "none"
 msgstr "هیچ"
 
@@ -381,7 +381,7 @@ msgstr "هیچ"
 msgid "Mobile Settings Volume Control"
 msgstr "واپایش حجم صدای تنظیمات همراه"
 
-#: src/ms-lang-panel.c:80
+#: src/ms-lang-panel.c:78
 msgid "Failed to set system locale"
 msgstr "شکست در تنظیم اقلیم سامانه"
 
@@ -389,30 +389,30 @@ msgstr "شکست در تنظیم اقلیم سامانه"
 msgid "Failed to set lockscreen wallpaper"
 msgstr "شکست در تنظیم کاغذدیواری صفحهٔ قفل"
 
-#: src/ms-panel.c:54
+#: src/ms-panel.c:56
 msgid "Copied to clipboard"
 msgstr "در تخته‌گیره رونوشت شد"
 
-#: src/ms-osk-panel.c:550
+#: src/ms-osk-panel.c:549
 msgid "Shortcuts reset to defaults"
 msgstr "میان‌برها به پیش‌گزیده بازنشانی شدند"
 
 #. Translators: This reverts resetting keyboard shortcuts to defaults
-#: src/ms-osk-panel.c:560
+#: src/ms-osk-panel.c:559
 msgctxt "undo shortcuts"
 msgid "_Undo"
 msgstr "_برگردان"
 
 #. Translators: The default completer
-#: src/ms-osk-panel.c:818
+#: src/ms-osk-panel.c:816
 msgid "Default"
 msgstr "پیش‌گزیده"
 
-#: src/ms-osk-panel.c:819
+#: src/ms-osk-panel.c:817
 msgid "The default completer selected by the OSK"
 msgstr "تکمیلگر پیش‌گزیده به دست صفحعه‌کلید مجازی"
 
-#: src/ms-osk-panel.c:822
+#: src/ms-osk-panel.c:820
 msgid "No information available for this completer"
 msgstr "هیچ اطّلاعاتی از این رایانه موجود نیست"
 
@@ -506,34 +506,47 @@ msgid "Choose sound file"
 msgstr "گزینش پروندهٔ صدا"
 
 #. Translators: %s is a OS version number like 0.20260614
-#: src/ms-updates-panel.c:164
+#: src/ms-updates-panel.c:169
 #, c-format
 msgid "Update to %s"
 msgstr "به‌روز رسانی به %s"
 
-#: src/ms-updates-panel.c:197 src/ms-updates-panel.c:233
+#: src/ms-updates-panel.c:203 src/ms-updates-panel.c:241
 #, c-format
 msgid "OS update failed: %s"
 msgstr "به‌روز رسانی سیستم‌عامل شکست خورد: %s"
 
-#: src/ms-updates-panel.c:283
+#: src/ms-updates-panel.c:291
 #, c-format
 msgid "Canceling OS update failed: %s"
 msgstr "لغو کردن به‌روز رسانی سیستم‌عامل شکست خورد: %s"
 
-#: src/ms-updates-panel.c:346
+#: src/ms-updates-panel.c:354
 msgid "OS Update already in progress"
 msgstr "به‌روز رسانی سیستم‌عامل در حال انجام"
 
 #. Translators %s is an os version number like 0.20260614
-#: src/ms-updates-panel.c:354
+#: src/ms-updates-panel.c:362
 #, c-format
 msgid "Updating to %s…"
 msgstr "به‌روز کردن به %s…"
 
-#: src/ms-updates-panel.c:374
+#: src/ms-updates-panel.c:382
 msgid "OS update in progress"
 msgstr "در حال به‌روز رسانی سیستم‌عامل"
+
+#: src/ms-updates-panel.c:416
+#, c-format
+msgid "Changing OS feature failed: %s"
+msgstr "تغییر دادن ویژگی سیستم‌عامل شکست خورد: %s"
+
+#: src/ms-updates-panel.c:473
+msgid "Documentation"
+msgstr "مستندات"
+
+#: src/ms-updates-panel.c:518
+msgid "Failed to get OS features"
+msgstr "شکست در گرفتن ویژگی‌های سیستم‌عامل"
 
 #. Translators: "Full" represents the feedback profile with maximum haptic, led and sounds
 #: src/ms-util.c:170
@@ -554,11 +567,11 @@ msgstr "بی‌صدا"
 msgid "Choose Wallpaper"
 msgstr "گزینش کاغذدیواری"
 
-#: src/ms-window.c:175
+#: src/ms-window.c:227
 msgid "Configurable Tweaks"
 msgstr "سیخونک‌های قابل پیکربندی"
 
-#: src/ms-window.c:213
+#: src/ms-window.c:265
 msgid "Device"
 msgstr "افزاره"
 
@@ -602,11 +615,11 @@ msgstr "شمارهٔ سریال"
 msgid "Copy serial number"
 msgstr "رونوشت از شمارهٔ سریال"
 
-#: src/ui/ms-alerts-panel.ui:17
+#: src/ui/ms-alerts-panel.ui:15
 msgid "Unable To Receive Alerts"
 msgstr "ناتوان در دریافت هشدارها"
 
-#: src/ui/ms-alerts-panel.ui:18
+#: src/ui/ms-alerts-panel.ui:16
 msgid ""
 "Cannot receive Emergency Alerts on this device as no usable cellular modem is "
 "detected."
@@ -614,55 +627,55 @@ msgstr ""
 "از آن‌جا که هیچ مودم سلولی‌ای تشخیص داده نشد نمی‌توان هشدارهای اضطراری را روی این "
 "افزاره دریافت کرد."
 
-#: src/ui/ms-alerts-panel.ui:30
+#: src/ui/ms-alerts-panel.ui:28
 msgid "Emergency and Governmental Alerts"
 msgstr "هشدارهای اضطراری و دولتی"
 
-#: src/ui/ms-alerts-panel.ui:33
+#: src/ui/ms-alerts-panel.ui:31
 msgid "Extreme Threat Alerts"
 msgstr "هشدارهای تهدید فوق‌العاده"
 
-#: src/ui/ms-alerts-panel.ui:35
+#: src/ui/ms-alerts-panel.ui:33
 msgid "Display alerts for extreme threats to life and safety"
 msgstr "نمایش هشدارها برای تهدیدهای فوق‌العادهٔ جانی و امنیتی"
 
-#: src/ui/ms-alerts-panel.ui:41
+#: src/ui/ms-alerts-panel.ui:39
 msgid "Severe Threat Alerts"
 msgstr "هشدارهای تهدید جدی"
 
-#: src/ui/ms-alerts-panel.ui:43
+#: src/ui/ms-alerts-panel.ui:41
 msgid "Display alerts for severe threats to life and safety"
 msgstr "نمایش هشدارها برای تهدیدهای جدی جانی و امنیتی"
 
-#: src/ui/ms-alerts-panel.ui:49
+#: src/ui/ms-alerts-panel.ui:47
 msgid "Public Safety Alerts"
 msgstr "هشدارهای امنیتی عمومی"
 
-#: src/ui/ms-alerts-panel.ui:51
+#: src/ui/ms-alerts-panel.ui:49
 msgid "Show recommended actions to take in situations with a risk to safety"
 msgstr "نمایش کنش‌های توصیه شده برای انجام در مواقعی با خطر بالای امنیتی"
 
-#: src/ui/ms-alerts-panel.ui:57
+#: src/ui/ms-alerts-panel.ui:55
 msgid "Test alerts"
 msgstr "هشدارهای آزمون"
 
-#: src/ui/ms-alerts-panel.ui:59
+#: src/ui/ms-alerts-panel.ui:57
 msgid "Show periodic messages to test the alert system"
 msgstr "نمایش پیام‌های دوره‌ای برای آزمودن سامانهٔ هشدار"
 
-#: src/ui/ms-alerts-panel.ui:65
+#: src/ui/ms-alerts-panel.ui:63
 msgid "Amber alerts"
 msgstr "هشدارهای محیطی"
 
-#: src/ui/ms-alerts-panel.ui:67
+#: src/ui/ms-alerts-panel.ui:65
 msgid "Show messages about child abduction emergencies"
 msgstr "نمایش پیام‌های هشدار کودک‌ربایی"
 
-#: src/ui/ms-alerts-panel.ui:76
+#: src/ui/ms-alerts-panel.ui:74
 msgid "History of Emergency and Governmental Alerts"
 msgstr "تاریخچهٔ هشدارهای اضطراری و دولتی"
 
-#: src/ui/ms-alerts-panel.ui:82
+#: src/ui/ms-alerts-panel.ui:80
 msgid "No emergency alerts yet"
 msgstr "هنوز بدون هشدار اضطراری"
 
@@ -755,39 +768,39 @@ msgctxt "suspend setting"
 msgid "Enabled"
 msgstr "به کار افتاده"
 
-#: src/ui/ms-feedback-panel.ui:13
+#: src/ui/ms-feedback-panel.ui:11
 msgid "Sound Settings"
 msgstr "تنظیمات صدا"
 
-#: src/ui/ms-feedback-panel.ui:17
+#: src/ui/ms-feedback-panel.ui:15
 msgid "Play sound on adjusting volume sliders"
 msgstr "پخش صدا هنگام تنظیم کردن لغزنده‌های حجم صدا"
 
-#: src/ui/ms-feedback-panel.ui:33
+#: src/ui/ms-feedback-panel.ui:31
 msgid "Feedback Settings"
 msgstr "تنظیمات بازخورد"
 
-#: src/ui/ms-feedback-panel.ui:36
+#: src/ui/ms-feedback-panel.ui:34
 msgid "Feedback profile"
 msgstr "نمایهٔ بازخورد"
 
-#: src/ui/ms-feedback-panel.ui:37
+#: src/ui/ms-feedback-panel.ui:35
 msgid "The global maximum feedback profile"
 msgstr "نمایهٔ بازخوردی بیشینهٔ عمومی"
 
-#: src/ui/ms-feedback-panel.ui:52
+#: src/ui/ms-feedback-panel.ui:50
 msgid "Prefer flash"
 msgstr "ترجیح فلاش"
 
-#: src/ui/ms-feedback-panel.ui:53
+#: src/ui/ms-feedback-panel.ui:51
 msgid "Prefer camera flash over status LED when available"
 msgstr "ترجیح فلاش دوربین به چراغ وضعیت هنگام موجود بودن"
 
-#: src/ui/ms-feedback-panel.ui:59
+#: src/ui/ms-feedback-panel.ui:57
 msgid "Silence by volume button press"
 msgstr "خموشی با زدن دکمهٔ صدا"
 
-#: src/ui/ms-feedback-panel.ui:60
+#: src/ui/ms-feedback-panel.ui:58
 msgid ""
 "When locked put the phone in silent mode when pressing the button that lowers the "
 "volume on incoming calls"
@@ -795,105 +808,105 @@ msgstr ""
 "هنگام قفل بودن تلفن را با فشردن دکمهٔ کاهش حجم صدا موقع زنگ خوردن به حالت بی‌صدا می‌برد"
 
 #. Translators: Strength of the haptic motor
-#: src/ui/ms-feedback-panel.ui:66
+#: src/ui/ms-feedback-panel.ui:64
 msgid "Haptic strength"
 msgstr "قدرت لرزش"
 
-#: src/ui/ms-feedback-panel.ui:67
+#: src/ui/ms-feedback-panel.ui:65
 msgid "Maximum haptic feedback strength percentage"
 msgstr "بیشینهٔ درصد قدرت بازخورد لرزشی"
 
-#: src/ui/ms-feedback-panel.ui:86
+#: src/ui/ms-feedback-panel.ui:84
 msgid "Per Application settings"
 msgstr "تنظیمات به ازای برنامه"
 
-#: src/ui/ms-feedback-panel.ui:99 src/ui/ms-window.ui:161
+#: src/ui/ms-feedback-panel.ui:97 src/ui/ms-window.ui:161
 msgid "Sounds"
 msgstr "صداها"
 
-#: src/ui/ms-feedback-panel.ui:100
+#: src/ui/ms-feedback-panel.ui:98
 msgid "The sound to use for certain events"
 msgstr "صدای استفاده شده برای رویدادهای خاص"
 
-#: src/ui/ms-feedback-panel.ui:114
+#: src/ui/ms-feedback-panel.ui:112
 msgid "Phone Calls"
 msgstr "تماس‌های تلفنی"
 
-#: src/ui/ms-feedback-panel.ui:126
+#: src/ui/ms-feedback-panel.ui:124
 msgid "SMS"
 msgstr "پیامک"
 
-#: src/ui/ms-feedback-panel.ui:138 src/ui/ms-feedback-panel.ui:207
+#: src/ui/ms-feedback-panel.ui:136 src/ui/ms-feedback-panel.ui:205
 msgid "Instant Messages"
 msgstr "پیام‌های فوری"
 
-#: src/ui/ms-feedback-panel.ui:151
+#: src/ui/ms-feedback-panel.ui:149
 msgid "Alarm Clock"
 msgstr "ساعت زنگ‌دار"
 
-#: src/ui/ms-feedback-panel.ui:162
+#: src/ui/ms-feedback-panel.ui:160
 msgid "Screen Wakeup"
 msgstr "بیدار شدن صفحه"
 
-#: src/ui/ms-feedback-panel.ui:165
+#: src/ui/ms-feedback-panel.ui:163
 msgid "Notification urgency that lights up the screen"
 msgstr "ضروریت آگاهی‌ای که صفحه را روشن می‌کند"
 
-#: src/ui/ms-feedback-panel.ui:183
+#: src/ui/ms-feedback-panel.ui:181
 msgid "Notification categories that wake up the screen independent from their urgency"
 msgstr "دسته‌های آگاهی که مستقل از ضرورتشان صفحه را برمی‌خیزانند"
 
-#: src/ui/ms-feedback-panel.ui:186
+#: src/ui/ms-feedback-panel.ui:184
 msgid "Calls"
 msgstr "تماس‌ها"
 
-#: src/ui/ms-feedback-panel.ui:187
+#: src/ui/ms-feedback-panel.ui:185
 msgid "A generic audio or video call notification"
 msgstr "آگاهی عمومی تماس صوتی یا تصویری"
 
-#: src/ui/ms-feedback-panel.ui:193
+#: src/ui/ms-feedback-panel.ui:191
 msgid "Device events"
 msgstr "رویدادهای افزاره"
 
-#: src/ui/ms-feedback-panel.ui:194
+#: src/ui/ms-feedback-panel.ui:192
 msgid "A generic device-related notification"
 msgstr "آگاهی عمومی مربوط به افزاره"
 
-#: src/ui/ms-feedback-panel.ui:200
+#: src/ui/ms-feedback-panel.ui:198
 msgid "Emails"
 msgstr "رایانامه‌ها"
 
-#: src/ui/ms-feedback-panel.ui:201
+#: src/ui/ms-feedback-panel.ui:199
 msgid "A generic e-mail-related notification"
 msgstr "آگاهی عمومی مربوط به رایانامه"
 
-#: src/ui/ms-feedback-panel.ui:208
+#: src/ui/ms-feedback-panel.ui:206
 msgid "A generic instant message-related notification"
 msgstr "آگاهی عمومی مربوط به پیام فوری"
 
-#: src/ui/ms-feedback-panel.ui:214
+#: src/ui/ms-feedback-panel.ui:212
 msgid "Network events"
 msgstr "رویدادهای شبکه"
 
-#: src/ui/ms-feedback-panel.ui:215
+#: src/ui/ms-feedback-panel.ui:213
 msgid "A generic network notification"
 msgstr "آگاهی عمومی شبکه"
 
 #. Translators: "presence change" means coming online or going offline,
 #. like in an instant messenger.
-#: src/ui/ms-feedback-panel.ui:223
+#: src/ui/ms-feedback-panel.ui:221
 msgid "Presence changes"
 msgstr "تغییرات حضور"
 
-#: src/ui/ms-feedback-panel.ui:224
+#: src/ui/ms-feedback-panel.ui:222
 msgid "A generic presence change notification"
 msgstr "آگاهی عمومی دگرگونی حضور"
 
-#: src/ui/ms-feedback-panel.ui:230
+#: src/ui/ms-feedback-panel.ui:228
 msgid "File transfers"
 msgstr "انتفال پرونده‌ها"
 
-#: src/ui/ms-feedback-panel.ui:231
+#: src/ui/ms-feedback-panel.ui:229
 msgid "A generic file transfer or download notification"
 msgstr "آگاهی عمومی بارگیری یا انتقال پرونده"
 
@@ -909,77 +922,77 @@ msgstr "کاره‌های پنهان"
 msgid "No Apps are Currently Hidden"
 msgstr "در حال حاضر هیچ کاره‌ای پنهان نیست"
 
-#: src/ui/ms-lang-panel.ui:15
+#: src/ui/ms-lang-panel.ui:13
 msgid "The language of the user interface"
 msgstr "زبان میانای کاربری"
 
-#: src/ui/ms-lang-panel.ui:18
+#: src/ui/ms-lang-panel.ui:16
 msgid "_Language"
 msgstr "_زبان"
 
-#: src/ui/ms-lang-panel.ui:45
+#: src/ui/ms-lang-panel.ui:41
 msgid "Language change requires logout or restart"
 msgstr "تغییر زبان نیازمند خروج یا آغاز دوباره است"
 
-#: src/ui/ms-lang-panel.ui:46
+#: src/ui/ms-lang-panel.ui:42
 msgid "Logout"
 msgstr "خروج"
 
-#: src/ui/ms-lockscreen-panel.ui:14
+#: src/ui/ms-lockscreen-panel.ui:12
 msgid "Locking and unlocking"
 msgstr "قفل و قفل‌گشایی"
 
-#: src/ui/ms-lockscreen-panel.ui:18
+#: src/ui/ms-lockscreen-panel.ui:16
 msgid "Shuffle keypad"
 msgstr "در هم ریختن شماره‌ها"
 
-#: src/ui/ms-lockscreen-panel.ui:19
+#: src/ui/ms-lockscreen-panel.ui:17
 msgid "Whether to shuffle the numbers on the keypad"
 msgstr "این که رقم‌های روی صفحه در هم ریخته شوند یا نه"
 
-#: src/ui/ms-lockscreen-panel.ui:25
+#: src/ui/ms-lockscreen-panel.ui:23
 msgid "Require authentication to unlock"
 msgstr "قفل‌گشایی نیازمند هویت‌سنجی"
 
-#: src/ui/ms-lockscreen-panel.ui:26
+#: src/ui/ms-lockscreen-panel.ui:24
 msgid "Require typing PIN or password to unlock the device"
 msgstr "قفل‌گشایی افزاره نیازمند نوشتن پین یا گذرواژه است"
 
-#: src/ui/ms-lockscreen-panel.ui:32
+#: src/ui/ms-lockscreen-panel.ui:30
 msgid "Automatic screen lock delay"
 msgstr "تأخیر قفل صفحهٔ خودکار"
 
-#: src/ui/ms-lockscreen-panel.ui:33
+#: src/ui/ms-lockscreen-panel.ui:31
 msgid "Seconds from screen blank to screen lock"
 msgstr "ثانیه‌ها از سیاه شدن صفحه تا قفل"
 
-#: src/ui/ms-lockscreen-panel.ui:52 src/ui/ms-overview-panel.ui:92
+#: src/ui/ms-lockscreen-panel.ui:50 src/ui/ms-overview-panel.ui:92
 msgid "Background"
 msgstr "پس‌زمینه"
 
-#: src/ui/ms-lockscreen-panel.ui:58 src/ui/ms-overview-panel.ui:98
+#: src/ui/ms-lockscreen-panel.ui:56 src/ui/ms-overview-panel.ui:98
 msgid "_Select Wallpaper…"
 msgstr "_گزینش کاغذدیواری…"
 
-#: src/ui/ms-lockscreen-panel.ui:70 src/ui/ms-overview-panel.ui:110
+#: src/ui/ms-lockscreen-panel.ui:68 src/ui/ms-overview-panel.ui:110
 msgid "Use wallpaper"
 msgstr "استفاده از کاغذدیواری"
 
-#: src/ui/ms-lockscreen-panel.ui:71 src/ui/ms-overview-panel.ui:111
+#: src/ui/ms-lockscreen-panel.ui:69 src/ui/ms-overview-panel.ui:111
 msgid "Whether to show a colorful wallpaper"
 msgstr "این که کاغذدیواری رنگی نشان داده شود یا نه"
 
-#: src/ui/ms-lockscreen-panel.ui:79 src/ui/ms-window.ui:205
+#: src/ui/ms-lockscreen-panel.ui:77 src/ui/ms-window.ui:205
 msgid "Widgets"
 msgstr "ابزارک‌ها"
 
-#: src/ui/ms-lockscreen-panel.ui:80
+#: src/ui/ms-lockscreen-panel.ui:78
 msgid "Additional widgets for the lock screen"
 msgstr "ابزارک‌های اضافی برای صفحهٔ قفل"
 
 #. Translators: Title for a dialog to add a new on-screen keyboard shortcut
 #. Translators: Label for a button that allows the user to add a new keyboard shortcut
-#: src/ui/ms-osk-add-shortcut-dialog.ui:7 src/ui/ms-osk-panel.ui:170
+#: src/ui/ms-osk-add-shortcut-dialog.ui:7 src/ui/ms-osk-panel.ui:168
 msgid "Add Shortcut"
 msgstr "افزودن میان‌بر"
 
@@ -1007,147 +1020,147 @@ msgstr "_کلید میان‌بر"
 msgid "Shortcut Preview"
 msgstr "پیش‌نمایش میان‌بر"
 
-#: src/ui/ms-osk-panel.ui:15
+#: src/ui/ms-osk-panel.ui:13
 msgid "Enable _On Screen Keyboard"
 msgstr "به کار انداختن صفحه‌کلید مجازی"
 
-#: src/ui/ms-osk-panel.ui:16
+#: src/ui/ms-osk-panel.ui:14
 msgid "Whether to show the on screen keyboard when needed"
 msgstr "این که صفحه‌کلید مجازی هنگام نیاز نشان داده شود یا نه"
 
-#: src/ui/ms-osk-panel.ui:22
+#: src/ui/ms-osk-panel.ui:20
 msgid "Unfold long-press"
 msgstr "نگه داشتتن برای جمع کردن"
 
-#: src/ui/ms-osk-panel.ui:23
+#: src/ui/ms-osk-panel.ui:21
 msgid "How long to press the center of the home bar to unfold the on screen keyboard"
 msgstr "چه قدر باید مرکز نوار خانه نگه داشته شود تا صفحه‌کلید مجازی جمع شود"
 
 #. Translators: abbreviation for less than or equal to 0.5 second interval of time
-#: src/ui/ms-osk-panel.ui:28
+#: src/ui/ms-osk-panel.ui:26
 msgid "short"
 msgstr "کوتاه"
 
 #. Translators: abbreviation for 1 second interval of time
-#: src/ui/ms-osk-panel.ui:30
+#: src/ui/ms-osk-panel.ui:28
 msgctxt "press interval"
 msgid "normal"
 msgstr "عادی"
 
 #. Translators: abbreviation for greater than or equal to 1.5 second interval of time
-#: src/ui/ms-osk-panel.ui:32
+#: src/ui/ms-osk-panel.ui:30
 msgid "long"
 msgstr "بلند"
 
-#: src/ui/ms-osk-panel.ui:40
+#: src/ui/ms-osk-panel.ui:38
 msgid "Ignore hardware keyboard"
 msgstr "چشم‌پوشی از صفحه‌کلید سخت‌افزاری"
 
-#: src/ui/ms-osk-panel.ui:41
+#: src/ui/ms-osk-panel.ui:39
 msgid "Whether to show the on screen keyboard when a physical keyboard is present"
 msgstr "این که هنگام وجود صفحه‌کلید سخت‌افزاری، صفحه‌کلید مجازی نشان داده شود یا نه"
 
-#: src/ui/ms-osk-panel.ui:48
+#: src/ui/ms-osk-panel.ui:46
 msgid "Key indicator popup"
 msgstr "بالاپریدنی نشانگر کلید"
 
-#: src/ui/ms-osk-panel.ui:49
+#: src/ui/ms-osk-panel.ui:47
 msgid "Whether to show a popover indicating the currently pressed key"
 msgstr "این که بالاپریدنی‌ای کلید فشردهٔ کنونی را نشان دهد یا نه"
 
-#: src/ui/ms-osk-panel.ui:61
+#: src/ui/ms-osk-panel.ui:59
 msgid "Keyboard height in portrait mode"
 msgstr "بلندای صفحه‌کلید در حالت عمودی"
 
-#: src/ui/ms-osk-panel.ui:62
+#: src/ui/ms-osk-panel.ui:60
 msgid "When the screen is taller than wide"
 msgstr "هنگامی که صفحه بلندتر از پهناست"
 
-#: src/ui/ms-osk-panel.ui:78
+#: src/ui/ms-osk-panel.ui:76
 msgid "Keyboard height in landscape mode"
 msgstr "بلندای صفحه‌کلید در حالت افقی"
 
-#: src/ui/ms-osk-panel.ui:79
+#: src/ui/ms-osk-panel.ui:77
 msgid "When the screen is wider than tall"
 msgstr "هنگامی که صفحه پهن‌تر از بلنداست"
 
-#: src/ui/ms-osk-panel.ui:103 src/ui/ms-window.ui:184
+#: src/ui/ms-osk-panel.ui:101 src/ui/ms-window.ui:184
 msgid "Scaling"
 msgstr "مقیاس"
 
-#: src/ui/ms-osk-panel.ui:106
+#: src/ui/ms-osk-panel.ui:104
 msgid "Keep physical size constant"
 msgstr "ثابت نگه داشتن اندازهٔ فیزیکی"
 
-#: src/ui/ms-osk-panel.ui:107
+#: src/ui/ms-osk-panel.ui:105
 msgid "Ensure OSK is large enough in high screen resolutions"
 msgstr ""
 "اطمینان از به اندازهٔ کافی بزرگ بودن صفحه‌کلید مجازی در صفحه‌های با تفکیک‌پذیری زیاد"
 
-#: src/ui/ms-osk-panel.ui:113
+#: src/ui/ms-osk-panel.ui:111
 msgid "Add empty space below keys"
 msgstr "افزودن فضای خالی زیر کلیدها"
 
-#: src/ui/ms-osk-panel.ui:114
+#: src/ui/ms-osk-panel.ui:112
 msgid "Whether to add an empty area below the OSK's keys to shift it upward."
 msgstr ""
 "این که زیر کلیدهای صفحه‌کلید مجازی فضایی خالی برای بالاتر آوردنش اضافه شود یا نه."
 
-#: src/ui/ms-osk-panel.ui:124
+#: src/ui/ms-osk-panel.ui:122
 msgid "Text Completion"
 msgstr "کامل کردن متن"
 
-#: src/ui/ms-osk-panel.ui:127
+#: src/ui/ms-osk-panel.ui:125
 msgid "Opportunistic word completion"
 msgstr "کامل کردن متن خوشبینانه"
 
-#: src/ui/ms-osk-panel.ui:128
+#: src/ui/ms-osk-panel.ui:126
 msgid "Enable word completion when the app indicates it is useful"
 msgstr "به کار انداختن کامل کردن متن هنگامی که کاره مفید بودنش را مشخّص کند"
 
-#: src/ui/ms-osk-panel.ui:135
+#: src/ui/ms-osk-panel.ui:133
 msgid "Toggle via OSK menu"
 msgstr "تغییر وضعیت با فهرست"
 
-#: src/ui/ms-osk-panel.ui:136
+#: src/ui/ms-osk-panel.ui:134
 msgid "Allow to toggle word completion via the keyboard's menu button"
 msgstr "اجازه به تغییر وضعیت کامل کردن متن با دکمهٔ فهرست صفحه‌کلید"
 
-#: src/ui/ms-osk-panel.ui:142
+#: src/ui/ms-osk-panel.ui:140
 msgid "Default Completer"
 msgstr "کامل کنندهٔ پیش‌گزیده"
 
-#: src/ui/ms-osk-panel.ui:143
+#: src/ui/ms-osk-panel.ui:141
 msgid "The default completion engine to use"
 msgstr "موتور تکمیل پیش‌گزیده برای استفاده"
 
 #. Translators: Space is the ' ' character here
-#: src/ui/ms-osk-panel.ui:152
+#: src/ui/ms-osk-panel.ui:150
 msgid "Handle space around punctuation characters"
 msgstr "مدیریت فاصله‌های اطراف نویسه‌های سجاوندی"
 
 #. Translators: Space is the ' ' character here
-#: src/ui/ms-osk-panel.ui:154
+#: src/ui/ms-osk-panel.ui:152
 msgid "This also swaps the space and punctuation characters after word completion"
 msgstr "همچنین فاصلخ و نویسه‌های سجاوندی را پس از تکمیل واژه جابه‌جا می‌کند"
 
-#: src/ui/ms-osk-panel.ui:162
+#: src/ui/ms-osk-panel.ui:160
 msgid "Terminal Layout"
 msgstr "چینش پایانه"
 
-#: src/ui/ms-osk-panel.ui:181
+#: src/ui/ms-osk-panel.ui:179
 msgid "Shortcuts"
 msgstr "میان‌برها"
 
-#: src/ui/ms-osk-panel.ui:182
+#: src/ui/ms-osk-panel.ui:180
 msgid "The shortcuts available in the shortcuts bar"
 msgstr "میان‌برهای موجود در نوار میان‌برها"
 
-#: src/ui/ms-osk-panel.ui:190
+#: src/ui/ms-osk-panel.ui:188
 msgid "Reset to default"
 msgstr "بازنشانی به پیش‌گزیده"
 
-#: src/ui/ms-osk-panel.ui:191
+#: src/ui/ms-osk-panel.ui:189
 msgid "Reset the shortcut bar to its default layout"
 msgstr "بازنشانی نوار میان‌برها به چینش پیش‌گزیده‌اش"
 
@@ -1297,41 +1310,54 @@ msgstr "نقشک‌های وضعیت"
 msgid "Enable additional status icons in the top bar"
 msgstr "به کار انداختن نقشک‌های وضعیت در نوار بالایی"
 
-#: src/ui/ms-updates-panel.ui:12
+#: src/ui/ms-updates-panel.ui:36 src/ui/ms-window.ui:362
+msgid "OS Updates"
+msgstr "به‌روز رسانی سیستم‌عامل"
+
+#: src/ui/ms-updates-panel.ui:43
 msgid "OS updates require a system restart"
 msgstr "به‌روز رسانی سیستم‌عامل نیازمند آغاز دوباره است"
 
-#: src/ui/ms-updates-panel.ui:13
+#: src/ui/ms-updates-panel.ui:44
 msgid "Restart"
 msgstr "آغاز دوباره"
 
-#: src/ui/ms-updates-panel.ui:34
+#: src/ui/ms-updates-panel.ui:65
 msgid "Looking for updates…"
 msgstr "گشتن برای به‌روز رسانی‌ها…"
 
-#: src/ui/ms-updates-panel.ui:45
+#: src/ui/ms-updates-panel.ui:76
 msgid "Everything up to date"
 msgstr "همه‌چیز به روز"
 
-#: src/ui/ms-updates-panel.ui:46
+#: src/ui/ms-updates-panel.ui:77
 msgid "There are no OS updates available"
 msgstr "هیچ به‌روز رسانی سیستم‌عاملی موجود نیست"
 
-#: src/ui/ms-updates-panel.ui:57
+#: src/ui/ms-updates-panel.ui:88
 msgid "Updates available"
 msgstr "به‌روز رسانی‌ها موجودند"
 
-#: src/ui/ms-updates-panel.ui:58
+#: src/ui/ms-updates-panel.ui:89
 msgid "There are OS updates available"
 msgstr "به‌روز رسانی‌های سیستم‌عامل موجودند"
 
-#: src/ui/ms-updates-panel.ui:79
+#: src/ui/ms-updates-panel.ui:110
 msgid "Fetching OS update…"
 msgstr "واکشیدن به‌روز رسانی سیستم‌عامل…"
 
-#: src/ui/ms-updates-panel.ui:122
+#: src/ui/ms-updates-panel.ui:153
 msgid "Installing OS update…"
 msgstr "نصب کردن به‌روز رسانی سیستم‌عامل…"
+
+#: src/ui/ms-updates-panel.ui:199
+msgid "OS Features"
+msgstr "ویژگی‌های سیستم‌عامل"
+
+#. translators: This is an OS feature. E.g. "development tools" or "Waydroid"
+#: src/ui/ms-updates-panel.ui:209
+msgid "Features become available after the next OS update"
+msgstr "ویژگی‌ها پس از به‌روز رسانی بعدی سیستم‌عامل موجود می‌شوند"
 
 #: src/ui/ms-welcome-panel.ui:8
 msgid "Welcome to Mobile Settings"
@@ -1487,102 +1513,98 @@ msgstr "بلندگو"
 msgid "microphone"
 msgstr "صدابَر"
 
-#: src/ui/ms-window.ui:362
-msgid "OS Updates"
-msgstr "به‌روز رسانی سیستم‌عامل"
-
-#: src/ui/ms-window.ui:370
+#: src/ui/ms-window.ui:371
 msgid "Updates"
 msgstr "به‌روز رسانی‌ها"
 
-#: src/ui/ms-window.ui:382 src/ui/ms-window.ui:390
+#: src/ui/ms-window.ui:383 src/ui/ms-window.ui:391
 msgid "About"
 msgstr "درباره"
 
-#: src/ui/ms-window.ui:401
+#: src/ui/ms-window.ui:402
 msgid "Wi-Fi"
 msgstr "وای‌فای"
 
-#: src/ui/ms-window.ui:405
+#: src/ui/ms-window.ui:406
 msgid "Connectivity"
 msgstr "اتّصال"
 
-#: src/ui/ms-window.ui:412
+#: src/ui/ms-window.ui:413
 msgid "wifi"
 msgstr "وای‌فای"
 
-#: src/ui/ms-window.ui:413
+#: src/ui/ms-window.ui:414
 msgid "wlan"
 msgstr "شبکهٔ محلّی بی‌سیم"
 
 #. translators: network is used a a search keyword here
-#: src/ui/ms-window.ui:414 src/ui/ms-window.ui:436
+#: src/ui/ms-window.ui:415 src/ui/ms-window.ui:437
 msgid "network"
 msgstr "شبکه"
 
-#: src/ui/ms-window.ui:426
+#: src/ui/ms-window.ui:427
 msgid "Network"
 msgstr "شبکه"
 
 #. translators: vpn is used a a search keyword here
-#: src/ui/ms-window.ui:438
+#: src/ui/ms-window.ui:439
 msgid "vpn"
 msgstr "وی‌پی‌ان"
 
 #. translators: this is a network proxy
-#: src/ui/ms-window.ui:440
+#: src/ui/ms-window.ui:441
 msgid "proxy"
 msgstr "پیشکار"
 
-#: src/ui/ms-window.ui:452
+#: src/ui/ms-window.ui:453
 msgid "Bluetooth"
 msgstr "بلوتوث"
 
-#: src/ui/ms-window.ui:461
+#: src/ui/ms-window.ui:462
 msgid "bluetooth"
 msgstr "بلوتوث"
 
-#: src/ui/ms-window.ui:473
+#: src/ui/ms-window.ui:474
 msgid "Cellular"
 msgstr "سلولی"
 
-#: src/ui/ms-window.ui:482
+#: src/ui/ms-window.ui:483
 msgid "wwan"
 msgstr "شبکهٔ وسیع بی‌سیم"
 
-#: src/ui/ms-window.ui:483
+#: src/ui/ms-window.ui:484
 msgid "modem"
 msgstr "مودم"
 
-#: src/ui/ms-window.ui:484
+#: src/ui/ms-window.ui:485
 msgid "gesm"
 msgstr "جی‌اس‌ام"
 
-#: src/ui/ms-window.ui:485
+#: src/ui/ms-window.ui:486
 msgid "lte"
 msgstr "ال‌تی‌ای"
 
-#: src/ui/ms-window.ui:497
+#: src/ui/ms-window.ui:498
 msgid "Online Accounts"
 msgstr "حساب‌های برخط"
 
-#: src/ui/ms-window.ui:506
+#: src/ui/ms-window.ui:507
 msgid "account"
 msgstr "حساب"
 
-#: src/ui/ms-window.ui:507
+#: src/ui/ms-window.ui:508
 msgid "email"
 msgstr "رایانامه"
 
-#: src/ui/ms-window.ui:532
+#: src/ui/ms-window.ui:533
 msgid "_Show Configurable Tweaks"
 msgstr "_نمایش سیخونک‌های قابل پیکربندی"
 
-#: src/ui/ms-window.ui:539
+#: src/ui/ms-window.ui:540
 msgid "_Keyboard Shortcuts"
 msgstr "_میان‌برهای صفحه‌کلید"
 
-#: src/ui/ms-window.ui:543
+#: src/ui/ms-window.ui:544
 msgid "_About Mobile Settings"
 msgstr "_دربارهٔ تنظیمات همراه"
 
