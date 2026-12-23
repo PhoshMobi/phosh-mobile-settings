@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: phosh-mobile-settings main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh-mobile-"
 "settings/-/issues\n"
-"POT-Creation-Date: 2026-12-10 14:57+0000\n"
-"PO-Revision-Date: 2026-12-10 22:28+0100\n"
+"POT-Creation-Date: 2026-12-20 12:36+0000\n"
+"PO-Revision-Date: 2026-12-23 09:05+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -124,8 +124,8 @@ msgid "Add Layout"
 msgstr "Dodaj postavitev"
 
 #: libpms/ms-osk-add-layout-dialog.ui:14
-#: src/ui/ms-osk-add-shortcut-dialog.ui:17 src/ui/ms-updates-panel.ui:96
-#: src/ui/ms-updates-panel.ui:139
+#: src/ui/ms-osk-add-shortcut-dialog.ui:17 src/ui/ms-updates-panel.ui:127
+#: src/ui/ms-updates-panel.ui:170
 msgid "Cancel"
 msgstr "Prekliči"
 
@@ -134,7 +134,7 @@ msgstr "Prekliči"
 msgid "Add"
 msgstr "Dodaj"
 
-#: libpms/ms-osk-add-layout-dialog.ui:40 src/ui/ms-lang-panel.ui:14
+#: libpms/ms-osk-add-layout-dialog.ui:40 src/ui/ms-lang-panel.ui:12
 #: src/ui/ms-window.ui:318 src/ui/ms-window.ui:326
 msgid "Language"
 msgstr "Jezik"
@@ -311,7 +311,7 @@ msgstr[3] "Med shranjevanjem je prišlo do %i napak"
 msgid "You need to authenticate as administrator to save some settings"
 msgstr "Za shranjevanje nekaterih nastavitev so zahtevane skrbniške pravice"
 
-#: src/ms-alerts-panel.c:238
+#: src/ms-alerts-panel.c:237
 msgid "Could not get list of cell broadcast messages"
 msgstr "Ni bilo mogoče dobiti seznama oddajnih sporočil telefona"
 
@@ -352,40 +352,40 @@ msgstr "Glasnost opozoril v sili"
 msgid "Message of unknown severity"
 msgstr "Sporočilo neznane resnosti"
 
-#: src/ms-feedback-panel.c:337
+#: src/ms-feedback-panel.c:338
 msgid "Sound file does not exist"
 msgstr "Zvočna datoteka ne obstaja"
 
-#: src/ms-feedback-panel.c:339
+#: src/ms-feedback-panel.c:340
 msgid "Sound file is corrupt"
 msgstr "Zvočna datoteka je okvarjena"
 
-#: src/ms-feedback-panel.c:341
+#: src/ms-feedback-panel.c:342
 msgid "Failed to play sound"
 msgstr "Predvajanje zvoka ni uspelo"
 
-#: src/ms-feedback-panel.c:380
+#: src/ms-feedback-panel.c:381
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
 
 #. Translators: "low" categorizes notifications with minor importance
-#: src/ms-feedback-panel.c:578
+#: src/ms-feedback-panel.c:579
 msgid "low"
 msgstr "nizko"
 
 #. Translators: "normal" categorizes notifications with standard importance
-#: src/ms-feedback-panel.c:581
+#: src/ms-feedback-panel.c:582
 msgid "normal"
 msgstr "navadno"
 
 #. Translators: "critical" categorizes notifications with urgent importance
-#: src/ms-feedback-panel.c:584
+#: src/ms-feedback-panel.c:585
 msgid "critical"
 msgstr "kritično"
 
 #. Translators: "none" is the default for notifications with no specified importance
-#: src/ms-feedback-panel.c:588
+#: src/ms-feedback-panel.c:589
 msgid "none"
 msgstr "brez"
 
@@ -393,7 +393,7 @@ msgstr "brez"
 msgid "Mobile Settings Volume Control"
 msgstr "Nastavitve mobilnega telefona - Nadzor glasnosti"
 
-#: src/ms-lang-panel.c:80
+#: src/ms-lang-panel.c:78
 msgid "Failed to set system locale"
 msgstr "Področne nastavitve sistema ni možno nastaviti"
 
@@ -401,31 +401,31 @@ msgstr "Področne nastavitve sistema ni možno nastaviti"
 msgid "Failed to set lockscreen wallpaper"
 msgstr "Nastavitev slike ozadja zaklenjenega zaslona ni uspela"
 
-#: src/ms-panel.c:54
+#: src/ms-panel.c:56
 msgid "Copied to clipboard"
 msgstr "Kopirano na odložišče"
 
-#: src/ms-osk-panel.c:550
+#: src/ms-osk-panel.c:549
 msgid "Shortcuts reset to defaults"
 msgstr "Ponastavi bližnjice na privzete"
 
 #. Translators: This reverts resetting keyboard shortcuts to defaults
-#: src/ms-osk-panel.c:560
+#: src/ms-osk-panel.c:559
 msgctxt "undo shortcuts"
 msgid "_Undo"
 msgstr "_Razveljavi"
 
 #. Translators: The default completer
-#: src/ms-osk-panel.c:818
+#: src/ms-osk-panel.c:816
 msgid "Default"
 msgstr "Privzeto"
 
-#: src/ms-osk-panel.c:819
+#: src/ms-osk-panel.c:817
 msgid "The default completer selected by the OSK"
 msgstr ""
 "Privzeti uporabljeni mehanizem za dokončanje po izboru zaslonske tipkovnice"
 
-#: src/ms-osk-panel.c:822
+#: src/ms-osk-panel.c:820
 msgid "No information available for this completer"
 msgstr "Za ta mehanizem za dokončanje ni na voljo nobenih informacij"
 
@@ -522,34 +522,47 @@ msgid "Choose sound file"
 msgstr "Izberite zvočno datoteko"
 
 #. Translators: %s is a OS version number like 0.20260614
-#: src/ms-updates-panel.c:164
+#: src/ms-updates-panel.c:169
 #, c-format
 msgid "Update to %s"
 msgstr "Posodobi na %s"
 
-#: src/ms-updates-panel.c:197 src/ms-updates-panel.c:233
+#: src/ms-updates-panel.c:203 src/ms-updates-panel.c:241
 #, c-format
 msgid "OS update failed: %s"
 msgstr "Posodobitev operacijskega sistema ni uspela: %s"
 
-#: src/ms-updates-panel.c:283
+#: src/ms-updates-panel.c:291
 #, c-format
 msgid "Canceling OS update failed: %s"
 msgstr "Preklic posodobitve OS ni uspel: %s"
 
-#: src/ms-updates-panel.c:346
+#: src/ms-updates-panel.c:354
 msgid "OS Update already in progress"
 msgstr "Posodobitev OS že poteka"
 
 #. Translators %s is an os version number like 0.20260614
-#: src/ms-updates-panel.c:354
+#: src/ms-updates-panel.c:362
 #, c-format
 msgid "Updating to %s…"
 msgstr "Poteka posodabljanje na %s …"
 
-#: src/ms-updates-panel.c:374
+#: src/ms-updates-panel.c:382
 msgid "OS update in progress"
 msgstr "Posodobitev OS je v teku"
+
+#: src/ms-updates-panel.c:416
+#, c-format
+msgid "Changing OS feature failed: %s"
+msgstr "Sprememba funkcije op. sistema ni uspela: %s"
+
+#: src/ms-updates-panel.c:473
+msgid "Documentation"
+msgstr "Dokumentacija"
+
+#: src/ms-updates-panel.c:518
+msgid "Failed to get OS features"
+msgstr "Pridobivanje funkcij op. sistema ni uspelo"
 
 #. Translators: "Full" represents the feedback profile with maximum haptic, led and sounds
 #: src/ms-util.c:170
@@ -570,11 +583,11 @@ msgstr "Tiho"
 msgid "Choose Wallpaper"
 msgstr "Izberite sliko ozadja"
 
-#: src/ms-window.c:175
+#: src/ms-window.c:227
 msgid "Configurable Tweaks"
 msgstr "Nastavljive prilagoditve"
 
-#: src/ms-window.c:213
+#: src/ms-window.c:265
 msgid "Device"
 msgstr "Naprava"
 
@@ -618,11 +631,11 @@ msgstr "Serijska številka"
 msgid "Copy serial number"
 msgstr "Kopiraj serijsko številko"
 
-#: src/ui/ms-alerts-panel.ui:17
+#: src/ui/ms-alerts-panel.ui:15
 msgid "Unable To Receive Alerts"
 msgstr "Ni mogoče prejemati opozoril"
 
-#: src/ui/ms-alerts-panel.ui:18
+#: src/ui/ms-alerts-panel.ui:16
 msgid ""
 "Cannot receive Emergency Alerts on this device as no usable cellular modem "
 "is detected."
@@ -630,55 +643,55 @@ msgstr ""
 "V tej napravi ni mogoče prejemati opozoril v sili, ker ni zaznan noben "
 "uporaben mobilni modem."
 
-#: src/ui/ms-alerts-panel.ui:30
+#: src/ui/ms-alerts-panel.ui:28
 msgid "Emergency and Governmental Alerts"
 msgstr "Opozorila v sili in vladna opozorila"
 
-#: src/ui/ms-alerts-panel.ui:33
+#: src/ui/ms-alerts-panel.ui:31
 msgid "Extreme Threat Alerts"
 msgstr "Opozorila o skrajni ogroženosti"
 
-#: src/ui/ms-alerts-panel.ui:35
+#: src/ui/ms-alerts-panel.ui:33
 msgid "Display alerts for extreme threats to life and safety"
 msgstr "Prikaži opozorila za skrajno ogroženost življenj in varnosti"
 
-#: src/ui/ms-alerts-panel.ui:41
+#: src/ui/ms-alerts-panel.ui:39
 msgid "Severe Threat Alerts"
 msgstr "Opozorila o resnih grožnjah"
 
-#: src/ui/ms-alerts-panel.ui:43
+#: src/ui/ms-alerts-panel.ui:41
 msgid "Display alerts for severe threats to life and safety"
 msgstr "Prikaži opozorila o resni ogroženosti življenj in varnosti"
 
-#: src/ui/ms-alerts-panel.ui:49
+#: src/ui/ms-alerts-panel.ui:47
 msgid "Public Safety Alerts"
 msgstr "Opozorila o javni varnosti"
 
-#: src/ui/ms-alerts-panel.ui:51
+#: src/ui/ms-alerts-panel.ui:49
 msgid "Show recommended actions to take in situations with a risk to safety"
 msgstr "Pokaži priporočene ukrepe v primerih tveganja za varnost"
 
-#: src/ui/ms-alerts-panel.ui:57
+#: src/ui/ms-alerts-panel.ui:55
 msgid "Test alerts"
 msgstr "Preizkusna opozorila"
 
-#: src/ui/ms-alerts-panel.ui:59
+#: src/ui/ms-alerts-panel.ui:57
 msgid "Show periodic messages to test the alert system"
 msgstr "Pokaži periodična sporočila za preskušanje sistema opozarjanja"
 
-#: src/ui/ms-alerts-panel.ui:65
+#: src/ui/ms-alerts-panel.ui:63
 msgid "Amber alerts"
 msgstr "Oranžna opozorila"
 
-#: src/ui/ms-alerts-panel.ui:67
+#: src/ui/ms-alerts-panel.ui:65
 msgid "Show messages about child abduction emergencies"
 msgstr "Pokaži sporočila o nujnih primerih ugrabitve otrok"
 
-#: src/ui/ms-alerts-panel.ui:76
+#: src/ui/ms-alerts-panel.ui:74
 msgid "History of Emergency and Governmental Alerts"
 msgstr "Zgodovina opozoril v sili in vladnih opozoril"
 
-#: src/ui/ms-alerts-panel.ui:82
+#: src/ui/ms-alerts-panel.ui:80
 msgid "No emergency alerts yet"
 msgstr "Ni opozoril v sili"
 
@@ -772,39 +785,39 @@ msgctxt "suspend setting"
 msgid "Enabled"
 msgstr "Omogočeno"
 
-#: src/ui/ms-feedback-panel.ui:13
+#: src/ui/ms-feedback-panel.ui:11
 msgid "Sound Settings"
 msgstr "Nastavitve zvoka"
 
-#: src/ui/ms-feedback-panel.ui:17
+#: src/ui/ms-feedback-panel.ui:15
 msgid "Play sound on adjusting volume sliders"
 msgstr "Predvajaj zvok ob prilagajanju drsnikov glasnosti"
 
-#: src/ui/ms-feedback-panel.ui:33
+#: src/ui/ms-feedback-panel.ui:31
 msgid "Feedback Settings"
 msgstr "Nastavitve povratnih informacij"
 
-#: src/ui/ms-feedback-panel.ui:36
+#: src/ui/ms-feedback-panel.ui:34
 msgid "Feedback profile"
 msgstr "Profil za povratne informacije"
 
-#: src/ui/ms-feedback-panel.ui:37
+#: src/ui/ms-feedback-panel.ui:35
 msgid "The global maximum feedback profile"
 msgstr "Globalni profil za čim več povratnih informacij"
 
-#: src/ui/ms-feedback-panel.ui:52
+#: src/ui/ms-feedback-panel.ui:50
 msgid "Prefer flash"
 msgstr "Prednost ima bliskavica"
 
-#: src/ui/ms-feedback-panel.ui:53
+#: src/ui/ms-feedback-panel.ui:51
 msgid "Prefer camera flash over status LED when available"
 msgstr "Prednost daje bliskavici kamere pred lučko LED stanja, ko je na voljo"
 
-#: src/ui/ms-feedback-panel.ui:59
+#: src/ui/ms-feedback-panel.ui:57
 msgid "Silence by volume button press"
 msgstr "Utišaj s pritiskom gumba za glasnost"
 
-#: src/ui/ms-feedback-panel.ui:60
+#: src/ui/ms-feedback-panel.ui:58
 msgid ""
 "When locked put the phone in silent mode when pressing the button that "
 "lowers the volume on incoming calls"
@@ -813,107 +826,107 @@ msgstr ""
 "zniža glasnost za dohodne klice"
 
 #. Translators: Strength of the haptic motor
-#: src/ui/ms-feedback-panel.ui:66
+#: src/ui/ms-feedback-panel.ui:64
 msgid "Haptic strength"
 msgstr "Haptična moč"
 
-#: src/ui/ms-feedback-panel.ui:67
+#: src/ui/ms-feedback-panel.ui:65
 msgid "Maximum haptic feedback strength percentage"
 msgstr "Največji odstotek moči haptičnega odziva"
 
-#: src/ui/ms-feedback-panel.ui:86
+#: src/ui/ms-feedback-panel.ui:84
 msgid "Per Application settings"
 msgstr "Nastavitve za aplikacije"
 
-#: src/ui/ms-feedback-panel.ui:99 src/ui/ms-window.ui:161
+#: src/ui/ms-feedback-panel.ui:97 src/ui/ms-window.ui:161
 msgid "Sounds"
 msgstr "Zvoki"
 
-#: src/ui/ms-feedback-panel.ui:100
+#: src/ui/ms-feedback-panel.ui:98
 msgid "The sound to use for certain events"
 msgstr "Zvok, ki naj bo uporabljen za določene dogodke"
 
-#: src/ui/ms-feedback-panel.ui:114
+#: src/ui/ms-feedback-panel.ui:112
 msgid "Phone Calls"
 msgstr "Telefonski klici"
 
-#: src/ui/ms-feedback-panel.ui:126
+#: src/ui/ms-feedback-panel.ui:124
 msgid "SMS"
 msgstr "SMS"
 
-#: src/ui/ms-feedback-panel.ui:138 src/ui/ms-feedback-panel.ui:207
+#: src/ui/ms-feedback-panel.ui:136 src/ui/ms-feedback-panel.ui:205
 msgid "Instant Messages"
 msgstr "Neposredna sporočila"
 
-#: src/ui/ms-feedback-panel.ui:151
+#: src/ui/ms-feedback-panel.ui:149
 msgid "Alarm Clock"
 msgstr "Budilka"
 
-#: src/ui/ms-feedback-panel.ui:162
+#: src/ui/ms-feedback-panel.ui:160
 msgid "Screen Wakeup"
 msgstr "Povrnitev zaslona iz pripravljenosti"
 
-#: src/ui/ms-feedback-panel.ui:165
+#: src/ui/ms-feedback-panel.ui:163
 msgid "Notification urgency that lights up the screen"
 msgstr "Nujnost obvestila, ki osvetli zaslon"
 
-#: src/ui/ms-feedback-panel.ui:183
+#: src/ui/ms-feedback-panel.ui:181
 msgid ""
 "Notification categories that wake up the screen independent from their "
 "urgency"
 msgstr "Kategorije obvestil, ki zbudijo zaslon neodvisno od njihove nujnosti"
 
-#: src/ui/ms-feedback-panel.ui:186
+#: src/ui/ms-feedback-panel.ui:184
 msgid "Calls"
 msgstr "Klici"
 
-#: src/ui/ms-feedback-panel.ui:187
+#: src/ui/ms-feedback-panel.ui:185
 msgid "A generic audio or video call notification"
 msgstr "Splošno obvestilo o zvočnem klicu ali videoklicu"
 
-#: src/ui/ms-feedback-panel.ui:193
+#: src/ui/ms-feedback-panel.ui:191
 msgid "Device events"
 msgstr "Dogodki naprave"
 
-#: src/ui/ms-feedback-panel.ui:194
+#: src/ui/ms-feedback-panel.ui:192
 msgid "A generic device-related notification"
 msgstr "Splošno obvestilo, povezano z napravo"
 
-#: src/ui/ms-feedback-panel.ui:200
+#: src/ui/ms-feedback-panel.ui:198
 msgid "Emails"
 msgstr "E-pošta"
 
-#: src/ui/ms-feedback-panel.ui:201
+#: src/ui/ms-feedback-panel.ui:199
 msgid "A generic e-mail-related notification"
 msgstr "Splošno obvestilo, povezano z e-pošto"
 
-#: src/ui/ms-feedback-panel.ui:208
+#: src/ui/ms-feedback-panel.ui:206
 msgid "A generic instant message-related notification"
 msgstr "Splošno obvestilo, povezano z neposrednimi sporočili"
 
-#: src/ui/ms-feedback-panel.ui:214
+#: src/ui/ms-feedback-panel.ui:212
 msgid "Network events"
 msgstr "Omrežni dogodki"
 
-#: src/ui/ms-feedback-panel.ui:215
+#: src/ui/ms-feedback-panel.ui:213
 msgid "A generic network notification"
 msgstr "Splošno obvestilo omrežja"
 
 #. Translators: "presence change" means coming online or going offline,
 #. like in an instant messenger.
-#: src/ui/ms-feedback-panel.ui:223
+#: src/ui/ms-feedback-panel.ui:221
 msgid "Presence changes"
 msgstr "Spremembe prisotnosti"
 
-#: src/ui/ms-feedback-panel.ui:224
+#: src/ui/ms-feedback-panel.ui:222
 msgid "A generic presence change notification"
 msgstr "Splošno obvestilo o spremembi prisotnosti"
 
-#: src/ui/ms-feedback-panel.ui:230
+#: src/ui/ms-feedback-panel.ui:228
 msgid "File transfers"
 msgstr "Prenosi datotek"
 
-#: src/ui/ms-feedback-panel.ui:231
+#: src/ui/ms-feedback-panel.ui:229
 msgid "A generic file transfer or download notification"
 msgstr "Splošno obvestilo o prenosu ali prejemu datotek"
 
@@ -929,77 +942,77 @@ msgstr "Skrite aplikacije"
 msgid "No Apps are Currently Hidden"
 msgstr "Nobena aplikacija trenutno ni skrita"
 
-#: src/ui/ms-lang-panel.ui:15
+#: src/ui/ms-lang-panel.ui:13
 msgid "The language of the user interface"
 msgstr "Jezik uporabniškega vmesnika"
 
-#: src/ui/ms-lang-panel.ui:18
+#: src/ui/ms-lang-panel.ui:16
 msgid "_Language"
 msgstr "_Jezik"
 
-#: src/ui/ms-lang-panel.ui:45
+#: src/ui/ms-lang-panel.ui:41
 msgid "Language change requires logout or restart"
 msgstr "Sprememba jezika zahteva odjavo ali ponoven zagon"
 
-#: src/ui/ms-lang-panel.ui:46
+#: src/ui/ms-lang-panel.ui:42
 msgid "Logout"
 msgstr "Odjavi"
 
-#: src/ui/ms-lockscreen-panel.ui:14
+#: src/ui/ms-lockscreen-panel.ui:12
 msgid "Locking and unlocking"
 msgstr "Zaklepanje in odklepanje"
 
-#: src/ui/ms-lockscreen-panel.ui:18
+#: src/ui/ms-lockscreen-panel.ui:16
 msgid "Shuffle keypad"
 msgstr "Premešaj številčnico"
 
-#: src/ui/ms-lockscreen-panel.ui:19
+#: src/ui/ms-lockscreen-panel.ui:17
 msgid "Whether to shuffle the numbers on the keypad"
 msgstr "Ali želite premešati številke na tipkovnici"
 
-#: src/ui/ms-lockscreen-panel.ui:25
+#: src/ui/ms-lockscreen-panel.ui:23
 msgid "Require authentication to unlock"
 msgstr "Za odklepanje zahtevaj preverjanje pristnosti"
 
-#: src/ui/ms-lockscreen-panel.ui:26
+#: src/ui/ms-lockscreen-panel.ui:24
 msgid "Require typing PIN or password to unlock the device"
 msgstr "Za odklepanje naprave zahtevaj vnos kode PIN ali gesla"
 
-#: src/ui/ms-lockscreen-panel.ui:32
+#: src/ui/ms-lockscreen-panel.ui:30
 msgid "Automatic screen lock delay"
 msgstr "Samodejna zakasnitev zaklepanja zaslona"
 
-#: src/ui/ms-lockscreen-panel.ui:33
+#: src/ui/ms-lockscreen-panel.ui:31
 msgid "Seconds from screen blank to screen lock"
 msgstr "Čas (v s) od praznega zaslona do zaklepa zaslona"
 
-#: src/ui/ms-lockscreen-panel.ui:52 src/ui/ms-overview-panel.ui:92
+#: src/ui/ms-lockscreen-panel.ui:50 src/ui/ms-overview-panel.ui:92
 msgid "Background"
 msgstr "Ozadje"
 
-#: src/ui/ms-lockscreen-panel.ui:58 src/ui/ms-overview-panel.ui:98
+#: src/ui/ms-lockscreen-panel.ui:56 src/ui/ms-overview-panel.ui:98
 msgid "_Select Wallpaper…"
 msgstr "_Izberi sliko ozadja ..."
 
-#: src/ui/ms-lockscreen-panel.ui:70 src/ui/ms-overview-panel.ui:110
+#: src/ui/ms-lockscreen-panel.ui:68 src/ui/ms-overview-panel.ui:110
 msgid "Use wallpaper"
 msgstr "Uporabi sliko ozadja"
 
-#: src/ui/ms-lockscreen-panel.ui:71 src/ui/ms-overview-panel.ui:111
+#: src/ui/ms-lockscreen-panel.ui:69 src/ui/ms-overview-panel.ui:111
 msgid "Whether to show a colorful wallpaper"
 msgstr "Ali naj prikažete barvito ozadje"
 
-#: src/ui/ms-lockscreen-panel.ui:79 src/ui/ms-window.ui:205
+#: src/ui/ms-lockscreen-panel.ui:77 src/ui/ms-window.ui:205
 msgid "Widgets"
 msgstr "Gradniki"
 
-#: src/ui/ms-lockscreen-panel.ui:80
+#: src/ui/ms-lockscreen-panel.ui:78
 msgid "Additional widgets for the lock screen"
 msgstr "Dodatni gradniki za zaklenjeni zaslon"
 
 #. Translators: Title for a dialog to add a new on-screen keyboard shortcut
 #. Translators: Label for a button that allows the user to add a new keyboard shortcut
-#: src/ui/ms-osk-add-shortcut-dialog.ui:7 src/ui/ms-osk-panel.ui:170
+#: src/ui/ms-osk-add-shortcut-dialog.ui:7 src/ui/ms-osk-panel.ui:168
 msgid "Add Shortcut"
 msgstr "Dodaj tipkovno bližnjico"
 
@@ -1027,19 +1040,19 @@ msgstr "_Tipkovna bližnjica"
 msgid "Shortcut Preview"
 msgstr "Predogled bližnjic"
 
-#: src/ui/ms-osk-panel.ui:15
+#: src/ui/ms-osk-panel.ui:13
 msgid "Enable _On Screen Keyboard"
 msgstr "Omo_goči zaslonsko tipkovnico"
 
-#: src/ui/ms-osk-panel.ui:16
+#: src/ui/ms-osk-panel.ui:14
 msgid "Whether to show the on screen keyboard when needed"
 msgstr "Ali želite po potrebi prikazati zaslonsko tipkovnico"
 
-#: src/ui/ms-osk-panel.ui:22
+#: src/ui/ms-osk-panel.ui:20
 msgid "Unfold long-press"
 msgstr "Razgrni z dolgim pritiskom"
 
-#: src/ui/ms-osk-panel.ui:23
+#: src/ui/ms-osk-panel.ui:21
 msgid ""
 "How long to press the center of the home bar to unfold the on screen keyboard"
 msgstr ""
@@ -1047,137 +1060,137 @@ msgstr ""
 "tipkovnico"
 
 #. Translators: abbreviation for less than or equal to 0.5 second interval of time
-#: src/ui/ms-osk-panel.ui:28
+#: src/ui/ms-osk-panel.ui:26
 msgid "short"
 msgstr "kratko"
 
 #. Translators: abbreviation for 1 second interval of time
-#: src/ui/ms-osk-panel.ui:30
+#: src/ui/ms-osk-panel.ui:28
 msgctxt "press interval"
 msgid "normal"
 msgstr "navadno"
 
 #. Translators: abbreviation for greater than or equal to 1.5 second interval of time
-#: src/ui/ms-osk-panel.ui:32
+#: src/ui/ms-osk-panel.ui:30
 msgid "long"
 msgstr "dolgo"
 
-#: src/ui/ms-osk-panel.ui:40
+#: src/ui/ms-osk-panel.ui:38
 msgid "Ignore hardware keyboard"
 msgstr "Prezri strojno tipkovnico"
 
-#: src/ui/ms-osk-panel.ui:41
+#: src/ui/ms-osk-panel.ui:39
 msgid ""
 "Whether to show the on screen keyboard when a physical keyboard is present"
 msgstr ""
 "Ali želite prikaz zaslonske tipkovnice, ko je prisotna fizična tipkovnica"
 
-#: src/ui/ms-osk-panel.ui:48
+#: src/ui/ms-osk-panel.ui:46
 msgid "Key indicator popup"
 msgstr "Pojavno okno s pokazateljem tipke"
 
-#: src/ui/ms-osk-panel.ui:49
+#: src/ui/ms-osk-panel.ui:47
 msgid "Whether to show a popover indicating the currently pressed key"
 msgstr ""
 "Ali naj se prikaže pojavno okno, ki označuje trenutno pritisnjeno tipko"
 
-#: src/ui/ms-osk-panel.ui:61
+#: src/ui/ms-osk-panel.ui:59
 msgid "Keyboard height in portrait mode"
 msgstr "Višina tipkovnice v pokončnem načinu"
 
-#: src/ui/ms-osk-panel.ui:62
+#: src/ui/ms-osk-panel.ui:60
 msgid "When the screen is taller than wide"
 msgstr "Ko je zaslon bolj visok kot širok"
 
-#: src/ui/ms-osk-panel.ui:78
+#: src/ui/ms-osk-panel.ui:76
 msgid "Keyboard height in landscape mode"
 msgstr "Višina tipkovnice v ležečem načinu"
 
-#: src/ui/ms-osk-panel.ui:79
+#: src/ui/ms-osk-panel.ui:77
 msgid "When the screen is wider than tall"
 msgstr "Ko je zaslon bolj širok kot visok"
 
-#: src/ui/ms-osk-panel.ui:103 src/ui/ms-window.ui:184
+#: src/ui/ms-osk-panel.ui:101 src/ui/ms-window.ui:184
 msgid "Scaling"
 msgstr "Umerjanje"
 
-#: src/ui/ms-osk-panel.ui:106
+#: src/ui/ms-osk-panel.ui:104
 msgid "Keep physical size constant"
 msgstr "Ohranii konstantno fizično velikost"
 
-#: src/ui/ms-osk-panel.ui:107
+#: src/ui/ms-osk-panel.ui:105
 msgid "Ensure OSK is large enough in high screen resolutions"
 msgstr ""
 "Zagotovite, da je zaslonska tipkovnica dovolj velika pri visokih "
 "ločljivostih zaslona"
 
-#: src/ui/ms-osk-panel.ui:113
+#: src/ui/ms-osk-panel.ui:111
 msgid "Add empty space below keys"
 msgstr "Dodaj prostor pod tipke"
 
-#: src/ui/ms-osk-panel.ui:114
+#: src/ui/ms-osk-panel.ui:112
 msgid "Whether to add an empty area below the OSK's keys to shift it upward."
 msgstr ""
 "Ali želite dodati prazno območje pod zaslonske tipke, da ga premaknete "
 "navzgor."
 
-#: src/ui/ms-osk-panel.ui:124
+#: src/ui/ms-osk-panel.ui:122
 msgid "Text Completion"
 msgstr "Dokončanje besedila"
 
-#: src/ui/ms-osk-panel.ui:127
+#: src/ui/ms-osk-panel.ui:125
 msgid "Opportunistic word completion"
 msgstr "Oportunistično dokončanje besed"
 
-#: src/ui/ms-osk-panel.ui:128
+#: src/ui/ms-osk-panel.ui:126
 msgid "Enable word completion when the app indicates it is useful"
 msgstr "Omogoči dokončanja besed, ko aplikacija pokaže, da je uporabna"
 
-#: src/ui/ms-osk-panel.ui:135
+#: src/ui/ms-osk-panel.ui:133
 msgid "Toggle via OSK menu"
 msgstr "Preklapljanje prek menija zaslonske tipkovnice"
 
-#: src/ui/ms-osk-panel.ui:136
+#: src/ui/ms-osk-panel.ui:134
 msgid "Allow to toggle word completion via the keyboard's menu button"
 msgstr ""
 "Omogočanje preklapljanja med dokončanjem besede z gumbom menija tipkovnice"
 
-#: src/ui/ms-osk-panel.ui:142
+#: src/ui/ms-osk-panel.ui:140
 msgid "Default Completer"
 msgstr "Privzeti dokončevalnik"
 
-#: src/ui/ms-osk-panel.ui:143
+#: src/ui/ms-osk-panel.ui:141
 msgid "The default completion engine to use"
 msgstr "Privzeti uporabljeni mehanizem za dokončanje"
 
 #. Translators: Space is the ' ' character here
-#: src/ui/ms-osk-panel.ui:152
+#: src/ui/ms-osk-panel.ui:150
 msgid "Handle space around punctuation characters"
 msgstr "Ravnaj s presledki okoli znakov ločil"
 
 #. Translators: Space is the ' ' character here
-#: src/ui/ms-osk-panel.ui:154
+#: src/ui/ms-osk-panel.ui:152
 msgid ""
 "This also swaps the space and punctuation characters after word completion"
 msgstr "S tem se tudi zamenjajo znaki presledkov in ločil po dopolnitvi besed"
 
-#: src/ui/ms-osk-panel.ui:162
+#: src/ui/ms-osk-panel.ui:160
 msgid "Terminal Layout"
 msgstr "Postavitev terminala"
 
-#: src/ui/ms-osk-panel.ui:181
+#: src/ui/ms-osk-panel.ui:179
 msgid "Shortcuts"
 msgstr "Pokaže tipkovne bližnjice"
 
-#: src/ui/ms-osk-panel.ui:182
+#: src/ui/ms-osk-panel.ui:180
 msgid "The shortcuts available in the shortcuts bar"
 msgstr "Bližnjice, ki so na voljo v vrstici z bližnjicami"
 
-#: src/ui/ms-osk-panel.ui:190
+#: src/ui/ms-osk-panel.ui:188
 msgid "Reset to default"
 msgstr "Ponastavi na privzeto"
 
-#: src/ui/ms-osk-panel.ui:191
+#: src/ui/ms-osk-panel.ui:189
 msgid "Reset the shortcut bar to its default layout"
 msgstr "Ponastavi vrstico bližnjic na privzeto postavitev"
 
@@ -1332,41 +1345,54 @@ msgstr "Ikone stanja"
 msgid "Enable additional status icons in the top bar"
 msgstr "Omogoči prikaz dodatnih ikon stanja v zgornji vrstici"
 
-#: src/ui/ms-updates-panel.ui:12
+#: src/ui/ms-updates-panel.ui:36 src/ui/ms-window.ui:362
+msgid "OS Updates"
+msgstr "Posodobitve OS"
+
+#: src/ui/ms-updates-panel.ui:43
 msgid "OS updates require a system restart"
 msgstr "Posodobitve OS zahtevajo ponoven zagon sistema"
 
-#: src/ui/ms-updates-panel.ui:13
+#: src/ui/ms-updates-panel.ui:44
 msgid "Restart"
 msgstr "Ponovno zaženi"
 
-#: src/ui/ms-updates-panel.ui:34
+#: src/ui/ms-updates-panel.ui:65
 msgid "Looking for updates…"
 msgstr "Iskanje posodobitev …"
 
-#: src/ui/ms-updates-panel.ui:45
+#: src/ui/ms-updates-panel.ui:76
 msgid "Everything up to date"
 msgstr "Vse je posodobljeno"
 
-#: src/ui/ms-updates-panel.ui:46
+#: src/ui/ms-updates-panel.ui:77
 msgid "There are no OS updates available"
 msgstr "Na voljo ni posodobitev OS"
 
-#: src/ui/ms-updates-panel.ui:57
+#: src/ui/ms-updates-panel.ui:88
 msgid "Updates available"
 msgstr "Razpoložljive posodobitve"
 
-#: src/ui/ms-updates-panel.ui:58
+#: src/ui/ms-updates-panel.ui:89
 msgid "There are OS updates available"
 msgstr "Na voljo so posodobitve OS"
 
-#: src/ui/ms-updates-panel.ui:79
+#: src/ui/ms-updates-panel.ui:110
 msgid "Fetching OS update…"
 msgstr "Pridobivanje posodobitve operacijskega sistema …"
 
-#: src/ui/ms-updates-panel.ui:122
+#: src/ui/ms-updates-panel.ui:153
 msgid "Installing OS update…"
 msgstr "Nameščanje posodobitve operacijskega sistema …"
+
+#: src/ui/ms-updates-panel.ui:199
+msgid "OS Features"
+msgstr "Funkcije op. sistema"
+
+#. translators: This is an OS feature. E.g. "development tools" or "Waydroid"
+#: src/ui/ms-updates-panel.ui:209
+msgid "Features become available after the next OS update"
+msgstr "Funkcije bodo na voljo po naslednji posodobitvi operacijskega sistema"
 
 #: src/ui/ms-welcome-panel.ui:8
 msgid "Welcome to Mobile Settings"
@@ -1522,102 +1548,98 @@ msgstr "zvočnik"
 msgid "microphone"
 msgstr "mikrofon"
 
-#: src/ui/ms-window.ui:362
-msgid "OS Updates"
-msgstr "Posodobitve OS"
-
-#: src/ui/ms-window.ui:370
+#: src/ui/ms-window.ui:371
 msgid "Updates"
 msgstr "Posodobitve"
 
-#: src/ui/ms-window.ui:382 src/ui/ms-window.ui:390
+#: src/ui/ms-window.ui:383 src/ui/ms-window.ui:391
 msgid "About"
 msgstr "O programu"
 
-#: src/ui/ms-window.ui:401
+#: src/ui/ms-window.ui:402
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: src/ui/ms-window.ui:405
+#: src/ui/ms-window.ui:406
 msgid "Connectivity"
 msgstr "povezljivost"
 
-#: src/ui/ms-window.ui:412
+#: src/ui/ms-window.ui:413
 msgid "wifi"
 msgstr "wifi"
 
-#: src/ui/ms-window.ui:413
+#: src/ui/ms-window.ui:414
 msgid "wlan"
 msgstr "wlan"
 
 #. translators: network is used a a search keyword here
-#: src/ui/ms-window.ui:414 src/ui/ms-window.ui:436
+#: src/ui/ms-window.ui:415 src/ui/ms-window.ui:437
 msgid "network"
 msgstr "omrežje"
 
-#: src/ui/ms-window.ui:426
+#: src/ui/ms-window.ui:427
 msgid "Network"
 msgstr "Omrežje"
 
 #. translators: vpn is used a a search keyword here
-#: src/ui/ms-window.ui:438
+#: src/ui/ms-window.ui:439
 msgid "vpn"
 msgstr "vpn"
 
 #. translators: this is a network proxy
-#: src/ui/ms-window.ui:440
+#: src/ui/ms-window.ui:441
 msgid "proxy"
 msgstr "posredniški strežnik"
 
-#: src/ui/ms-window.ui:452
+#: src/ui/ms-window.ui:453
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
-#: src/ui/ms-window.ui:461
+#: src/ui/ms-window.ui:462
 msgid "bluetooth"
 msgstr "bluetooth"
 
-#: src/ui/ms-window.ui:473
+#: src/ui/ms-window.ui:474
 msgid "Cellular"
 msgstr "mobilnik"
 
-#: src/ui/ms-window.ui:482
+#: src/ui/ms-window.ui:483
 msgid "wwan"
 msgstr "wwan"
 
-#: src/ui/ms-window.ui:483
+#: src/ui/ms-window.ui:484
 msgid "modem"
 msgstr "modem"
 
-#: src/ui/ms-window.ui:484
+#: src/ui/ms-window.ui:485
 msgid "gesm"
 msgstr "gsm"
 
-#: src/ui/ms-window.ui:485
+#: src/ui/ms-window.ui:486
 msgid "lte"
 msgstr "lte"
 
-#: src/ui/ms-window.ui:497
+#: src/ui/ms-window.ui:498
 msgid "Online Accounts"
 msgstr "spletni računi"
 
-#: src/ui/ms-window.ui:506
+#: src/ui/ms-window.ui:507
 msgid "account"
 msgstr "račun"
 
-#: src/ui/ms-window.ui:507
+#: src/ui/ms-window.ui:508
 msgid "email"
 msgstr "e-pošta"
 
-#: src/ui/ms-window.ui:532
+#: src/ui/ms-window.ui:533
 msgid "_Show Configurable Tweaks"
 msgstr "_Pokaži nastavljive prilagoditve"
 
-#: src/ui/ms-window.ui:539
+#: src/ui/ms-window.ui:540
 msgid "_Keyboard Shortcuts"
 msgstr "_Tipkovne bližnjice‫"
 
-#: src/ui/ms-window.ui:543
+#: src/ui/ms-window.ui:544
 msgid "_About Mobile Settings"
 msgstr "_O programu Mobilne nastavitve"
 
