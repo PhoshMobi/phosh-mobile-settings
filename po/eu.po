@@ -6,8 +6,8 @@
 msgid ""
 msgstr "Project-Id-Version: phosh-mobile-settings main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/issues\n"
-"POT-Creation-Date: 2026-08-09 06:18+0000\n"
-"PO-Revision-Date: 2026-08-12 16:46+0000\n"
+"POT-Creation-Date: 2026-12-20 12:36+0000\n"
+"PO-Revision-Date: 2026-12-26 16:46+0000\n"
 "Last-Translator: Asier Saratsua Garmendia <asiersarasua@ni.eus>\n"
 "Language-Team: Basque <eu@li.org>\n"
 "Language: eu\n"
@@ -117,8 +117,8 @@ msgid "Add Layout"
 msgstr "Gehitu diseinua"
 
 #: libpms/ms-osk-add-layout-dialog.ui:14
-#: src/ui/ms-osk-add-shortcut-dialog.ui:17 src/ui/ms-updates-panel.ui:96
-#: src/ui/ms-updates-panel.ui:139
+#: src/ui/ms-osk-add-shortcut-dialog.ui:17 src/ui/ms-updates-panel.ui:127
+#: src/ui/ms-updates-panel.ui:170
 msgid "Cancel"
 msgstr "Utzi"
 
@@ -127,7 +127,7 @@ msgstr "Utzi"
 msgid "Add"
 msgstr "Gehitu"
 
-#: libpms/ms-osk-add-layout-dialog.ui:40 src/ui/ms-lang-panel.ui:14
+#: libpms/ms-osk-add-layout-dialog.ui:40 src/ui/ms-lang-panel.ui:12
 #: src/ui/ms-window.ui:318 src/ui/ms-window.ui:326
 msgid "Language"
 msgstr "Hizkuntza"
@@ -166,7 +166,7 @@ msgstr "Bestelakoa…"
 msgid "Select Language"
 msgstr "Hautatu hizkuntza"
 
-#: libpms/lang/ms-language-chooser.ui:15 src/ms-overview-panel.c:108
+#: libpms/lang/ms-language-chooser.ui:15 src/ms-overview-panel.c:105
 #: src/ui/ms-hidden-apps-dialog.ui:15
 msgid "_Cancel"
 msgstr "_Utzi"
@@ -292,11 +292,11 @@ msgid_plural "%i errors occurred while saving"
 msgstr[0] "Errore %i gertatu da gordetzean"
 msgstr[1] "%i errore gertatu dira gordetzean"
 
-#: src/conf-tweaks/ms-tweaks-preferences-page.c:902
+#: src/conf-tweaks/ms-tweaks-preferences-page.c:903
 msgid "You need to authenticate as administrator to save some settings"
 msgstr "Administratzaile gisa autentifikatu behar duzu zenbait ezarpen gordetzeko"
 
-#: src/ms-alerts-panel.c:238
+#: src/ms-alerts-panel.c:237
 msgid "Could not get list of cell broadcast messages"
 msgstr "Ezin da eskuratu zelula bidez igorritako mezuen zerrenda"
 
@@ -374,11 +374,11 @@ msgstr "kritikoa"
 msgid "none"
 msgstr "bat ere ez"
 
-#: src/ms-feedback-panel.c:1008
+#: src/ms-feedback-panel.c:1007
 msgid "Mobile Settings Volume Control"
 msgstr "Mugikorraren ezarpenen bolumen-kontrola"
 
-#: src/ms-lang-panel.c:80
+#: src/ms-lang-panel.c:78
 msgid "Failed to set system locale"
 msgstr "Sistemaren hizkuntza ezartzeak huts egin du"
 
@@ -386,49 +386,53 @@ msgstr "Sistemaren hizkuntza ezartzeak huts egin du"
 msgid "Failed to set lockscreen wallpaper"
 msgstr "Blokeoko horma-papera ezartzeak huts egin du"
 
-#: src/ms-osk-panel.c:550
+#: src/ms-panel.c:56
+msgid "Copied to clipboard"
+msgstr "Arbelean kopiatu da"
+
+#: src/ms-osk-panel.c:549
 msgid "Shortcuts reset to defaults"
 msgstr "Berrezarri lasterbideak lehenespenera"
 
 #. Translators: This reverts resetting keyboard shortcuts to defaults
-#: src/ms-osk-panel.c:560
+#: src/ms-osk-panel.c:559
 msgctxt "undo shortcuts"
 msgid "_Undo"
 msgstr "_Desegin"
 
 #. Translators: The default completer
-#: src/ms-osk-panel.c:818
+#: src/ms-osk-panel.c:816
 msgid "Default"
 msgstr "Lehenetsia"
 
-#: src/ms-osk-panel.c:819
+#: src/ms-osk-panel.c:817
 msgid "The default completer selected by the OSK"
 msgstr "Pantailako teklatuak hautatutako osatzaile lehenetsia"
 
-#: src/ms-osk-panel.c:822
+#: src/ms-osk-panel.c:820
 msgid "No information available for this completer"
 msgstr "Ez dago informaziorik osatzaile honetarako"
 
-#: src/ms-overview-panel.c:62
+#: src/ms-overview-panel.c:59
 #, c-format
 msgid "%u App Made Visible Again"
 msgid_plural "%u Apps Made Visible Again"
 msgstr[0] "Aplikazio %u ikusgai dago berriro"
 msgstr[1] "%u aplikazio ikusgai daude berriro"
 
-#: src/ms-overview-panel.c:102
+#: src/ms-overview-panel.c:99
 msgid "Reset favorites?"
 msgstr "Berrezarri gogokoak?"
 
-#: src/ms-overview-panel.c:105
+#: src/ms-overview-panel.c:102
 msgid "Reset list of favorite applications to the default?"
 msgstr "Berrezarri gogoko aplikazioen zerrenda balio lehenetsietara?"
 
-#: src/ms-overview-panel.c:109
+#: src/ms-overview-panel.c:106
 msgid "_Reset"
 msgstr "_Berrezarri"
 
-#: src/ms-overview-panel.c:364
+#: src/ms-overview-panel.c:361
 msgid "Failed to set wallpaper for overview"
 msgstr "Ikuspegi nagusiaren horma-papera ezartzeak huts egin du"
 
@@ -499,34 +503,47 @@ msgid "Choose sound file"
 msgstr "Aukeratu soinu-fitxategia"
 
 #. Translators: %s is a OS version number like 0.20260614
-#: src/ms-updates-panel.c:164
+#: src/ms-updates-panel.c:169
 #, c-format
 msgid "Update to %s"
 msgstr "Eguneratu %s bertsiora"
 
-#: src/ms-updates-panel.c:197 src/ms-updates-panel.c:233
+#: src/ms-updates-panel.c:203 src/ms-updates-panel.c:241
 #, c-format
 msgid "OS update failed: %s"
 msgstr "Sistema eguneratzeak huts egin du: %s"
 
-#: src/ms-updates-panel.c:283
+#: src/ms-updates-panel.c:291
 #, c-format
 msgid "Canceling OS update failed: %s"
 msgstr "Sistemaren eguneratzea bertan behera uzteak huts egin du: %s"
 
-#: src/ms-updates-panel.c:346
+#: src/ms-updates-panel.c:354
 msgid "OS Update already in progress"
 msgstr "Sistemaren eguneratzea abian"
 
 #. Translators %s is an os version number like 0.20260614
-#: src/ms-updates-panel.c:354
+#: src/ms-updates-panel.c:362
 #, c-format
 msgid "Updating to %s…"
 msgstr "%s bertsiora eguneratzen…"
 
-#: src/ms-updates-panel.c:374
+#: src/ms-updates-panel.c:382
 msgid "OS update in progress"
 msgstr "Sistema-eguneratzea abian"
+
+#: src/ms-updates-panel.c:416
+#, c-format
+msgid "Changing OS feature failed: %s"
+msgstr "Sistemaren eginbidea aldatzeak huts egin du: %s"
+
+#: src/ms-updates-panel.c:473
+msgid "Documentation"
+msgstr "Dokumentazioa"
+
+#: src/ms-updates-panel.c:518
+msgid "Failed to get OS features"
+msgstr "Huts egin du sistemaren eginbideak eskuratzeak"
 
 #. Translators: "Full" represents the feedback profile with maximum haptic, led and sounds
 #: src/ms-util.c:170
@@ -547,105 +564,113 @@ msgstr "Isilik"
 msgid "Choose Wallpaper"
 msgstr "Aukeratu horma-papera"
 
-#: src/ms-window.c:132
+#: src/ms-window.c:227
 msgid "Configurable Tweaks"
 msgstr "Doikuntza konfiguragarriak"
 
-#: src/ms-window.c:183
+#: src/ms-window.c:265
 msgid "Device"
 msgstr "Gailua"
 
-#: src/ui/ms-about-panel.ui:19
+#: src/ui/ms-about-panel.ui:21
 msgid "Phosh logo"
 msgstr "Phosh logoa"
 
-#: src/ui/ms-about-panel.ui:30
+#: src/ui/ms-about-panel.ui:32
 msgid "Phosh Version"
 msgstr "Phosh bertsioa"
 
-#: src/ui/ms-about-panel.ui:38
+#: src/ui/ms-about-panel.ui:40
 msgid "Operating System"
 msgstr "Sistema eragilea"
 
-#: src/ui/ms-about-panel.ui:46
+#: src/ui/ms-about-panel.ui:48
 msgid "Operating System Version"
 msgstr "Sistema eragilearen bertsioa"
 
-#: src/ui/ms-about-panel.ui:54
+#: src/ui/ms-about-panel.ui:56
 msgid "Hardware Model"
 msgstr "Hardwarearen modeloa"
 
-#: src/ui/ms-about-panel.ui:66
+#: src/ui/ms-about-panel.ui:78
 msgid "Support Phosh"
 msgstr "Lagundu Phosh-i"
 
-#: src/ui/ms-about-panel.ui:67
+#: src/ui/ms-about-panel.ui:79
 msgid "Your donations make our work possible"
 msgstr "Zure dohaintzek gure lanari laguntzen diote"
 
-#: src/ui/ms-about-panel.ui:70
+#: src/ui/ms-about-panel.ui:82
 msgid "D_onate"
 msgstr "Lagundu _diruz"
 
-#: src/ui/ms-alerts-panel.ui:17
+#: src/ui/ms-about-panel.ui:112
+msgid "Serial Number"
+msgstr "Serie-zenbakia"
+
+#: src/ui/ms-about-panel.ui:123
+msgid "Copy serial number"
+msgstr "Kopiatu serie-zenbakia"
+
+#: src/ui/ms-alerts-panel.ui:15
 msgid "Unable To Receive Alerts"
 msgstr "Ezin dira alertak jaso"
 
-#: src/ui/ms-alerts-panel.ui:18
+#: src/ui/ms-alerts-panel.ui:16
 msgid ""
 "Cannot receive Emergency Alerts on this device as no usable cellular modem "
 "is detected."
 msgstr "Ezin dira larrialdi-alertak jaso gailu honetan ez duelako modemik."
 
-#: src/ui/ms-alerts-panel.ui:30
+#: src/ui/ms-alerts-panel.ui:28
 msgid "Emergency and Governmental Alerts"
 msgstr "Larrialdi- eta gobernu-alertak"
 
-#: src/ui/ms-alerts-panel.ui:33
+#: src/ui/ms-alerts-panel.ui:31
 msgid "Extreme Threat Alerts"
 msgstr "Muturreko arriskuen alertak"
 
-#: src/ui/ms-alerts-panel.ui:35
+#: src/ui/ms-alerts-panel.ui:33
 msgid "Display alerts for extreme threats to life and safety"
 msgstr "Bistaratu bizitzarako eta segurtasunerako muturreko arriskuak diren alertak"
 
-#: src/ui/ms-alerts-panel.ui:41
+#: src/ui/ms-alerts-panel.ui:39
 msgid "Severe Threat Alerts"
 msgstr "Arrisku larrien alertak"
 
-#: src/ui/ms-alerts-panel.ui:43
+#: src/ui/ms-alerts-panel.ui:41
 msgid "Display alerts for severe threats to life and safety"
 msgstr "Bistaratu bizitzarako eta segurtasunerako arrisku larriak diren alertak"
 
-#: src/ui/ms-alerts-panel.ui:49
+#: src/ui/ms-alerts-panel.ui:47
 msgid "Public Safety Alerts"
 msgstr "Segurtasun publikoko alertak"
 
-#: src/ui/ms-alerts-panel.ui:51
+#: src/ui/ms-alerts-panel.ui:49
 msgid "Show recommended actions to take in situations with a risk to safety"
 msgstr "Erakutsi segurtasunerako arriskukoak diren egoeretan hartu beharreko neurri gomendatuak"
 
-#: src/ui/ms-alerts-panel.ui:57
+#: src/ui/ms-alerts-panel.ui:55
 msgid "Test alerts"
 msgstr "Probako alertak"
 
-#: src/ui/ms-alerts-panel.ui:59
+#: src/ui/ms-alerts-panel.ui:57
 msgid "Show periodic messages to test the alert system"
 msgstr "Erakutsi mezuak aldian behin alerta-sistema probatzeko"
 
-#: src/ui/ms-alerts-panel.ui:65
+#: src/ui/ms-alerts-panel.ui:63
 msgid "Amber alerts"
 msgstr "Alerta laranjak"
 
-#: src/ui/ms-alerts-panel.ui:67
+#: src/ui/ms-alerts-panel.ui:65
 msgid "Show messages about child abduction emergencies"
 msgstr "Erakutsi haurren bahiketaren alorreko larrialdi-mezuak"
 
-#: src/ui/ms-alerts-panel.ui:76
+#: src/ui/ms-alerts-panel.ui:74
 msgid "History of Emergency and Governmental Alerts"
 msgstr "Larrialdi- eta gobernu-alerten historia"
 
-#: src/ui/ms-alerts-panel.ui:82
+#: src/ui/ms-alerts-panel.ui:80
 msgid "No emergency alerts yet"
 msgstr "Ez dago larrialdi-alertarik momentuz"
 
@@ -734,146 +759,146 @@ msgctxt "suspend setting"
 msgid "Enabled"
 msgstr "Gaituta"
 
-#: src/ui/ms-feedback-panel.ui:13
+#: src/ui/ms-feedback-panel.ui:11
 msgid "Sound Settings"
 msgstr "Soinu-ezarpenak"
 
-#: src/ui/ms-feedback-panel.ui:17
+#: src/ui/ms-feedback-panel.ui:15
 msgid "Play sound on adjusting volume sliders"
 msgstr "Erreproduzitu soinua bolumen-graduatzaileak doitzean"
 
-#: src/ui/ms-feedback-panel.ui:33
+#: src/ui/ms-feedback-panel.ui:31
 msgid "Feedback Settings"
 msgstr "Iritzien ezarpenak"
 
-#: src/ui/ms-feedback-panel.ui:36
+#: src/ui/ms-feedback-panel.ui:34
 msgid "Feedback profile"
 msgstr "Feedback-profila"
 
-#: src/ui/ms-feedback-panel.ui:37
+#: src/ui/ms-feedback-panel.ui:35
 msgid "The global maximum feedback profile"
 msgstr "Gehieneko feedback-profil globala"
 
-#: src/ui/ms-feedback-panel.ui:52
+#: src/ui/ms-feedback-panel.ui:50
 msgid "Prefer flash"
 msgstr "Hobetsi flasha"
 
-#: src/ui/ms-feedback-panel.ui:53
+#: src/ui/ms-feedback-panel.ui:51
 msgid "Prefer camera flash over status LED when available"
 msgstr "Hobetsi kameraren flasha egoerako LEDaren gainetik, erabilgarri dagoenean"
 
-#: src/ui/ms-feedback-panel.ui:59
+#: src/ui/ms-feedback-panel.ui:57
 msgid "Silence by volume button press"
 msgstr "Isildu bolumen-botoia sakatuz"
 
-#: src/ui/ms-feedback-panel.ui:60
+#: src/ui/ms-feedback-panel.ui:58
 msgid ""
 "When locked put the phone in silent mode when pressing the button that "
 "lowers the volume on incoming calls"
 msgstr "Blokeatuta dagoenean, sartzen diren deien bolumena jaisten duen botoia sakatzean, isildu telefonoa"
 
 #. Translators: Strength of the haptic motor
-#: src/ui/ms-feedback-panel.ui:66
+#: src/ui/ms-feedback-panel.ui:64
 msgid "Haptic strength"
 msgstr "Sendotasun haptikoa"
 
-#: src/ui/ms-feedback-panel.ui:67
+#: src/ui/ms-feedback-panel.ui:65
 msgid "Maximum haptic feedback strength percentage"
 msgstr "Feedback haptikoaren gehieneko sendotasunaren ehunekoa"
 
-#: src/ui/ms-feedback-panel.ui:86
+#: src/ui/ms-feedback-panel.ui:84
 msgid "Per Application settings"
 msgstr "Aplikazioaren araberako ezarpenak"
 
-#: src/ui/ms-feedback-panel.ui:99 src/ui/ms-window.ui:161
+#: src/ui/ms-feedback-panel.ui:97 src/ui/ms-window.ui:161
 msgid "Sounds"
 msgstr "Soinuak"
 
-#: src/ui/ms-feedback-panel.ui:100
+#: src/ui/ms-feedback-panel.ui:98
 msgid "The sound to use for certain events"
 msgstr "Zenbait gertaeratarako erabiliko den soinua"
 
-#: src/ui/ms-feedback-panel.ui:114
+#: src/ui/ms-feedback-panel.ui:112
 msgid "Phone Calls"
 msgstr "Telefono-deiak"
 
-#: src/ui/ms-feedback-panel.ui:126
+#: src/ui/ms-feedback-panel.ui:124
 msgid "SMS"
 msgstr "SMSa"
 
-#: src/ui/ms-feedback-panel.ui:138 src/ui/ms-feedback-panel.ui:207
+#: src/ui/ms-feedback-panel.ui:136 src/ui/ms-feedback-panel.ui:205
 msgid "Instant Messages"
 msgstr "Berehalako mezuak"
 
-#: src/ui/ms-feedback-panel.ui:151
+#: src/ui/ms-feedback-panel.ui:149
 msgid "Alarm Clock"
 msgstr "Iratzargailua"
 
-#: src/ui/ms-feedback-panel.ui:162
+#: src/ui/ms-feedback-panel.ui:160
 msgid "Screen Wakeup"
 msgstr "Pantailaren esnatzea"
 
-#: src/ui/ms-feedback-panel.ui:165
+#: src/ui/ms-feedback-panel.ui:163
 msgid "Notification urgency that lights up the screen"
 msgstr "Pantaila argitzen duen jakinarazpen-larrialdia"
 
-#: src/ui/ms-feedback-panel.ui:183
+#: src/ui/ms-feedback-panel.ui:181
 msgid ""
 "Notification categories that wake up the screen independent from their "
 "urgency"
 msgstr "Pantaila esnatzen duten jakinarazpen-kategoriak, beren larritasuna kontuan hartu gabe"
 
-#: src/ui/ms-feedback-panel.ui:186
+#: src/ui/ms-feedback-panel.ui:184
 msgid "Calls"
 msgstr "Deiak"
 
-#: src/ui/ms-feedback-panel.ui:187
+#: src/ui/ms-feedback-panel.ui:185
 msgid "A generic audio or video call notification"
 msgstr "Audioko edo bideoko deien jakinarazpen generikoa"
 
-#: src/ui/ms-feedback-panel.ui:193
+#: src/ui/ms-feedback-panel.ui:191
 msgid "Device events"
 msgstr "Gailu-gertaerak"
 
-#: src/ui/ms-feedback-panel.ui:194
+#: src/ui/ms-feedback-panel.ui:192
 msgid "A generic device-related notification"
 msgstr "Gailuari lotutako jakinarazpen orokorra"
 
-#: src/ui/ms-feedback-panel.ui:200
+#: src/ui/ms-feedback-panel.ui:198
 msgid "Emails"
 msgstr "Posta-mezuak"
 
-#: src/ui/ms-feedback-panel.ui:201
+#: src/ui/ms-feedback-panel.ui:199
 msgid "A generic e-mail-related notification"
 msgstr "Posta elektronikoei lotutako jakinarazpen generikoa"
 
-#: src/ui/ms-feedback-panel.ui:208
+#: src/ui/ms-feedback-panel.ui:206
 msgid "A generic instant message-related notification"
 msgstr "Berehalako mezularitzako jakinarazpen generikoa"
 
-#: src/ui/ms-feedback-panel.ui:214
+#: src/ui/ms-feedback-panel.ui:212
 msgid "Network events"
 msgstr "Sareko gertaerak"
 
-#: src/ui/ms-feedback-panel.ui:215
+#: src/ui/ms-feedback-panel.ui:213
 msgid "A generic network notification"
 msgstr "Sareko jakinarazpen orokorra"
 
 #. Translators: "presence change" means coming online or going offline,
 #. like in an instant messenger.
-#: src/ui/ms-feedback-panel.ui:223
+#: src/ui/ms-feedback-panel.ui:221
 msgid "Presence changes"
 msgstr "Presentzia-aldaketak"
 
-#: src/ui/ms-feedback-panel.ui:224
+#: src/ui/ms-feedback-panel.ui:222
 msgid "A generic presence change notification"
 msgstr "Presentzia-aldaketen jakinarazpen generikoa"
 
-#: src/ui/ms-feedback-panel.ui:230
+#: src/ui/ms-feedback-panel.ui:228
 msgid "File transfers"
 msgstr "Fitxategi-transferentziak"
 
-#: src/ui/ms-feedback-panel.ui:231
+#: src/ui/ms-feedback-panel.ui:229
 msgid "A generic file transfer or download notification"
 msgstr "Fitxategi-transferentzien edo deskargen jakinarazpen generikoa"
 
@@ -889,77 +914,77 @@ msgstr "Ezkutuko aplikazioak"
 msgid "No Apps are Currently Hidden"
 msgstr "Ez dago aplikaziorik ezkutuan"
 
-#: src/ui/ms-lang-panel.ui:15
+#: src/ui/ms-lang-panel.ui:13
 msgid "The language of the user interface"
 msgstr "Eerabiltzaile-interfazearen hizkuntza"
 
-#: src/ui/ms-lang-panel.ui:18
+#: src/ui/ms-lang-panel.ui:16
 msgid "_Language"
 msgstr "_Hizkuntza"
 
-#: src/ui/ms-lang-panel.ui:45
+#: src/ui/ms-lang-panel.ui:41
 msgid "Language change requires logout or restart"
 msgstr "Hitzkuntza aldatzeko, saioa amaitu edo berrabiarazi behar da"
 
-#: src/ui/ms-lang-panel.ui:46
+#: src/ui/ms-lang-panel.ui:42
 msgid "Logout"
 msgstr "Amaitu saioa"
 
-#: src/ui/ms-lockscreen-panel.ui:14
+#: src/ui/ms-lockscreen-panel.ui:12
 msgid "Locking and unlocking"
 msgstr "Blokeoa eta desblokeoa"
 
-#: src/ui/ms-lockscreen-panel.ui:18
+#: src/ui/ms-lockscreen-panel.ui:16
 msgid "Shuffle keypad"
 msgstr "Nahastu zenbakizko teklatua"
 
-#: src/ui/ms-lockscreen-panel.ui:19
+#: src/ui/ms-lockscreen-panel.ui:17
 msgid "Whether to shuffle the numbers on the keypad"
 msgstr "Zenbakizko teklatuko zenbakiak nahastuko diren ala ez"
 
-#: src/ui/ms-lockscreen-panel.ui:25
+#: src/ui/ms-lockscreen-panel.ui:23
 msgid "Require authentication to unlock"
 msgstr "Eskatu autentifikatzea desblokeatzeko"
 
-#: src/ui/ms-lockscreen-panel.ui:26
+#: src/ui/ms-lockscreen-panel.ui:24
 msgid "Require typing PIN or password to unlock the device"
 msgstr "Eskatu PINa edo pasahitza idaztea gailua desblokeatzeko"
 
-#: src/ui/ms-lockscreen-panel.ui:32
+#: src/ui/ms-lockscreen-panel.ui:30
 msgid "Automatic screen lock delay"
 msgstr "Pantaila-blokeoaren atzerapen automatikoa"
 
-#: src/ui/ms-lockscreen-panel.ui:33
+#: src/ui/ms-lockscreen-panel.ui:31
 msgid "Seconds from screen blank to screen lock"
 msgstr "Pantaila blokeatzeko igaroko den segundo kopurua"
 
-#: src/ui/ms-lockscreen-panel.ui:52 src/ui/ms-overview-panel.ui:94
+#: src/ui/ms-lockscreen-panel.ui:50 src/ui/ms-overview-panel.ui:92
 msgid "Background"
 msgstr "Atzeko planoa"
 
-#: src/ui/ms-lockscreen-panel.ui:58 src/ui/ms-overview-panel.ui:100
+#: src/ui/ms-lockscreen-panel.ui:56 src/ui/ms-overview-panel.ui:98
 msgid "_Select Wallpaper…"
 msgstr "_Hautatu horma-papera…"
 
-#: src/ui/ms-lockscreen-panel.ui:70 src/ui/ms-overview-panel.ui:112
+#: src/ui/ms-lockscreen-panel.ui:68 src/ui/ms-overview-panel.ui:110
 msgid "Use wallpaper"
 msgstr "Erabili horma-papera"
 
-#: src/ui/ms-lockscreen-panel.ui:71 src/ui/ms-overview-panel.ui:113
+#: src/ui/ms-lockscreen-panel.ui:69 src/ui/ms-overview-panel.ui:111
 msgid "Whether to show a colorful wallpaper"
 msgstr "Horma-papera koloretsu bat erakutsiko den ala ez"
 
-#: src/ui/ms-lockscreen-panel.ui:79 src/ui/ms-window.ui:205
+#: src/ui/ms-lockscreen-panel.ui:77 src/ui/ms-window.ui:205
 msgid "Widgets"
 msgstr "Trepetak"
 
-#: src/ui/ms-lockscreen-panel.ui:80
+#: src/ui/ms-lockscreen-panel.ui:78
 msgid "Additional widgets for the lock screen"
 msgstr "Blokeo-pantailarako trepeta gehigarriak"
 
 #. Translators: Title for a dialog to add a new on-screen keyboard shortcut
 #. Translators: Label for a button that allows the user to add a new keyboard shortcut
-#: src/ui/ms-osk-add-shortcut-dialog.ui:7 src/ui/ms-osk-panel.ui:170
+#: src/ui/ms-osk-add-shortcut-dialog.ui:7 src/ui/ms-osk-panel.ui:168
 msgid "Add Shortcut"
 msgstr "Gehitu lasterbidea"
 
@@ -987,192 +1012,192 @@ msgstr "_Laster-tekla"
 msgid "Shortcut Preview"
 msgstr "Lasterbidearen aurrebista"
 
-#: src/ui/ms-osk-panel.ui:15
+#: src/ui/ms-osk-panel.ui:13
 msgid "Enable _On Screen Keyboard"
 msgstr "Gaitu _pantailako teklatua"
 
-#: src/ui/ms-osk-panel.ui:16
+#: src/ui/ms-osk-panel.ui:14
 msgid "Whether to show the on screen keyboard when needed"
 msgstr "Pantailako teklatua erakutsiko den ala ez beharrezkoa denean"
 
-#: src/ui/ms-osk-panel.ui:22
+#: src/ui/ms-osk-panel.ui:20
 msgid "Unfold long-press"
 msgstr "Zabaltzeko sakatze-luzera"
 
-#: src/ui/ms-osk-panel.ui:23
+#: src/ui/ms-osk-panel.ui:21
 msgid ""
 "How long to press the center of the home bar to unfold the on screen keyboard"
 msgstr "Barra nagusiaren erdia zenbat denboraz sakatu beharko den pantailako teklatua zabaltzeko"
 
 #. Translators: abbreviation for less than or equal to 0.5 second interval of time
-#: src/ui/ms-osk-panel.ui:28
+#: src/ui/ms-osk-panel.ui:26
 msgid "short"
 msgstr "laburra"
 
 #. Translators: abbreviation for 1 second interval of time
-#: src/ui/ms-osk-panel.ui:30
+#: src/ui/ms-osk-panel.ui:28
 msgctxt "press interval"
 msgid "normal"
 msgstr "normala"
 
 #. Translators: abbreviation for greater than or equal to 1.5 second interval of time
-#: src/ui/ms-osk-panel.ui:32
+#: src/ui/ms-osk-panel.ui:30
 msgid "long"
 msgstr "luzea"
 
-#: src/ui/ms-osk-panel.ui:40
+#: src/ui/ms-osk-panel.ui:38
 msgid "Ignore hardware keyboard"
 msgstr "Ez ikusiarena egin teklatu fisikoari"
 
-#: src/ui/ms-osk-panel.ui:41
+#: src/ui/ms-osk-panel.ui:39
 msgid ""
 "Whether to show the on screen keyboard when a physical keyboard is present"
 msgstr "Pantailako teklatua erakutsiko den ala ez teklatu fisiko bat dagoenean"
 
-#: src/ui/ms-osk-panel.ui:48
+#: src/ui/ms-osk-panel.ui:46
 msgid "Key indicator popup"
 msgstr "Tekla adierazteko laster-menua"
 
-#: src/ui/ms-osk-panel.ui:49
+#: src/ui/ms-osk-panel.ui:47
 msgid "Whether to show a popover indicating the currently pressed key"
 msgstr "Sakatutako tekla adierazten duen laster-menu bat erakutsiko den ala ez"
 
-#: src/ui/ms-osk-panel.ui:61
+#: src/ui/ms-osk-panel.ui:59
 msgid "Keyboard height in portrait mode"
 msgstr "Teklatuaren altuera modu bertikalean"
 
-#: src/ui/ms-osk-panel.ui:62
+#: src/ui/ms-osk-panel.ui:60
 msgid "When the screen is taller than wide"
 msgstr "Pantaila zabalagoa baino altuagoa denean"
 
-#: src/ui/ms-osk-panel.ui:78
+#: src/ui/ms-osk-panel.ui:76
 msgid "Keyboard height in landscape mode"
 msgstr "Teklatuaren altuera modu horizontalean"
 
-#: src/ui/ms-osk-panel.ui:79
+#: src/ui/ms-osk-panel.ui:77
 msgid "When the screen is wider than tall"
 msgstr "Pantaila altuagoa baino zabalagoa denean"
 
-#: src/ui/ms-osk-panel.ui:103 src/ui/ms-window.ui:184
+#: src/ui/ms-osk-panel.ui:101 src/ui/ms-window.ui:184
 msgid "Scaling"
 msgstr "Eskalatzea"
 
-#: src/ui/ms-osk-panel.ui:106
+#: src/ui/ms-osk-panel.ui:104
 msgid "Keep physical size constant"
 msgstr "Mantendu tamaina fisiko konstantea"
 
-#: src/ui/ms-osk-panel.ui:107
+#: src/ui/ms-osk-panel.ui:105
 msgid "Ensure OSK is large enough in high screen resolutions"
 msgstr "Ziurtatu pantailako teklatua nahiko handia dela bereizmen handiko pantailetan"
 
-#: src/ui/ms-osk-panel.ui:113
+#: src/ui/ms-osk-panel.ui:111
 msgid "Add empty space below keys"
 msgstr "Gehitu espazio hutsa teklen azpian"
 
-#: src/ui/ms-osk-panel.ui:114
+#: src/ui/ms-osk-panel.ui:112
 msgid "Whether to add an empty area below the OSK's keys to shift it upward."
 msgstr "Pantailako teklatuaren azpian espazio huts bat gehituko den ala ez hura gorantz eraman ahal izateko"
 
-#: src/ui/ms-osk-panel.ui:124
+#: src/ui/ms-osk-panel.ui:122
 msgid "Text Completion"
 msgstr "Testua osatzea"
 
-#: src/ui/ms-osk-panel.ui:127
+#: src/ui/ms-osk-panel.ui:125
 msgid "Opportunistic word completion"
 msgstr "Hitzen osatze oportunista"
 
-#: src/ui/ms-osk-panel.ui:128
+#: src/ui/ms-osk-panel.ui:126
 msgid "Enable word completion when the app indicates it is useful"
 msgstr "Gaitu hitzen osatzea aplikazioa hori erabilgarria dela adierazten duenean"
 
-#: src/ui/ms-osk-panel.ui:135
+#: src/ui/ms-osk-panel.ui:133
 msgid "Toggle via OSK menu"
 msgstr "Aktibatu pantailako teklatuaren menuaren bidez"
 
-#: src/ui/ms-osk-panel.ui:136
+#: src/ui/ms-osk-panel.ui:134
 msgid "Allow to toggle word completion via the keyboard's menu button"
 msgstr "Ahalbidetu hitzen osatzea teklatuaren menu-botoiaren bidez aktibatu ahal izan dadin"
 
-#: src/ui/ms-osk-panel.ui:142
+#: src/ui/ms-osk-panel.ui:140
 msgid "Default Completer"
 msgstr "Osatzaile lehenetsia"
 
-#: src/ui/ms-osk-panel.ui:143
+#: src/ui/ms-osk-panel.ui:141
 msgid "The default completion engine to use"
 msgstr "Hitzak osatzeko erabiliko den osatzaile lehenetsia"
 
 #. Translators: Space is the ' ' character here
-#: src/ui/ms-osk-panel.ui:152
+#: src/ui/ms-osk-panel.ui:150
 msgid "Handle space around punctuation characters"
 msgstr "Kudeatu puntuazio-karaktereen inguruko zuriuneak"
 
 #. Translators: Space is the ' ' character here
-#: src/ui/ms-osk-panel.ui:154
+#: src/ui/ms-osk-panel.ui:152
 msgid ""
 "This also swaps the space and punctuation characters after word completion"
 msgstr "Honek zuriunea eta puntuazio-karaktereak trukatzen ditu hitza osatu ondoren"
 
-#: src/ui/ms-osk-panel.ui:162
+#: src/ui/ms-osk-panel.ui:160
 msgid "Terminal Layout"
 msgstr "Terminalaren diseinua"
 
-#: src/ui/ms-osk-panel.ui:181
+#: src/ui/ms-osk-panel.ui:179
 msgid "Shortcuts"
 msgstr "Lasterbideak"
 
-#: src/ui/ms-osk-panel.ui:182
+#: src/ui/ms-osk-panel.ui:180
 msgid "The shortcuts available in the shortcuts bar"
 msgstr "Lasterbide-barran dauden lasterbideak"
 
-#: src/ui/ms-osk-panel.ui:190
+#: src/ui/ms-osk-panel.ui:188
 msgid "Reset to default"
 msgstr "Berrezarri lehenespenera"
 
-#: src/ui/ms-osk-panel.ui:191
+#: src/ui/ms-osk-panel.ui:189
 msgid "Reset the shortcut bar to its default layout"
 msgstr "Berrezarri lasterbide-barra diseinu lehenetsira"
 
-#: src/ui/ms-overview-panel.ui:13 src/ui/ms-window.ui:139
+#: src/ui/ms-overview-panel.ui:11 src/ui/ms-window.ui:139
 msgid "Favorites"
 msgstr "Gogokoak"
 
-#: src/ui/ms-overview-panel.ui:22
+#: src/ui/ms-overview-panel.ui:20
 msgid "Organize Favorites"
 msgstr "Antolatu gogokoak"
 
-#: src/ui/ms-overview-panel.ui:23
+#: src/ui/ms-overview-panel.ui:21
 msgid "Drag and drop the apps below to rearrange your favorite apps"
 msgstr "Arrastatu eta jaregin aplikazioan behean gogoko aplikazioak antolatzeko"
 
-#: src/ui/ms-overview-panel.ui:48
+#: src/ui/ms-overview-panel.ui:46
 msgid "Reset Favorites"
 msgstr "Berrezarri gogokoak"
 
-#: src/ui/ms-overview-panel.ui:49
+#: src/ui/ms-overview-panel.ui:47
 msgid "Set list of favorite apps back to the default"
 msgstr "Berrezarri gogoko aplikazioen zerrenda lehenetsia"
 
-#: src/ui/ms-overview-panel.ui:53
+#: src/ui/ms-overview-panel.ui:51
 msgid "Reset"
 msgstr "Berrezarri"
 
-#: src/ui/ms-overview-panel.ui:64
+#: src/ui/ms-overview-panel.ui:62
 msgid "App Filtering and Hiding"
 msgstr "Aplikazioak iragaztea eta ezkutatzea"
 
-#: src/ui/ms-overview-panel.ui:67
+#: src/ui/ms-overview-panel.ui:65
 msgid "Set Application Filter Mode"
 msgstr "Ezarri aplikazioen iragazki-modua"
 
-#: src/ui/ms-overview-panel.ui:68
+#: src/ui/ms-overview-panel.ui:66
 msgid "Show only mobile apps in the overview"
 msgstr "Ikuspegi orokorrean erakutsi aplikazio mugikorrak soilik"
 
-#: src/ui/ms-overview-panel.ui:74
+#: src/ui/ms-overview-panel.ui:72
 msgid "_Manage Hidden Apps"
 msgstr "_Kudeatu ezkutuko aplikazioak"
 
-#: src/ui/ms-overview-panel.ui:75
+#: src/ui/ms-overview-panel.ui:73
 msgid "Make apps you disabled in the overview visible again"
 msgstr "Ikuspegi orokorrean desgaitu dituzun aplikazioak ikusgai jarri berriro"
 
@@ -1270,41 +1295,62 @@ msgstr "Ezarpen azkarrak"
 msgid "Organize your additional Quick Settings"
 msgstr "Antolatu ezarpen azkar gehigarriak"
 
-#: src/ui/ms-updates-panel.ui:12
+#: src/ui/ms-topbar-panel.ui:49
+msgid "Status Icons"
+msgstr "Egoera-ikonoak"
+
+#: src/ui/ms-topbar-panel.ui:50
+msgid "Enable additional status icons in the top bar"
+msgstr "Gaitu egoera-ikono gehigarriak goiko barran"
+
+#: src/ui/ms-updates-panel.ui:36 src/ui/ms-window.ui:362
+msgid "OS Updates"
+msgstr "Sistema-eguneratzeak"
+
+#: src/ui/ms-updates-panel.ui:43
 msgid "OS updates require a system restart"
 msgstr "Sistema eguneratzeko, hura berrabiarazi behar da"
 
-#: src/ui/ms-updates-panel.ui:13
+#: src/ui/ms-updates-panel.ui:44
 msgid "Restart"
 msgstr "Berrabiarazi"
 
-#: src/ui/ms-updates-panel.ui:34
+#: src/ui/ms-updates-panel.ui:65
 msgid "Looking for updates…"
 msgstr "Eguneratzeak bilatzen…"
 
-#: src/ui/ms-updates-panel.ui:45
+#: src/ui/ms-updates-panel.ui:76
 msgid "Everything up to date"
 msgstr "Denta eguneratuta"
 
-#: src/ui/ms-updates-panel.ui:46
+#: src/ui/ms-updates-panel.ui:77
 msgid "There are no OS updates available"
 msgstr "Ez dago sistema-eguneratzerik eskuragarri"
 
-#: src/ui/ms-updates-panel.ui:57
+#: src/ui/ms-updates-panel.ui:88
 msgid "Updates available"
 msgstr "Eguneratzeak eskuragarri"
 
-#: src/ui/ms-updates-panel.ui:58
+#: src/ui/ms-updates-panel.ui:89
 msgid "There are OS updates available"
 msgstr "Sistema-eguneratzeak eskuragarri"
 
-#: src/ui/ms-updates-panel.ui:79
+#: src/ui/ms-updates-panel.ui:110
 msgid "Fetching OS update…"
 msgstr "Sistema-eguneratzea eskuratzen…"
 
-#: src/ui/ms-updates-panel.ui:122
+#: src/ui/ms-updates-panel.ui:153
 msgid "Installing OS update…"
 msgstr "Sistema-eguneratzea instalatzen…"
+
+#: src/ui/ms-updates-panel.ui:199
+msgid "OS Features"
+msgstr "Sistema eragilearen eginbideak"
+
+#. translators: This is an OS feature. E.g. "development tools" or "Waydroid"
+#: src/ui/ms-updates-panel.ui:209
+msgid "Features become available after the next OS update"
+msgstr "Eginbideak hurrengo sistema-eguneratzean egongo dira erabilgarri"
 
 #: src/ui/ms-welcome-panel.ui:8
 msgid "Welcome to Mobile Settings"
@@ -1460,87 +1506,98 @@ msgstr "bozgorailua"
 msgid "microphone"
 msgstr "mikrofonoa"
 
-#: src/ui/ms-window.ui:362
-msgid "OS Updates"
-msgstr "Sistema-eguneratzeak"
-
-#: src/ui/ms-window.ui:370
+#: src/ui/ms-window.ui:371
 msgid "Updates"
 msgstr "Eguneratzeak"
 
-#: src/ui/ms-window.ui:382 src/ui/ms-window.ui:390
+#: src/ui/ms-window.ui:383 src/ui/ms-window.ui:391
 msgid "About"
 msgstr "Honi buruz"
 
-#: src/ui/ms-window.ui:401
+#: src/ui/ms-window.ui:402
 msgid "Wi-Fi"
 msgstr "Wifia"
 
-#: src/ui/ms-window.ui:405
+#: src/ui/ms-window.ui:406
 msgid "Connectivity"
 msgstr "Konektibitatea"
 
-#: src/ui/ms-window.ui:412
+#: src/ui/ms-window.ui:413
 msgid "wifi"
 msgstr "wifia"
 
-#: src/ui/ms-window.ui:413
-msgid "wlan"
-msgstr "wlan"
-
 #: src/ui/ms-window.ui:414
+msgid "wlan"
+msgstr "wlan-a"
+
+#. translators: network is used a a search keyword here
+#: src/ui/ms-window.ui:415 src/ui/ms-window.ui:437
 msgid "network"
 msgstr "sarea"
 
-#: src/ui/ms-window.ui:426
+#: src/ui/ms-window.ui:427
+msgid "Network"
+msgstr "Sarea"
+
+#. translators: vpn is used a a search keyword here
+#: src/ui/ms-window.ui:439
+msgid "vpn"
+msgstr "vpn-a"
+
+#. translators: this is a network proxy
+#: src/ui/ms-window.ui:441
+msgid "proxy"
+msgstr "proxy-a"
+
+#: src/ui/ms-window.ui:453
 msgid "Bluetooth"
 msgstr "Bluetooth-a"
 
-#: src/ui/ms-window.ui:435
+#: src/ui/ms-window.ui:462
 msgid "bluetooth"
 msgstr "bluetooth-a"
 
-#: src/ui/ms-window.ui:447
+#: src/ui/ms-window.ui:474
 msgid "Cellular"
 msgstr "Mugikorra"
 
-#: src/ui/ms-window.ui:456
+#: src/ui/ms-window.ui:483
 msgid "wwan"
 msgstr "wwan"
 
-#: src/ui/ms-window.ui:457
+#: src/ui/ms-window.ui:484
 msgid "modem"
 msgstr "modema"
 
-#: src/ui/ms-window.ui:458
+#: src/ui/ms-window.ui:485
 msgid "gesm"
 msgstr "gesm"
 
-#: src/ui/ms-window.ui:459
+#: src/ui/ms-window.ui:486
 msgid "lte"
 msgstr "lte"
 
-#: src/ui/ms-window.ui:471
+#: src/ui/ms-window.ui:498
 msgid "Online Accounts"
 msgstr "Lineako kontuak"
 
-#: src/ui/ms-window.ui:480
+#: src/ui/ms-window.ui:507
 msgid "account"
 msgstr "kontua"
 
-#: src/ui/ms-window.ui:481
+#: src/ui/ms-window.ui:508
 msgid "email"
 msgstr "posta"
 
-#: src/ui/ms-window.ui:506
+#: src/ui/ms-window.ui:533
 msgid "_Show Configurable Tweaks"
 msgstr "_Erakutsi doikuntza konfiguragarriak"
 
-#: src/ui/ms-window.ui:513
+#: src/ui/ms-window.ui:540
 msgid "_Keyboard Shortcuts"
 msgstr "Laster_bideak"
 
-#: src/ui/ms-window.ui:517
+#: src/ui/ms-window.ui:544
 msgid "_About Mobile Settings"
 msgstr "Mugikorraren ezarpenei _buruz"
 
