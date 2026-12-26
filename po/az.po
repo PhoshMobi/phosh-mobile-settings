@@ -1,0 +1,1601 @@
+# Azerbaijani translation for phosh-mobile-settings.
+# Copyright (C) 2026 phosh-mobile-settings's COPYRIGHT HOLDER
+# This file is distributed under the same license as the phosh-mobile-settings package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# Ramal Rahimov <jhonaluman@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: phosh-mobile-settings main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/issues\n"
+"POT-Creation-Date: 2026-12-20 12:36+0000\n"
+"PO-Revision-Date: 2026-12-26 05:20+0300\n"
+"Last-Translator: Ramal Rahimov <jhonaluman@gmail.com>\n"
+"Language-Team: Azerbaijan Linux Community <https://azelinux.com>\n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/mobi.phosh.MobileSettings.desktop.in:2 src/ui/ms-window.ui:6
+msgid "Mobile Settings"
+msgstr "Mobil tənzimləmələr"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons. The list MUST also end with a semicolon.
+#: data/mobi.phosh.MobileSettings.desktop.in:12
+msgid "Mobile;Preferences;MobileSettings;Tweaks;"
+msgstr "Mobil;Seçimlər;Tənzimləmələr;Mobile;Preferences;MobileSettings;Tweaks;"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:4
+msgid "Phosh Mobile Settings"
+msgstr "Phosh mobil tənzimləmələri"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:8
+msgid "This app allows you to configure some aspects of Phosh that would otherwise require command line usage."
+msgstr "Bu tətbiq Phosh-un adi halda əmr sətri tələb edən bəzi xüsusiyyətlərini tənzimləməyə imkan verir."
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:13
+msgid "Advanced settings for Mobile devices using Phosh"
+msgstr "Phosh işlədən mobil cihazlar üçün əlavə tənzimləmələr"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:19
+msgid "Phosh developers"
+msgstr "Phosh tərtibatçıları"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:40
+msgid "Available panels"
+msgstr "Əlçatan panellər"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:44
+msgid "Compositor panel"
+msgstr "Kompozitor paneli"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:48
+msgid "Feedback panel"
+msgstr "Əks əlaqə paneli"
+
+#: plugins/librem5/ms-plugin-librem5-panel.c:215
+#, c-format
+msgid "Critical temperature is %.2f°C"
+msgstr "Kritik temperatur %.2f°C"
+
+#. Translators "Librem 5" is a smartphone model, usually no need to translate it
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:6 plugins/librem5/ui/ms-plugin-librem5-panel.ui:24
+msgid "Librem 5"
+msgstr "Librem 5"
+
+#. translators: U-boot is the brand of a bootloader
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:28
+msgid "U-Boot"
+msgstr "U-Boot"
+
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:40
+msgid "Suspend device"
+msgstr "Cihazı gözləmə rejiminə keçir"
+
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:42
+msgid "Suspend is experimental"
+msgstr "Gözləmə rejimi eksperimentaldır"
+
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:45
+msgid "suspend now"
+msgstr "indi gözləmə rejiminə keçir"
+
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:60
+msgid "Temperatures"
+msgstr "Temperaturlar"
+
+#. translators: The central processing unit of a smart phone
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:64
+msgid "CPU"
+msgstr "CPU"
+
+#. translators: The graphics processing unit of a smart phone
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:83
+msgid "GPU"
+msgstr "GPU"
+
+#. translators: The video processing unit of a smart phone
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:102
+msgid "VPU"
+msgstr "VPU"
+
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:120
+msgid "Fuel Gauge"
+msgstr "Yanacaq göstəricisi"
+
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:138
+msgid "Battery"
+msgstr "Batareya"
+
+#. Translators: Title for a dialog to add a new on-screen keyboard layout
+#. Translators: Label for a button that allows the user to add a new keyboard layout
+#: libpms/ms-osk-add-layout-dialog.ui:5 libpms/ms-osk-layout-prefs.ui:13
+msgid "Add Layout"
+msgstr "Düzülüş əlavə et"
+
+#: libpms/ms-osk-add-layout-dialog.ui:14 src/ui/ms-osk-add-shortcut-dialog.ui:17 src/ui/ms-updates-panel.ui:127 src/ui/ms-updates-panel.ui:170
+msgid "Cancel"
+msgstr "İmtina et"
+
+#: libpms/ms-osk-add-layout-dialog.ui:20 src/ui/ms-osk-add-shortcut-dialog.ui:23
+msgid "Add"
+msgstr "Əlavə et"
+
+#: libpms/ms-osk-add-layout-dialog.ui:40 src/ui/ms-lang-panel.ui:12 src/ui/ms-window.ui:318 src/ui/ms-window.ui:326
+msgid "Language"
+msgstr "Dil"
+
+#: libpms/ms-osk-layout-prefs.ui:5
+msgctxt "on screen keyboard"
+msgid "Layouts"
+msgstr "Düzülüşlər"
+
+#. Translators: Message displayed when there are no keyboard layouts configured
+#: libpms/ms-osk-layout-prefs.ui:29
+msgid "No Layouts configured"
+msgstr "Tənzimlənmiş düzülüş yoxdur"
+
+#: libpms/ms-osk-layout-row.ui:26 src/ui/ms-plugin-row.ui:47
+msgid "More options…"
+msgstr "Digər seçimlər…"
+
+#: libpms/ms-osk-layout-row.ui:39 src/ui/ms-plugin-row.ui:60
+msgid "Move Up"
+msgstr "Yuxarı köçür"
+
+#: libpms/ms-osk-layout-row.ui:43 src/ui/ms-plugin-row.ui:64
+msgid "Move Down"
+msgstr "Aşağı köçür"
+
+#: libpms/ms-osk-layout-row.ui:49
+msgid "Remove"
+msgstr "Sil"
+
+#: libpms/lang/ms-common-language.c:312
+msgid "Other…"
+msgstr "Digər…"
+
+#: libpms/lang/ms-language-chooser.ui:4
+msgid "Select Language"
+msgstr "Dil seçin"
+
+#: libpms/lang/ms-language-chooser.ui:15 src/ms-overview-panel.c:105 src/ui/ms-hidden-apps-dialog.ui:15
+msgid "_Cancel"
+msgstr "İ_mtina et"
+
+#: libpms/lang/ms-language-chooser.ui:23 src/ui/ms-hidden-apps-dialog.ui:23
+msgid "_Select"
+msgstr "_Seç"
+
+#: libpms/lang/ms-language-chooser.ui:44
+msgid "Language or country"
+msgstr "Dil və ya ölkə"
+
+#: libpms/lang/ms-language-chooser.ui:68
+msgid "No languages found"
+msgstr "Dil tapılmadı"
+
+#: libpms/lang/ms-language-chooser.ui:79
+msgid "More…"
+msgstr "Daha çox…"
+
+#: libpms/lang/ms-util.c:130
+msgid "Today"
+msgstr "Bu gün"
+
+#: libpms/lang/ms-util.c:134
+msgid "Yesterday"
+msgstr "Dünən"
+
+#. Translators: This is a date format string in the style of "Feb 24".
+#: libpms/lang/ms-util.c:142
+#, no-c-format
+msgid "%b %e"
+msgstr "%e %b"
+
+#. Translators: This is a date format string in the style of "Feb 24, 2013".
+#: libpms/lang/ms-util.c:147
+msgid "%b %e, %Y"
+msgstr "%e %b %Y"
+
+#. TRANSLATORS: This is the datetime format in the style of
+#. "Aug 1, 10:10:10 PM", "Feb 24, 2013, 10:10:10 PM", "Today, 10:10:10 AM",
+#. and "Yesterday, 10:10:10 AM"
+#: libpms/lang/ms-util.c:166
+#, c-format
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+#: libpms/lang/ms-util.c:186
+#, c-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d saat"
+msgstr[1] "%d saat"
+
+#: libpms/lang/ms-util.c:187
+#, c-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d dəqiqə"
+msgstr[1] "%d dəqiqə"
+
+#: libpms/lang/ms-util.c:188
+#, c-format
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d saniyə"
+msgstr[1] "%d saniyə"
+
+#. 5 hours 2 minutes 12 seconds
+#: libpms/lang/ms-util.c:195
+#, c-format
+msgctxt "hours minutes seconds"
+msgid "%s %s %s"
+msgstr "%s %s %s"
+
+#. 5 hours 2 minutes
+#: libpms/lang/ms-util.c:200
+#, c-format
+msgctxt "hours minutes"
+msgid "%s %s"
+msgstr "%s %s"
+
+#. 5 hours
+#: libpms/lang/ms-util.c:205
+#, c-format
+msgctxt "hours"
+msgid "%s"
+msgstr "%s"
+
+#. 2 minutes 12 seconds
+#: libpms/lang/ms-util.c:213
+#, c-format
+msgctxt "minutes seconds"
+msgid "%s %s"
+msgstr "%s %s"
+
+#. 2 minutes
+#: libpms/lang/ms-util.c:218
+#, c-format
+msgctxt "minutes"
+msgid "%s"
+msgstr "%s"
+
+#. 0 seconds
+#: libpms/lang/ms-util.c:229
+msgid "0 seconds"
+msgstr "0 saniyə"
+
+#: src/conf-tweaks/ms-tweaks-callback-handlers.c:61
+#, c-format
+msgid "Something went wrong: %s"
+msgstr "Nəsə səhv getdi: %s"
+
+#: src/conf-tweaks/ms-tweaks-preferences-page.c:479
+msgid "Authentication cancelled"
+msgstr "Kimlik doğrulamasından imtina edildi"
+
+#. We had errors while running the commands, so inform the user of this.
+#: src/conf-tweaks/ms-tweaks-preferences-page.c:484
+#, c-format
+msgid "%i error occurred while saving"
+msgid_plural "%i errors occurred while saving"
+msgstr[0] "Saxlayarkən %i xəta baş verdi"
+msgstr[1] "Saxlayarkən %i xəta baş verdi"
+
+#: src/conf-tweaks/ms-tweaks-preferences-page.c:903
+msgid "You need to authenticate as administrator to save some settings"
+msgstr "Bəzi tənzimləmələri saxlamaq üçün administrator kimi kimliyinizi doğrulamalısınız"
+
+#: src/ms-alerts-panel.c:237
+msgid "Could not get list of cell broadcast messages"
+msgstr "Hüceyrə yayımı mesajlarının siyahısını almaq mümkün olmadı"
+
+#: src/ms-application.c:37
+msgid "- Manage your mobile settings"
+msgstr "- Mobil tənzimləmələrinizi idarə edin"
+
+#. Translators: Replace "translator-credits" with your names, one name per line
+#: src/ms-application.c:548
+msgid "translator-credits"
+msgstr "Ramal Rahimov <jhonaluman@gmail.com>"
+
+#: src/ms-audio-devices.c:179
+msgid "Media Volume"
+msgstr "Medianın səs səviyyəsi"
+
+#: src/ms-audio-devices.c:182
+msgid "Notification Volume"
+msgstr "Bildirişlərin səs səviyyəsi"
+
+#: src/ms-audio-devices.c:185
+msgid "Voice Call Volume"
+msgstr "Səsli zəngin səs səviyyəsi"
+
+#: src/ms-audio-devices.c:188
+msgid "Ring Tone Volume"
+msgstr "Zəng melodiyasının səs səviyyəsi"
+
+#: src/ms-audio-devices.c:191
+msgid "Alarm Volume"
+msgstr "Zəngli saatın səs səviyyəsi"
+
+#: src/ms-audio-devices.c:194
+msgid "Emergency Alerts Volume"
+msgstr "Fövqəladə xəbərdarlıqların səs səviyyəsi"
+
+#: src/ms-cb-message-row.c:114
+msgid "Message of unknown severity"
+msgstr "Naməlum ciddilikli mesaj"
+
+#: src/ms-feedback-panel.c:338
+msgid "Sound file does not exist"
+msgstr "Səs faylı mövcud deyil"
+
+#: src/ms-feedback-panel.c:340
+msgid "Sound file is corrupt"
+msgstr "Səs faylı zədələnib"
+
+#: src/ms-feedback-panel.c:342
+msgid "Failed to play sound"
+msgstr "Səsi oxutmaq mümkün olmadı"
+
+#: src/ms-feedback-panel.c:381
+#, c-format
+msgid "Playing %s"
+msgstr "Oxudulur: %s"
+
+#. Translators: "low" categorizes notifications with minor importance
+#: src/ms-feedback-panel.c:579
+msgid "low"
+msgstr "aşağı"
+
+#. Translators: "normal" categorizes notifications with standard importance
+#: src/ms-feedback-panel.c:582
+msgid "normal"
+msgstr "normal"
+
+#. Translators: "critical" categorizes notifications with urgent importance
+#: src/ms-feedback-panel.c:585
+msgid "critical"
+msgstr "kritik"
+
+#. Translators: "none" is the default for notifications with no specified importance
+#: src/ms-feedback-panel.c:589
+msgid "none"
+msgstr "heç biri"
+
+#: src/ms-feedback-panel.c:1007
+msgid "Mobile Settings Volume Control"
+msgstr "Mobil tənzimləmələr üçün səs idarəetməsi"
+
+#: src/ms-lang-panel.c:78
+msgid "Failed to set system locale"
+msgstr "Sistemin yerli parametrlərini təyin etmək mümkün olmadı"
+
+#: src/ms-lockscreen-panel.c:62
+msgid "Failed to set lockscreen wallpaper"
+msgstr "Kilid ekranının divar kağızını təyin etmək mümkün olmadı"
+
+#: src/ms-panel.c:56
+msgid "Copied to clipboard"
+msgstr "Mübadilə buferinə kopyalandı"
+
+#: src/ms-osk-panel.c:549
+msgid "Shortcuts reset to defaults"
+msgstr "Qısayollar standarta sıfırlandı"
+
+#. Translators: This reverts resetting keyboard shortcuts to defaults
+#: src/ms-osk-panel.c:559
+msgctxt "undo shortcuts"
+msgid "_Undo"
+msgstr "_Geri qaytar"
+
+#. Translators: The default completer
+#: src/ms-osk-panel.c:816
+msgid "Default"
+msgstr "Standart"
+
+#: src/ms-osk-panel.c:817
+msgid "The default completer selected by the OSK"
+msgstr "Ekran klaviaturasının seçdiyi standart tamamlayıcı"
+
+#: src/ms-osk-panel.c:820
+msgid "No information available for this completer"
+msgstr "Bu tamamlayıcı haqqında məlumat yoxdur"
+
+#: src/ms-overview-panel.c:59
+#, c-format
+msgid "%u App Made Visible Again"
+msgid_plural "%u Apps Made Visible Again"
+msgstr[0] "%u tətbiq yenidən görünən edildi"
+msgstr[1] "%u tətbiq yenidən görünən edildi"
+
+#: src/ms-overview-panel.c:99
+msgid "Reset favorites?"
+msgstr "Sevimlilər sıfırlansın?"
+
+#: src/ms-overview-panel.c:102
+msgid "Reset list of favorite applications to the default?"
+msgstr "Sevimli tətbiqlər siyahısı standarta sıfırlansın?"
+
+#: src/ms-overview-panel.c:106
+msgid "_Reset"
+msgstr "_Sıfırla"
+
+#: src/ms-overview-panel.c:361
+msgid "Failed to set wallpaper for overview"
+msgstr "İcmalın divar kağızını təyin etmək mümkün olmadı"
+
+#. Translators: "Normal" represents the standard or default orientation
+#: src/ms-sensor-panel.c:93
+msgid "Normal"
+msgstr "Normal"
+
+#. Translators: "Bottom up" indicates the orientation is flipped vertically
+#: src/ms-sensor-panel.c:96
+msgid "Bottom up"
+msgstr "Altı yuxarı"
+
+#. Translators: "Left up" indicates the orientation of a device with left side up
+#: src/ms-sensor-panel.c:99
+msgid "Left up"
+msgstr "Sol tərəfi yuxarı"
+
+#. Translators: "Right up" indicates the orientation of a device with right side up
+#: src/ms-sensor-panel.c:102
+msgid "Right up"
+msgstr "Sağ tərəfi yuxarı"
+
+#. Translators: "Undefined" is shown when the orientation of the device is not recognized
+#: src/ms-sensor-panel.c:105
+msgid "Undefined"
+msgstr "Müəyyən edilməyib"
+
+#. Translators: "Near" indicates proximity close to the sensor
+#. * "Far" indicates some distance from the sensor
+#: src/ms-sensor-panel.c:142
+msgid "Near"
+msgstr "Yaxın"
+
+#: src/ms-sensor-panel.c:142
+msgid "Far"
+msgstr "Uzaq"
+
+#: src/ms-sensor-panel.c:260
+msgid "Updating…"
+msgstr "Yenilənir…"
+
+#. Translators: "Not available" indicates that the proximity sensor data is unavailable
+#: src/ms-sensor-panel.c:277
+msgctxt "proximity sensor data"
+msgid "Not available"
+msgstr "Əlçatan deyil"
+
+#. Translators: "Not available" indicates that the light sensor data is unavailable
+#: src/ms-sensor-panel.c:279
+msgctxt "light sensor data"
+msgid "Not available"
+msgstr "Əlçatan deyil"
+
+#. Translators: "Not available" indicates that the accelerometer sensor data is unavailable
+#: src/ms-sensor-panel.c:281
+msgctxt "accelerometer sensor data"
+msgid "Not available"
+msgstr "Əlçatan deyil"
+
+#. Translators: "Custom" is the name of a user-defined sound theme
+#: src/ms-sound-row.c:130
+msgid "Custom"
+msgstr "Fərdi"
+
+#: src/ms-sound-row.c:311
+msgid "Choose sound file"
+msgstr "Səs faylı seçin"
+
+#. Translators: %s is a OS version number like 0.20260614
+#: src/ms-updates-panel.c:169
+#, c-format
+msgid "Update to %s"
+msgstr "%s versiyasına yenilə"
+
+#: src/ms-updates-panel.c:203 src/ms-updates-panel.c:241
+#, c-format
+msgid "OS update failed: %s"
+msgstr "ƏS-ni yeniləmək mümkün olmadı: %s"
+
+#: src/ms-updates-panel.c:291
+#, c-format
+msgid "Canceling OS update failed: %s"
+msgstr "ƏS yeniləməsindən imtina etmək mümkün olmadı: %s"
+
+#: src/ms-updates-panel.c:354
+msgid "OS Update already in progress"
+msgstr "ƏS yeniləməsi artıq gedir"
+
+#. Translators %s is an os version number like 0.20260614
+#: src/ms-updates-panel.c:362
+#, c-format
+msgid "Updating to %s…"
+msgstr "%s versiyasına yenilənir…"
+
+#: src/ms-updates-panel.c:382
+msgid "OS update in progress"
+msgstr "ƏS yeniləməsi gedir"
+
+#: src/ms-updates-panel.c:416
+#, c-format
+msgid "Changing OS feature failed: %s"
+msgstr "ƏS xüsusiyyətini dəyişmək mümkün olmadı: %s"
+
+#: src/ms-updates-panel.c:473
+msgid "Documentation"
+msgstr "Sənədləşdirmə"
+
+#: src/ms-updates-panel.c:518
+msgid "Failed to get OS features"
+msgstr "ƏS xüsusiyyətlərini almaq mümkün olmadı"
+
+#. Translators: "Full" represents the feedback profile with maximum haptic, led and sounds
+#: src/ms-util.c:170
+msgid "Full"
+msgstr "Tam"
+
+#. Translators: "Quiet" represents a feedback profile with haptic and LED
+#: src/ms-util.c:173
+msgid "Quiet"
+msgstr "Sakit"
+
+#. Translators: "Silent" represents a feedback profile with LED only
+#: src/ms-util.c:176
+msgid "Silent"
+msgstr "Səssiz"
+
+#: src/ms-util.c:292
+msgid "Choose Wallpaper"
+msgstr "Divar kağızı seçin"
+
+#: src/ms-window.c:227
+msgid "Configurable Tweaks"
+msgstr "Tənzimlənə bilən incəliklər"
+
+#: src/ms-window.c:265
+msgid "Device"
+msgstr "Cihaz"
+
+#: src/ui/ms-about-panel.ui:21
+msgid "Phosh logo"
+msgstr "Phosh loqosu"
+
+#: src/ui/ms-about-panel.ui:32
+msgid "Phosh Version"
+msgstr "Phosh versiyası"
+
+#: src/ui/ms-about-panel.ui:40
+msgid "Operating System"
+msgstr "Əməliyyat sistemi"
+
+#: src/ui/ms-about-panel.ui:48
+msgid "Operating System Version"
+msgstr "Əməliyyat sisteminin versiyası"
+
+#: src/ui/ms-about-panel.ui:56
+msgid "Hardware Model"
+msgstr "Aparat modeli"
+
+#: src/ui/ms-about-panel.ui:78
+msgid "Support Phosh"
+msgstr "Phosh-u dəstəkləyin"
+
+#: src/ui/ms-about-panel.ui:79
+msgid "Your donations make our work possible"
+msgstr "İanələriniz işimizi mümkün edir"
+
+#: src/ui/ms-about-panel.ui:82
+msgid "D_onate"
+msgstr "_İanə et"
+
+#: src/ui/ms-about-panel.ui:112
+msgid "Serial Number"
+msgstr "Seriya nömrəsi"
+
+#: src/ui/ms-about-panel.ui:123
+msgid "Copy serial number"
+msgstr "Seriya nömrəsini kopyala"
+
+#: src/ui/ms-alerts-panel.ui:15
+msgid "Unable To Receive Alerts"
+msgstr "Xəbərdarlıqları almaq olmur"
+
+#: src/ui/ms-alerts-panel.ui:16
+msgid "Cannot receive Emergency Alerts on this device as no usable cellular modem is detected."
+msgstr "İşlək mobil modem aşkarlanmadığından bu cihazda fövqəladə xəbərdarlıqları almaq olmur."
+
+#: src/ui/ms-alerts-panel.ui:28
+msgid "Emergency and Governmental Alerts"
+msgstr "Fövqəladə və dövlət xəbərdarlıqları"
+
+#: src/ui/ms-alerts-panel.ui:31
+msgid "Extreme Threat Alerts"
+msgstr "Son dərəcə ciddi təhlükə xəbərdarlıqları"
+
+#: src/ui/ms-alerts-panel.ui:33
+msgid "Display alerts for extreme threats to life and safety"
+msgstr "Həyat və təhlükəsizliyə son dərəcə ciddi təhlükələr üçün xəbərdarlıqları göstər"
+
+#: src/ui/ms-alerts-panel.ui:39
+msgid "Severe Threat Alerts"
+msgstr "Ciddi təhlükə xəbərdarlıqları"
+
+#: src/ui/ms-alerts-panel.ui:41
+msgid "Display alerts for severe threats to life and safety"
+msgstr "Həyat və təhlükəsizliyə ciddi təhlükələr üçün xəbərdarlıqları göstər"
+
+#: src/ui/ms-alerts-panel.ui:47
+msgid "Public Safety Alerts"
+msgstr "İctimai təhlükəsizlik xəbərdarlıqları"
+
+#: src/ui/ms-alerts-panel.ui:49
+msgid "Show recommended actions to take in situations with a risk to safety"
+msgstr "Təhlükəsizlik riski olan vəziyyətlərdə tövsiyə olunan addımları göstər"
+
+#: src/ui/ms-alerts-panel.ui:55
+msgid "Test alerts"
+msgstr "Test xəbərdarlıqları"
+
+#: src/ui/ms-alerts-panel.ui:57
+msgid "Show periodic messages to test the alert system"
+msgstr "Xəbərdarlıq sistemini sınamaq üçün dövri mesajları göstər"
+
+#: src/ui/ms-alerts-panel.ui:63
+msgid "Amber alerts"
+msgstr "Amber xəbərdarlıqları"
+
+#: src/ui/ms-alerts-panel.ui:65
+msgid "Show messages about child abduction emergencies"
+msgstr "Uşaq oğurluğu hallarına dair mesajları göstər"
+
+#: src/ui/ms-alerts-panel.ui:74
+msgid "History of Emergency and Governmental Alerts"
+msgstr "Fövqəladə və dövlət xəbərdarlıqlarının tarixçəsi"
+
+#: src/ui/ms-alerts-panel.ui:80
+msgid "No emergency alerts yet"
+msgstr "Hələ fövqəladə xəbərdarlıq yoxdur"
+
+#: src/ui/ms-audio-device-row.ui:32
+msgid "Volume"
+msgstr "Səs səviyyəsi"
+
+#: src/ui/ms-compositor-panel.ui:11
+msgid "Scaling down of running applications"
+msgstr "İşləyən tətbiqlərin kiçildilməsi"
+
+#: src/ui/ms-compositor-panel.ui:12
+msgid "Only enable this for broken apps that don't fit the screen"
+msgstr "Bunu yalnız ekrana sığmayan problemli tətbiqlər üçün aktivləşdirin"
+
+#: src/ui/ms-compositor-panel.ui:25
+msgid "Scale down all applications"
+msgstr "Bütün tətbiqləri kiçilt"
+
+#: src/ui/ms-compositor-panel.ui:26
+msgid "Forcibly scale down all applications. Only use this as a last resort."
+msgstr "Bütün tətbiqləri məcburi kiçilt. Bundan yalnız son çarə kimi istifadə edin."
+
+#: src/ui/ms-compositor-panel.ui:29
+msgid "Scale down all apps"
+msgstr "Bütün tətbiqləri kiçilt"
+
+#. Translators: setting to scale down all applications
+#. Translators: setting to scale down a single application
+#: src/ui/ms-compositor-panel.ui:36 src/ui/ms-scale-to-fit-row.ui:12
+msgctxt "scale to fit setting"
+msgid "Enabled"
+msgstr "Aktivdir"
+
+#: src/ui/ms-convergence-panel.ui:15
+msgid "No known docks detected"
+msgstr "Tanınan dok stansiyası aşkarlanmadı"
+
+#: src/ui/ms-convergence-panel.ui:29
+msgid "Map built-in touch screen"
+msgstr "Daxili sensor ekranı uyğunlaşdır"
+
+#. Translators: setting to map built-in touch screen
+#: src/ui/ms-convergence-panel.ui:36
+msgctxt "touch setting"
+msgid "Enabled"
+msgstr "Aktivdir"
+
+#: src/ui/ms-features-panel.ui:11
+msgid "Experimental Features"
+msgstr "Eksperimental xüsusiyyətlər"
+
+#: src/ui/ms-features-panel.ui:12
+msgid "Features not yet deemed fully stable"
+msgstr "Hələ tam sabit sayılmayan xüsusiyyətlər"
+
+#: src/ui/ms-features-panel.ui:16
+msgid "Emergency Calls"
+msgstr "Təcili zənglər"
+
+#: src/ui/ms-features-panel.ui:17
+msgid "Enable emergency calls. Please only enable this if you safely can ensure that it's working with your provider."
+msgstr "Təcili zəngləri aktivləşdirin. Bunu yalnız operatorunuzla işlədiyinə təhlükəsiz şəkildə əmin ola bildikdə aktivləşdirin."
+
+#. Translators: setting to enable emergency calls
+#: src/ui/ms-features-panel.ui:24
+msgctxt "emergency calls setting"
+msgid "Enabled"
+msgstr "Aktivdir"
+
+#: src/ui/ms-features-panel.ui:32
+msgid "Enable suspend via the system menu"
+msgstr "Sistem menyusundan gözləmə rejiminə keçməni aktivləşdir"
+
+#: src/ui/ms-features-panel.ui:34
+msgid "Please only enable this if you're aware of the limitations like data connection loss or missed alarms"
+msgstr "Bunu yalnız verilənlər bağlantısının itməsi və ya zəngli saatın çalmaması kimi məhdudiyyətləri bildiyiniz halda aktivləşdirin"
+
+#. Translators: setting to enable suspend via the system menu
+#: src/ui/ms-features-panel.ui:40
+msgctxt "suspend setting"
+msgid "Enabled"
+msgstr "Aktivdir"
+
+#: src/ui/ms-feedback-panel.ui:11
+msgid "Sound Settings"
+msgstr "Səs tənzimləmələri"
+
+#: src/ui/ms-feedback-panel.ui:15
+msgid "Play sound on adjusting volume sliders"
+msgstr "Səs səviyyəsi sürgüləri dəyişdirilərkən səs oxut"
+
+#: src/ui/ms-feedback-panel.ui:31
+msgid "Feedback Settings"
+msgstr "Əks əlaqə tənzimləmələri"
+
+#: src/ui/ms-feedback-panel.ui:34
+msgid "Feedback profile"
+msgstr "Əks əlaqə profili"
+
+#: src/ui/ms-feedback-panel.ui:35
+msgid "The global maximum feedback profile"
+msgstr "Qlobal maksimum əks əlaqə profili"
+
+#: src/ui/ms-feedback-panel.ui:50
+msgid "Prefer flash"
+msgstr "Fləşə üstünlük ver"
+
+#: src/ui/ms-feedback-panel.ui:51
+msgid "Prefer camera flash over status LED when available"
+msgstr "Mümkün olduqda vəziyyət LED-i əvəzinə kamera fləşinə üstünlük ver"
+
+#: src/ui/ms-feedback-panel.ui:57
+msgid "Silence by volume button press"
+msgstr "Səs düyməsi ilə səssiz et"
+
+#: src/ui/ms-feedback-panel.ui:58
+msgid "When locked put the phone in silent mode when pressing the button that lowers the volume on incoming calls"
+msgstr "Telefon kilidli ikən gələn zəng zamanı səsi azaldan düymə basıldıqda onu səssiz rejimə keçir"
+
+#. Translators: Strength of the haptic motor
+#: src/ui/ms-feedback-panel.ui:64
+msgid "Haptic strength"
+msgstr "Vibrasiyanın gücü"
+
+#: src/ui/ms-feedback-panel.ui:65
+msgid "Maximum haptic feedback strength percentage"
+msgstr "Maksimum vibrasiya gücü (faiz)"
+
+#: src/ui/ms-feedback-panel.ui:84
+msgid "Per Application settings"
+msgstr "Tətbiqlər üzrə tənzimləmələr"
+
+#: src/ui/ms-feedback-panel.ui:97 src/ui/ms-window.ui:161
+msgid "Sounds"
+msgstr "Səslər"
+
+#: src/ui/ms-feedback-panel.ui:98
+msgid "The sound to use for certain events"
+msgstr "Müəyyən hadisələr üçün istifadə ediləcək səs"
+
+#: src/ui/ms-feedback-panel.ui:112
+msgid "Phone Calls"
+msgstr "Telefon zəngləri"
+
+#: src/ui/ms-feedback-panel.ui:124
+msgid "SMS"
+msgstr "SMS"
+
+#: src/ui/ms-feedback-panel.ui:136 src/ui/ms-feedback-panel.ui:205
+msgid "Instant Messages"
+msgstr "Ani mesajlar"
+
+#: src/ui/ms-feedback-panel.ui:149
+msgid "Alarm Clock"
+msgstr "Zəngli saat"
+
+#: src/ui/ms-feedback-panel.ui:160
+msgid "Screen Wakeup"
+msgstr "Ekranın oyanması"
+
+#: src/ui/ms-feedback-panel.ui:163
+msgid "Notification urgency that lights up the screen"
+msgstr "Ekranı işıqlandıran bildiriş təciliyi"
+
+#: src/ui/ms-feedback-panel.ui:181
+msgid "Notification categories that wake up the screen independent from their urgency"
+msgstr "Təciliyindən asılı olmayaraq ekranı oyadan bildiriş kateqoriyaları"
+
+#: src/ui/ms-feedback-panel.ui:184
+msgid "Calls"
+msgstr "Zənglər"
+
+#: src/ui/ms-feedback-panel.ui:185
+msgid "A generic audio or video call notification"
+msgstr "Ümumi səsli və ya video zəng bildirişi"
+
+#: src/ui/ms-feedback-panel.ui:191
+msgid "Device events"
+msgstr "Cihaz hadisələri"
+
+#: src/ui/ms-feedback-panel.ui:192
+msgid "A generic device-related notification"
+msgstr "Cihazla bağlı ümumi bildiriş"
+
+#: src/ui/ms-feedback-panel.ui:198
+msgid "Emails"
+msgstr "E-poçt"
+
+#: src/ui/ms-feedback-panel.ui:199
+msgid "A generic e-mail-related notification"
+msgstr "E-poçtla bağlı ümumi bildiriş"
+
+#: src/ui/ms-feedback-panel.ui:206
+msgid "A generic instant message-related notification"
+msgstr "Ani mesajla bağlı ümumi bildiriş"
+
+#: src/ui/ms-feedback-panel.ui:212
+msgid "Network events"
+msgstr "Şəbəkə hadisələri"
+
+#: src/ui/ms-feedback-panel.ui:213
+msgid "A generic network notification"
+msgstr "Ümumi şəbəkə bildirişi"
+
+#. Translators: "presence change" means coming online or going offline,
+#. like in an instant messenger.
+#: src/ui/ms-feedback-panel.ui:221
+msgid "Presence changes"
+msgstr "Mövcudluq dəyişiklikləri"
+
+#: src/ui/ms-feedback-panel.ui:222
+msgid "A generic presence change notification"
+msgstr "Mövcudluq dəyişikliyi haqqında ümumi bildiriş"
+
+#: src/ui/ms-feedback-panel.ui:228
+msgid "File transfers"
+msgstr "Fayl köçürmələri"
+
+#: src/ui/ms-feedback-panel.ui:229
+msgid "A generic file transfer or download notification"
+msgstr "Fayl köçürməsi və ya endirmə haqqında ümumi bildiriş"
+
+#: src/ui/ms-hidden-app-row.ui:5 src/ui/ms-scale-to-fit-row.ui:5
+msgid "Application"
+msgstr "Tətbiq"
+
+#: src/ui/ms-hidden-apps-dialog.ui:4
+msgid "Hidden Apps"
+msgstr "Gizli tətbiqlər"
+
+#: src/ui/ms-hidden-apps-dialog.ui:83
+msgid "No Apps are Currently Hidden"
+msgstr "Hazırda gizli tətbiq yoxdur"
+
+#: src/ui/ms-lang-panel.ui:13
+msgid "The language of the user interface"
+msgstr "İstifadəçi interfeysinin dili"
+
+#: src/ui/ms-lang-panel.ui:16
+msgid "_Language"
+msgstr "_Dil"
+
+#: src/ui/ms-lang-panel.ui:41
+msgid "Language change requires logout or restart"
+msgstr "Dilin dəyişdirilməsi seansdan çıxmağı və ya yenidən başlatmağı tələb edir"
+
+#: src/ui/ms-lang-panel.ui:42
+msgid "Logout"
+msgstr "Seansdan çıx"
+
+#: src/ui/ms-lockscreen-panel.ui:12
+msgid "Locking and unlocking"
+msgstr "Kilidləmə və kilidin açılması"
+
+#: src/ui/ms-lockscreen-panel.ui:16
+msgid "Shuffle keypad"
+msgstr "Rəqəm panelini qarışdır"
+
+#: src/ui/ms-lockscreen-panel.ui:17
+msgid "Whether to shuffle the numbers on the keypad"
+msgstr "Paneldəki rəqəmlərin yerinin qarışdırılıb-qarışdırılmaması"
+
+#: src/ui/ms-lockscreen-panel.ui:23
+msgid "Require authentication to unlock"
+msgstr "Kilidi açmaq üçün kimlik doğrulaması tələb et"
+
+#: src/ui/ms-lockscreen-panel.ui:24
+msgid "Require typing PIN or password to unlock the device"
+msgstr "Cihazın kilidini açmaq üçün PIN və ya şifrə tələb et"
+
+#: src/ui/ms-lockscreen-panel.ui:30
+msgid "Automatic screen lock delay"
+msgstr "Ekranın avtomatik kilidlənmə gecikməsi"
+
+#: src/ui/ms-lockscreen-panel.ui:31
+msgid "Seconds from screen blank to screen lock"
+msgstr "Ekranın sönməsindən kilidlənməsinədək keçən saniyələr"
+
+#: src/ui/ms-lockscreen-panel.ui:50 src/ui/ms-overview-panel.ui:92
+msgid "Background"
+msgstr "Arxa fon"
+
+#: src/ui/ms-lockscreen-panel.ui:56 src/ui/ms-overview-panel.ui:98
+msgid "_Select Wallpaper…"
+msgstr "Divar kağızı _seç…"
+
+#: src/ui/ms-lockscreen-panel.ui:68 src/ui/ms-overview-panel.ui:110
+msgid "Use wallpaper"
+msgstr "Divar kağızından istifadə et"
+
+#: src/ui/ms-lockscreen-panel.ui:69 src/ui/ms-overview-panel.ui:111
+msgid "Whether to show a colorful wallpaper"
+msgstr "Rəngli divar kağızının göstərilib-göstərilməməsi"
+
+#: src/ui/ms-lockscreen-panel.ui:77 src/ui/ms-window.ui:205
+msgid "Widgets"
+msgstr "Vidcetlər"
+
+#: src/ui/ms-lockscreen-panel.ui:78
+msgid "Additional widgets for the lock screen"
+msgstr "Kilid ekranı üçün əlavə vidcetlər"
+
+#. Translators: Title for a dialog to add a new on-screen keyboard shortcut
+#. Translators: Label for a button that allows the user to add a new keyboard shortcut
+#: src/ui/ms-osk-add-shortcut-dialog.ui:7 src/ui/ms-osk-panel.ui:168
+msgid "Add Shortcut"
+msgstr "Qısayol əlavə et"
+
+#: src/ui/ms-osk-add-shortcut-dialog.ui:44
+msgid "Choose Shortcut Modifiers"
+msgstr "Qısayolun dəyişdirici düymələrini seçin"
+
+#: src/ui/ms-osk-add-shortcut-dialog.ui:129
+msgid "Choose Shortcut Key"
+msgstr "Qısayol düyməsini seçin"
+
+#: src/ui/ms-osk-add-shortcut-dialog.ui:140
+msgid "Enter Shortcut Key"
+msgstr "Qısayol düyməsini daxil edin"
+
+#: src/ui/ms-osk-add-shortcut-dialog.ui:141
+msgid "Type a key such as letters (like C or V), etc."
+msgstr "Hərf (məsələn, C və ya V) və s. düymə yazın"
+
+#: src/ui/ms-osk-add-shortcut-dialog.ui:144
+msgid "_Shortcut Key"
+msgstr "_Qısayol düyməsi"
+
+#: src/ui/ms-osk-add-shortcut-dialog.ui:167
+msgid "Shortcut Preview"
+msgstr "Qısayolun önizləməsi"
+
+#: src/ui/ms-osk-panel.ui:13
+msgid "Enable _On Screen Keyboard"
+msgstr "_Ekran klaviaturasını aktivləşdir"
+
+#: src/ui/ms-osk-panel.ui:14
+msgid "Whether to show the on screen keyboard when needed"
+msgstr "Lazım gəldikdə ekran klaviaturasının göstərilib-göstərilməməsi"
+
+#: src/ui/ms-osk-panel.ui:20
+msgid "Unfold long-press"
+msgstr "Uzun basma ilə açma"
+
+#: src/ui/ms-osk-panel.ui:21
+msgid "How long to press the center of the home bar to unfold the on screen keyboard"
+msgstr "Ekran klaviaturasını açmaq üçün ana zolağın ortasını basılı saxlama müddəti"
+
+#. Translators: abbreviation for less than or equal to 0.5 second interval of time
+#: src/ui/ms-osk-panel.ui:26
+msgid "short"
+msgstr "qısa"
+
+#. Translators: abbreviation for 1 second interval of time
+#: src/ui/ms-osk-panel.ui:28
+msgctxt "press interval"
+msgid "normal"
+msgstr "normal"
+
+#. Translators: abbreviation for greater than or equal to 1.5 second interval of time
+#: src/ui/ms-osk-panel.ui:30
+msgid "long"
+msgstr "uzun"
+
+#: src/ui/ms-osk-panel.ui:38
+msgid "Ignore hardware keyboard"
+msgstr "Fiziki klaviaturanı nəzərə alma"
+
+#: src/ui/ms-osk-panel.ui:39
+msgid "Whether to show the on screen keyboard when a physical keyboard is present"
+msgstr "Fiziki klaviatura olduqda ekran klaviaturasının göstərilib-göstərilməməsi"
+
+#: src/ui/ms-osk-panel.ui:46
+msgid "Key indicator popup"
+msgstr "Düymə göstəricisi"
+
+#: src/ui/ms-osk-panel.ui:47
+msgid "Whether to show a popover indicating the currently pressed key"
+msgstr "Hazırda basılan düyməni göstərən açılan pəncərənin göstərilib-göstərilməməsi"
+
+#: src/ui/ms-osk-panel.ui:59
+msgid "Keyboard height in portrait mode"
+msgstr "Portret rejimində klaviaturanın hündürlüyü"
+
+#: src/ui/ms-osk-panel.ui:60
+msgid "When the screen is taller than wide"
+msgstr "Ekranın hündürlüyü enindən böyük olduqda"
+
+#: src/ui/ms-osk-panel.ui:76
+msgid "Keyboard height in landscape mode"
+msgstr "Albom rejimində klaviaturanın hündürlüyü"
+
+#: src/ui/ms-osk-panel.ui:77
+msgid "When the screen is wider than tall"
+msgstr "Ekranın eni hündürlüyündən böyük olduqda"
+
+#: src/ui/ms-osk-panel.ui:101 src/ui/ms-window.ui:184
+msgid "Scaling"
+msgstr "Miqyaslama"
+
+#: src/ui/ms-osk-panel.ui:104
+msgid "Keep physical size constant"
+msgstr "Fiziki ölçünü sabit saxla"
+
+#: src/ui/ms-osk-panel.ui:105
+msgid "Ensure OSK is large enough in high screen resolutions"
+msgstr "Yüksək ekran ayırdetməsində ekran klaviaturasının kifayət qədər böyük olmasını təmin et"
+
+#: src/ui/ms-osk-panel.ui:111
+msgid "Add empty space below keys"
+msgstr "Düymələrin altına boş yer əlavə et"
+
+#: src/ui/ms-osk-panel.ui:112
+msgid "Whether to add an empty area below the OSK's keys to shift it upward."
+msgstr "Ekran klaviaturasını yuxarı qaldırmaq üçün düymələrin altına boş sahənin əlavə edilib-edilməməsi."
+
+#: src/ui/ms-osk-panel.ui:122
+msgid "Text Completion"
+msgstr "Mətn tamamlama"
+
+#: src/ui/ms-osk-panel.ui:125
+msgid "Opportunistic word completion"
+msgstr "Uyğun hallarda söz tamamlama"
+
+#: src/ui/ms-osk-panel.ui:126
+msgid "Enable word completion when the app indicates it is useful"
+msgstr "Tətbiq faydalı olduğunu bildirdikdə söz tamamlamanı aktivləşdir"
+
+#: src/ui/ms-osk-panel.ui:133
+msgid "Toggle via OSK menu"
+msgstr "Klaviatura menyusu ilə aç/bağla"
+
+#: src/ui/ms-osk-panel.ui:134
+msgid "Allow to toggle word completion via the keyboard's menu button"
+msgstr "Söz tamamlamanı klaviaturanın menyu düyməsi ilə açıb-bağlamağa icazə ver"
+
+#: src/ui/ms-osk-panel.ui:140
+msgid "Default Completer"
+msgstr "Standart tamamlayıcı"
+
+#: src/ui/ms-osk-panel.ui:141
+msgid "The default completion engine to use"
+msgstr "İstifadə ediləcək standart tamamlama mühərriki"
+
+#. Translators: Space is the ' ' character here
+#: src/ui/ms-osk-panel.ui:150
+msgid "Handle space around punctuation characters"
+msgstr "Durğu işarələrinin ətrafındakı boşluqları tənzimlə"
+
+#. Translators: Space is the ' ' character here
+#: src/ui/ms-osk-panel.ui:152
+msgid "This also swaps the space and punctuation characters after word completion"
+msgstr "Bu, söz tamamlamadan sonra boşluqla durğu işarəsinin yerini də dəyişir"
+
+#: src/ui/ms-osk-panel.ui:160
+msgid "Terminal Layout"
+msgstr "Terminal düzülüşü"
+
+#: src/ui/ms-osk-panel.ui:179
+msgid "Shortcuts"
+msgstr "Qısayollar"
+
+#: src/ui/ms-osk-panel.ui:180
+msgid "The shortcuts available in the shortcuts bar"
+msgstr "Qısayollar zolağında əlçatan olan qısayollar"
+
+#: src/ui/ms-osk-panel.ui:188
+msgid "Reset to default"
+msgstr "Standarta sıfırla"
+
+#: src/ui/ms-osk-panel.ui:189
+msgid "Reset the shortcut bar to its default layout"
+msgstr "Qısayollar zolağını standart düzülüşünə sıfırla"
+
+#: src/ui/ms-overview-panel.ui:11 src/ui/ms-window.ui:139
+msgid "Favorites"
+msgstr "Sevimlilər"
+
+#: src/ui/ms-overview-panel.ui:20
+msgid "Organize Favorites"
+msgstr "Sevimliləri sırala"
+
+#: src/ui/ms-overview-panel.ui:21
+msgid "Drag and drop the apps below to rearrange your favorite apps"
+msgstr "Sevimli tətbiqlərinizin sırasını dəyişmək üçün aşağıdakı tətbiqləri sürüşdürüb buraxın"
+
+#: src/ui/ms-overview-panel.ui:46
+msgid "Reset Favorites"
+msgstr "Sevimliləri sıfırla"
+
+#: src/ui/ms-overview-panel.ui:47
+msgid "Set list of favorite apps back to the default"
+msgstr "Sevimli tətbiqlər siyahısını standart vəziyyətinə qaytar"
+
+#: src/ui/ms-overview-panel.ui:51
+msgid "Reset"
+msgstr "Sıfırla"
+
+#: src/ui/ms-overview-panel.ui:62
+msgid "App Filtering and Hiding"
+msgstr "Tətbiqlərin süzülməsi və gizlədilməsi"
+
+#: src/ui/ms-overview-panel.ui:65
+msgid "Set Application Filter Mode"
+msgstr "Tətbiq süzgəci rejimini təyin et"
+
+#: src/ui/ms-overview-panel.ui:66
+msgid "Show only mobile apps in the overview"
+msgstr "İcmalda yalnız mobil tətbiqləri göstər"
+
+#: src/ui/ms-overview-panel.ui:72
+msgid "_Manage Hidden Apps"
+msgstr "Gizli tətbiqləri _idarə et"
+
+#: src/ui/ms-overview-panel.ui:73
+msgid "Make apps you disabled in the overview visible again"
+msgstr "İcmalda deaktivləşdirdiyiniz tətbiqləri yenidən görünən et"
+
+#: src/ui/ms-panel-switcher.ui:11
+msgid "No Matching Panels"
+msgstr "Uyğun panel yoxdur"
+
+#: src/ui/ms-panel-switcher.ui:12
+msgid "Try a different search"
+msgstr "Başqa sözlə axtarın"
+
+#: src/ui/ms-sensor-panel.ui:16
+msgid "No Sensors found"
+msgstr "Sensor tapılmadı"
+
+#: src/ui/ms-sensor-panel.ui:17
+msgid "Either there are no sensors installed on your device or they are disabled by a killswitch."
+msgstr "Cihazınızda sensor quraşdırılmayıb və ya sensorlar söndürmə açarı ilə deaktivləşdirilib."
+
+#: src/ui/ms-sensor-panel.ui:28 src/ui/ms-window.ui:278
+msgid "Sensors"
+msgstr "Sensorlar"
+
+#: src/ui/ms-sensor-panel.ui:32
+msgid "Sensor Readings"
+msgstr "Sensor göstəriciləri"
+
+#: src/ui/ms-sensor-panel.ui:40
+msgid "Proximity"
+msgstr "Yaxınlıq"
+
+#: src/ui/ms-sensor-panel.ui:49
+msgid "Light"
+msgstr "İşıq"
+
+#: src/ui/ms-sensor-panel.ui:58
+msgid "Orientation"
+msgstr "Yön"
+
+#: src/ui/ms-sensor-panel.ui:69 src/ui/ms-window.ui:286
+msgid "High Contrast"
+msgstr "Yüksək kontrast"
+
+#: src/ui/ms-sensor-panel.ui:72
+msgid "Automatic High Contrast"
+msgstr "Avtomatik yüksək kontrast"
+
+#: src/ui/ms-sensor-panel.ui:73
+msgid "Controlled by the Ambient Light Sensor"
+msgstr "Ətraf işığı sensoru idarə edir"
+
+#: src/ui/ms-sensor-panel.ui:84
+msgid "Light intensity threshold"
+msgstr "İşıq intensivliyi həddi"
+
+#: src/ui/ms-sensor-panel.ui:85
+msgid "Theme will switch to high contrast above the threshold"
+msgstr "Bu həddən yuxarıda mövzu yüksək kontrasta keçəcək"
+
+#: src/ui/ms-sound-row.ui:33
+msgid "Toggle Play"
+msgstr "Oxutmanı aç/bağla"
+
+#: src/ui/ms-sound-row.ui:54
+msgid "Sound files (ogg)"
+msgstr "Səs faylları (ogg)"
+
+#: src/ui/ms-topbar-panel.ui:12
+msgid "UI Elements"
+msgstr "İnterfeys elementləri"
+
+#: src/ui/ms-topbar-panel.ui:16
+msgid "Show battery percentage"
+msgstr "Batareyanın faizini göstər"
+
+#: src/ui/ms-topbar-panel.ui:17
+msgid "Show exact charge level in the top bar"
+msgstr "Dəqiq şarj səviyyəsini üst zolaqda göstər"
+
+#: src/ui/ms-topbar-panel.ui:23
+msgid "Avoid notches"
+msgstr "Ekran kəsiklərindən yayın"
+
+#: src/ui/ms-topbar-panel.ui:24
+msgid "Don't place UI elements beneath notches and display cutouts"
+msgstr "İnterfeys elementlərini ekran kəsiklərinin altına yerləşdirmə"
+
+#: src/ui/ms-topbar-panel.ui:34 src/ui/ms-window.ui:119
+msgid "Quick Settings"
+msgstr "Cəld tənzimləmələr"
+
+#: src/ui/ms-topbar-panel.ui:35
+msgid "Organize your additional Quick Settings"
+msgstr "Əlavə cəld tənzimləmələrinizi sıralayın"
+
+#: src/ui/ms-topbar-panel.ui:49
+msgid "Status Icons"
+msgstr "Vəziyyət nişanları"
+
+#: src/ui/ms-topbar-panel.ui:50
+msgid "Enable additional status icons in the top bar"
+msgstr "Üst zolaqda əlavə vəziyyət nişanlarını aktivləşdir"
+
+#: src/ui/ms-updates-panel.ui:36 src/ui/ms-window.ui:362
+msgid "OS Updates"
+msgstr "ƏS yeniləmələri"
+
+#: src/ui/ms-updates-panel.ui:43
+msgid "OS updates require a system restart"
+msgstr "ƏS yeniləmələri sistemin yenidən başladılmasını tələb edir"
+
+#: src/ui/ms-updates-panel.ui:44
+msgid "Restart"
+msgstr "Yenidən başlat"
+
+#: src/ui/ms-updates-panel.ui:65
+msgid "Looking for updates…"
+msgstr "Yeniləmələr axtarılır…"
+
+#: src/ui/ms-updates-panel.ui:76
+msgid "Everything up to date"
+msgstr "Hər şey günceldir"
+
+#: src/ui/ms-updates-panel.ui:77
+msgid "There are no OS updates available"
+msgstr "ƏS yeniləməsi yoxdur"
+
+#: src/ui/ms-updates-panel.ui:88
+msgid "Updates available"
+msgstr "Yeniləmələr var"
+
+#: src/ui/ms-updates-panel.ui:89
+msgid "There are OS updates available"
+msgstr "ƏS yeniləmələri var"
+
+#: src/ui/ms-updates-panel.ui:110
+msgid "Fetching OS update…"
+msgstr "ƏS yeniləməsi endirilir…"
+
+#: src/ui/ms-updates-panel.ui:153
+msgid "Installing OS update…"
+msgstr "ƏS yeniləməsi quraşdırılır…"
+
+#: src/ui/ms-updates-panel.ui:199
+msgid "OS Features"
+msgstr "ƏS xüsusiyyətləri"
+
+#. translators: This is an OS feature. E.g. "development tools" or "Waydroid"
+#: src/ui/ms-updates-panel.ui:209
+msgid "Features become available after the next OS update"
+msgstr "Xüsusiyyətlər növbəti ƏS yeniləməsindən sonra əlçatan olur"
+
+#: src/ui/ms-welcome-panel.ui:8
+msgid "Welcome to Mobile Settings"
+msgstr "Mobil tənzimləmələrə xoş gəlmisiniz"
+
+#: src/ui/ms-welcome-panel.ui:9
+msgid "Tweak advanced mobile settings"
+msgstr "Əlavə mobil tənzimləmələri dəyişin"
+
+#. Translators: this is a verb.
+#: src/ui/ms-window.ui:32
+msgid "Search"
+msgstr "Axtar"
+
+#. Translators: Placeholder text for the search bar input
+#: src/ui/ms-window.ui:50
+msgid "Search settings"
+msgstr "Tənzimləmələri axtar"
+
+#: src/ui/ms-window.ui:100
+msgid "Welcome"
+msgstr "Xoş gəlmisiniz"
+
+#: src/ui/ms-window.ui:111
+msgid "Top Bar"
+msgstr "Üst zolaq"
+
+#: src/ui/ms-window.ui:120
+msgid "Notches"
+msgstr "Ekran kəsikləri"
+
+#: src/ui/ms-window.ui:131
+msgid "Overview"
+msgstr "İcmal"
+
+#: src/ui/ms-window.ui:140
+msgid "Filter"
+msgstr "Süzgəc"
+
+#: src/ui/ms-window.ui:141 src/ui/ms-window.ui:203
+msgid "Wallpaper"
+msgstr "Divar kağızı"
+
+#: src/ui/ms-window.ui:152 src/ui/ms-window.ui:160
+msgid "Feedback"
+msgstr "Əks əlaqə"
+
+#: src/ui/ms-window.ui:162
+msgid "Wakeup"
+msgstr "Oyanma"
+
+#: src/ui/ms-window.ui:163
+msgid "Vibra"
+msgstr "Vibro"
+
+#: src/ui/ms-window.ui:164
+msgid "Haptic"
+msgstr "Vibrasiya"
+
+#: src/ui/ms-window.ui:165
+msgid "LED"
+msgstr "LED"
+
+#: src/ui/ms-window.ui:176
+msgid "Compositor"
+msgstr "Kompozitor"
+
+#: src/ui/ms-window.ui:195
+msgid "Lockscreen"
+msgstr "Kilid ekranı"
+
+#: src/ui/ms-window.ui:204
+msgid "Shuffle"
+msgstr "Qarışdır"
+
+#: src/ui/ms-window.ui:206
+msgid "Password"
+msgstr "Şifrə"
+
+#: src/ui/ms-window.ui:217
+msgid "Convergence"
+msgstr "Uyğunlaşma"
+
+#: src/ui/ms-window.ui:235
+msgid "On Screen Keyboard"
+msgstr "Ekran klaviaturası"
+
+#: src/ui/ms-window.ui:243
+msgid "Keyboard"
+msgstr "Klaviatura"
+
+#: src/ui/ms-window.ui:244
+msgid "Unfold"
+msgstr "Aç"
+
+#: src/ui/ms-window.ui:245
+msgid "OSK"
+msgstr "Ekran klaviaturası"
+
+#: src/ui/ms-window.ui:246
+msgid "Word Completion"
+msgstr "Söz tamamlama"
+
+#: src/ui/ms-window.ui:257
+msgid "Emergency Alerts"
+msgstr "Fövqəladə xəbərdarlıqlar"
+
+#: src/ui/ms-window.ui:265 src/ui/ms-window.ui:305
+msgid "Emergency"
+msgstr "Fövqəladə hal"
+
+#: src/ui/ms-window.ui:266
+msgid "Cell Broadcast"
+msgstr "Hüceyrə yayımı"
+
+#: src/ui/ms-window.ui:267
+msgid "Danger"
+msgstr "Təhlükə"
+
+#: src/ui/ms-window.ui:297
+msgid "Experimental features"
+msgstr "Eksperimental xüsusiyyətlər"
+
+#: src/ui/ms-window.ui:306
+msgid "Suspend"
+msgstr "Gözləmə rejimi"
+
+#: src/ui/ms-window.ui:307
+msgid "Experimental"
+msgstr "Eksperimental"
+
+#: src/ui/ms-window.ui:327
+msgid "Locale"
+msgstr "Yerli parametrlər"
+
+#: src/ui/ms-window.ui:338
+msgid "Sound"
+msgstr "Səs"
+
+#: src/ui/ms-window.ui:347
+msgid "sound"
+msgstr "səs"
+
+#: src/ui/ms-window.ui:348
+msgid "audio"
+msgstr "audio"
+
+#: src/ui/ms-window.ui:349
+msgid "speaker"
+msgstr "dinamik"
+
+#: src/ui/ms-window.ui:350
+msgid "microphone"
+msgstr "mikrofon"
+
+#: src/ui/ms-window.ui:371
+msgid "Updates"
+msgstr "Yeniləmələr"
+
+#: src/ui/ms-window.ui:383 src/ui/ms-window.ui:391
+msgid "About"
+msgstr "Haqqında"
+
+#: src/ui/ms-window.ui:402
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: src/ui/ms-window.ui:406
+msgid "Connectivity"
+msgstr "Bağlantı"
+
+#: src/ui/ms-window.ui:413
+msgid "wifi"
+msgstr "wifi"
+
+#: src/ui/ms-window.ui:414
+msgid "wlan"
+msgstr "wlan"
+
+#. translators: network is used a a search keyword here
+#: src/ui/ms-window.ui:415 src/ui/ms-window.ui:437
+msgid "network"
+msgstr "şəbəkə"
+
+#: src/ui/ms-window.ui:427
+msgid "Network"
+msgstr "Şəbəkə"
+
+#. translators: vpn is used a a search keyword here
+#: src/ui/ms-window.ui:439
+msgid "vpn"
+msgstr "vpn"
+
+#. translators: this is a network proxy
+#: src/ui/ms-window.ui:441
+msgid "proxy"
+msgstr "proksi"
+
+#: src/ui/ms-window.ui:453
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: src/ui/ms-window.ui:462
+msgid "bluetooth"
+msgstr "bluetooth"
+
+#: src/ui/ms-window.ui:474
+msgid "Cellular"
+msgstr "Mobil"
+
+#: src/ui/ms-window.ui:483
+msgid "wwan"
+msgstr "wwan"
+
+#: src/ui/ms-window.ui:484
+msgid "modem"
+msgstr "modem"
+
+#: src/ui/ms-window.ui:485
+msgid "gesm"
+msgstr "gesm"
+
+#: src/ui/ms-window.ui:486
+msgid "lte"
+msgstr "lte"
+
+#: src/ui/ms-window.ui:498
+msgid "Online Accounts"
+msgstr "Onlayn hesablar"
+
+#: src/ui/ms-window.ui:507
+msgid "account"
+msgstr "hesab"
+
+#: src/ui/ms-window.ui:508
+msgid "email"
+msgstr "e-poçt"
+
+#: src/ui/ms-window.ui:533
+msgid "_Show Configurable Tweaks"
+msgstr "Tənzimlənə bilən incəlikləri _göstər"
+
+#: src/ui/ms-window.ui:540
+msgid "_Keyboard Shortcuts"
+msgstr "_Klaviatura qısayolları"
+
+#: src/ui/ms-window.ui:544
+msgid "_About Mobile Settings"
+msgstr "Mobil tənzimləmələr _haqqında"
+
+#: src/ui/shortcuts-dialog.ui:6
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Ümumi"
+
+#: src/ui/shortcuts-dialog.ui:9
+msgctxt "shortcut window"
+msgid "Show Shortcuts"
+msgstr "Qısayolları göstər"
+
+#: src/ui/shortcuts-dialog.ui:15
+msgctxt "shortcut window"
+msgid "Search"
+msgstr "Axtar"
+
+#: src/ui/shortcuts-dialog.ui:21
+msgctxt "shortcut window"
+msgid "Quit"
+msgstr "Çıx"
