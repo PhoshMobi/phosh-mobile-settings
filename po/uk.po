@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: phosh-mobile-settings main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh-mobile-setti"
 "ngs/-/issues\n"
-"POT-Creation-Date: 2026-12-14 20:48+0000\n"
-"PO-Revision-Date: 2026-12-15 16:56+0200\n"
+"POT-Creation-Date: 2026-12-20 12:36+0000\n"
+"PO-Revision-Date: 2026-12-26 19:40+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -126,8 +126,8 @@ msgid "Add Layout"
 msgstr "Додати компонування"
 
 #: libpms/ms-osk-add-layout-dialog.ui:14
-#: src/ui/ms-osk-add-shortcut-dialog.ui:17 src/ui/ms-updates-panel.ui:96
-#: src/ui/ms-updates-panel.ui:139
+#: src/ui/ms-osk-add-shortcut-dialog.ui:17 src/ui/ms-updates-panel.ui:127
+#: src/ui/ms-updates-panel.ui:170
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -136,7 +136,7 @@ msgstr "Скасувати"
 msgid "Add"
 msgstr "Додати"
 
-#: libpms/ms-osk-add-layout-dialog.ui:40 src/ui/ms-lang-panel.ui:14
+#: libpms/ms-osk-add-layout-dialog.ui:40 src/ui/ms-lang-panel.ui:12
 #: src/ui/ms-window.ui:318 src/ui/ms-window.ui:326
 msgid "Language"
 msgstr "Мова"
@@ -315,7 +315,7 @@ msgstr ""
 "Для збереження деяких з параметрів вам слід пройти розпізнавання від імені "
 "адміністратора"
 
-#: src/ms-alerts-panel.c:238
+#: src/ms-alerts-panel.c:237
 msgid "Could not get list of cell broadcast messages"
 msgstr "Не вдалося отримати список повідомлень стільникової трансляції"
 
@@ -356,40 +356,40 @@ msgstr "Гучність термінових попереджень"
 msgid "Message of unknown severity"
 msgstr "Повідомлення невідомої важливості"
 
-#: src/ms-feedback-panel.c:337
+#: src/ms-feedback-panel.c:338
 msgid "Sound file does not exist"
 msgstr "Звукового файла не існує"
 
-#: src/ms-feedback-panel.c:339
+#: src/ms-feedback-panel.c:340
 msgid "Sound file is corrupt"
 msgstr "Звуковий файл пошкоджено"
 
-#: src/ms-feedback-panel.c:341
+#: src/ms-feedback-panel.c:342
 msgid "Failed to play sound"
 msgstr "Не вдалося відтворити звук"
 
-#: src/ms-feedback-panel.c:380
+#: src/ms-feedback-panel.c:381
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
 #. Translators: "low" categorizes notifications with minor importance
-#: src/ms-feedback-panel.c:578
+#: src/ms-feedback-panel.c:579
 msgid "low"
 msgstr "низький"
 
 #. Translators: "normal" categorizes notifications with standard importance
-#: src/ms-feedback-panel.c:581
+#: src/ms-feedback-panel.c:582
 msgid "normal"
 msgstr "звичайний"
 
 #. Translators: "critical" categorizes notifications with urgent importance
-#: src/ms-feedback-panel.c:584
+#: src/ms-feedback-panel.c:585
 msgid "critical"
 msgstr "критичний"
 
 #. Translators: "none" is the default for notifications with no specified importance
-#: src/ms-feedback-panel.c:588
+#: src/ms-feedback-panel.c:589
 msgid "none"
 msgstr "немає"
 
@@ -397,7 +397,7 @@ msgstr "немає"
 msgid "Mobile Settings Volume Control"
 msgstr "Параметри керування гучністю мобільного"
 
-#: src/ms-lang-panel.c:80
+#: src/ms-lang-panel.c:78
 msgid "Failed to set system locale"
 msgstr "Не вдалося встановити локаль системи"
 
@@ -405,30 +405,30 @@ msgstr "Не вдалося встановити локаль системи"
 msgid "Failed to set lockscreen wallpaper"
 msgstr "Не вдалося встановити фонове зображення вікна блокування"
 
-#: src/ms-panel.c:54
+#: src/ms-panel.c:56
 msgid "Copied to clipboard"
 msgstr "Скопійовано до буфера обміну"
 
-#: src/ms-osk-panel.c:550
+#: src/ms-osk-panel.c:549
 msgid "Shortcuts reset to defaults"
 msgstr "Відновлено типові скорочення"
 
 #. Translators: This reverts resetting keyboard shortcuts to defaults
-#: src/ms-osk-panel.c:560
+#: src/ms-osk-panel.c:559
 msgctxt "undo shortcuts"
 msgid "_Undo"
 msgstr "_Скасувати"
 
 #. Translators: The default completer
-#: src/ms-osk-panel.c:818
+#: src/ms-osk-panel.c:816
 msgid "Default"
 msgstr "Типовий"
 
-#: src/ms-osk-panel.c:819
+#: src/ms-osk-panel.c:817
 msgid "The default completer selected by the OSK"
 msgstr "Типовий засіб доповнення, який вибрано OSK"
 
-#: src/ms-osk-panel.c:822
+#: src/ms-osk-panel.c:820
 msgid "No information available for this completer"
 msgstr "Немає даних для цього засобу доповнення"
 
@@ -524,34 +524,50 @@ msgid "Choose sound file"
 msgstr "Виберіть звуковий файл"
 
 #. Translators: %s is a OS version number like 0.20260614
-#: src/ms-updates-panel.c:164
+#: src/ms-updates-panel.c:169
 #, c-format
 msgid "Update to %s"
 msgstr "Оновити до %s"
 
-#: src/ms-updates-panel.c:197 src/ms-updates-panel.c:233
+#: src/ms-updates-panel.c:203 src/ms-updates-panel.c:241
 #, c-format
 msgid "OS update failed: %s"
 msgstr "Не вдалося оновити ОС: %s"
 
-#: src/ms-updates-panel.c:283
+#: src/ms-updates-panel.c:291
 #, c-format
 msgid "Canceling OS update failed: %s"
 msgstr "Не вдалося скасувати оновлення ОС: %s"
 
-#: src/ms-updates-panel.c:346
+#: src/ms-updates-panel.c:354
 msgid "OS Update already in progress"
 msgstr "Оновлення ОС вже виконується"
 
 #. Translators %s is an os version number like 0.20260614
-#: src/ms-updates-panel.c:354
+#: src/ms-updates-panel.c:362
 #, c-format
 msgid "Updating to %s…"
 msgstr "Оновлення до %s…"
 
-#: src/ms-updates-panel.c:374
+#: src/ms-updates-panel.c:382
 msgid "OS update in progress"
 msgstr "Виконуємо оновлення ОС"
+
+#: src/ms-updates-panel.c:416
+#, c-format
+#| msgid "Canceling OS update failed: %s"
+msgid "Changing OS feature failed: %s"
+msgstr "Не вдалося змінити можливість ОС: %s"
+
+#: src/ms-updates-panel.c:473
+#| msgid "Orientation"
+msgid "Documentation"
+msgstr "Документація"
+
+#: src/ms-updates-panel.c:518
+#| msgid "Failed to set system locale"
+msgid "Failed to get OS features"
+msgstr "Не вдалося отримати можливості ОС"
 
 #. Translators: "Full" represents the feedback profile with maximum haptic, led and sounds
 #: src/ms-util.c:170
@@ -572,11 +588,11 @@ msgstr "Беззвучно"
 msgid "Choose Wallpaper"
 msgstr "Виберіть фонове зображення"
 
-#: src/ms-window.c:198
+#: src/ms-window.c:227
 msgid "Configurable Tweaks"
 msgstr "Налаштовувані коригування"
 
-#: src/ms-window.c:236
+#: src/ms-window.c:265
 msgid "Device"
 msgstr "Пристрій"
 
@@ -620,11 +636,11 @@ msgstr "Серійний номер"
 msgid "Copy serial number"
 msgstr "Скопіювати серійний номер"
 
-#: src/ui/ms-alerts-panel.ui:17
+#: src/ui/ms-alerts-panel.ui:15
 msgid "Unable To Receive Alerts"
 msgstr "Не вдалося отримати попередження"
 
-#: src/ui/ms-alerts-panel.ui:18
+#: src/ui/ms-alerts-panel.ui:16
 msgid ""
 "Cannot receive Emergency Alerts on this device as no usable cellular modem "
 "is detected."
@@ -632,55 +648,55 @@ msgstr ""
 "Неможливо отримати термінові попередження на цьому пристрої, оскільки не "
 "виявлено жодного стільникового модема."
 
-#: src/ui/ms-alerts-panel.ui:30
+#: src/ui/ms-alerts-panel.ui:28
 msgid "Emergency and Governmental Alerts"
 msgstr "Термінові та урядові попередження"
 
-#: src/ui/ms-alerts-panel.ui:33
+#: src/ui/ms-alerts-panel.ui:31
 msgid "Extreme Threat Alerts"
 msgstr "Попередження про надзвичайну загрозу"
 
-#: src/ui/ms-alerts-panel.ui:35
+#: src/ui/ms-alerts-panel.ui:33
 msgid "Display alerts for extreme threats to life and safety"
 msgstr "Показувати попередження щодо надзвичайних загроз життю та безпеці"
 
-#: src/ui/ms-alerts-panel.ui:41
+#: src/ui/ms-alerts-panel.ui:39
 msgid "Severe Threat Alerts"
 msgstr "Попередження про серйозну загрозу"
 
-#: src/ui/ms-alerts-panel.ui:43
+#: src/ui/ms-alerts-panel.ui:41
 msgid "Display alerts for severe threats to life and safety"
 msgstr "Показувати попередження щодо серйозних загроз життю та безпеці"
 
-#: src/ui/ms-alerts-panel.ui:49
+#: src/ui/ms-alerts-panel.ui:47
 msgid "Public Safety Alerts"
 msgstr "Попередження цивільного захисту"
 
-#: src/ui/ms-alerts-panel.ui:51
+#: src/ui/ms-alerts-panel.ui:49
 msgid "Show recommended actions to take in situations with a risk to safety"
 msgstr "Показувати рекомендовані дії у ситуаціях із загрозою безпеці"
 
-#: src/ui/ms-alerts-panel.ui:57
+#: src/ui/ms-alerts-panel.ui:55
 msgid "Test alerts"
 msgstr "Тестові попередження"
 
-#: src/ui/ms-alerts-panel.ui:59
+#: src/ui/ms-alerts-panel.ui:57
 msgid "Show periodic messages to test the alert system"
 msgstr "Показувати періодичні повідомлення для тестування системи попереджень"
 
-#: src/ui/ms-alerts-panel.ui:65
+#: src/ui/ms-alerts-panel.ui:63
 msgid "Amber alerts"
 msgstr "Бурштинові попередження"
 
-#: src/ui/ms-alerts-panel.ui:67
+#: src/ui/ms-alerts-panel.ui:65
 msgid "Show messages about child abduction emergencies"
 msgstr "Показувати повідомлення щодо критичних ситуацій з викраденням дітей"
 
-#: src/ui/ms-alerts-panel.ui:76
+#: src/ui/ms-alerts-panel.ui:74
 msgid "History of Emergency and Governmental Alerts"
 msgstr "Журнал термінових та урядових попереджень"
 
-#: src/ui/ms-alerts-panel.ui:82
+#: src/ui/ms-alerts-panel.ui:80
 msgid "No emergency alerts yet"
 msgstr "Ще немає термінових попереджень"
 
@@ -775,39 +791,39 @@ msgctxt "suspend setting"
 msgid "Enabled"
 msgstr "Увімкнено"
 
-#: src/ui/ms-feedback-panel.ui:13
+#: src/ui/ms-feedback-panel.ui:11
 msgid "Sound Settings"
 msgstr "Параметри звуку"
 
-#: src/ui/ms-feedback-panel.ui:17
+#: src/ui/ms-feedback-panel.ui:15
 msgid "Play sound on adjusting volume sliders"
 msgstr "Озвучувати пересування повзунків гучності"
 
-#: src/ui/ms-feedback-panel.ui:33
+#: src/ui/ms-feedback-panel.ui:31
 msgid "Feedback Settings"
 msgstr "Параметри відгуку"
 
-#: src/ui/ms-feedback-panel.ui:36
+#: src/ui/ms-feedback-panel.ui:34
 msgid "Feedback profile"
 msgstr "Профіль зворотного зв'язку"
 
-#: src/ui/ms-feedback-panel.ui:37
+#: src/ui/ms-feedback-panel.ui:35
 msgid "The global maximum feedback profile"
 msgstr "Загальний максимум профілю зворотного зв'язку"
 
-#: src/ui/ms-feedback-panel.ui:52
+#: src/ui/ms-feedback-panel.ui:50
 msgid "Prefer flash"
 msgstr "Перевага спалаху"
 
-#: src/ui/ms-feedback-panel.ui:53
+#: src/ui/ms-feedback-panel.ui:51
 msgid "Prefer camera flash over status LED when available"
 msgstr "Пріоритет спалаху камери над світлодіодом стану, якщо такий доступний"
 
-#: src/ui/ms-feedback-panel.ui:59
+#: src/ui/ms-feedback-panel.ui:57
 msgid "Silence by volume button press"
 msgstr "Вимикати звук натисканням кнопки гучності"
 
-#: src/ui/ms-feedback-panel.ui:60
+#: src/ui/ms-feedback-panel.ui:58
 msgid ""
 "When locked put the phone in silent mode when pressing the button that "
 "lowers the volume on incoming calls"
@@ -816,108 +832,108 @@ msgstr ""
 "кнопки, яка знижує гучність, при вхідних викликах"
 
 #. Translators: Strength of the haptic motor
-#: src/ui/ms-feedback-panel.ui:66
+#: src/ui/ms-feedback-panel.ui:64
 msgid "Haptic strength"
 msgstr "Сенсорна потужність"
 
-#: src/ui/ms-feedback-panel.ui:67
+#: src/ui/ms-feedback-panel.ui:65
 msgid "Maximum haptic feedback strength percentage"
 msgstr "Максимальний відсоток потужності сенсорного відгуку"
 
-#: src/ui/ms-feedback-panel.ui:86
+#: src/ui/ms-feedback-panel.ui:84
 msgid "Per Application settings"
 msgstr "Параметри для окремих програм"
 
-#: src/ui/ms-feedback-panel.ui:99 src/ui/ms-window.ui:161
+#: src/ui/ms-feedback-panel.ui:97 src/ui/ms-window.ui:161
 msgid "Sounds"
 msgstr "Звуки"
 
-#: src/ui/ms-feedback-panel.ui:100
+#: src/ui/ms-feedback-panel.ui:98
 msgid "The sound to use for certain events"
 msgstr "Звук, яким слід скористатися для певних подій"
 
-#: src/ui/ms-feedback-panel.ui:114
+#: src/ui/ms-feedback-panel.ui:112
 msgid "Phone Calls"
 msgstr "Телефонні дзвінки"
 
-#: src/ui/ms-feedback-panel.ui:126
+#: src/ui/ms-feedback-panel.ui:124
 msgid "SMS"
 msgstr "SMS"
 
-#: src/ui/ms-feedback-panel.ui:138 src/ui/ms-feedback-panel.ui:207
+#: src/ui/ms-feedback-panel.ui:136 src/ui/ms-feedback-panel.ui:205
 msgid "Instant Messages"
 msgstr "Миттєві повідомлення"
 
-#: src/ui/ms-feedback-panel.ui:151
+#: src/ui/ms-feedback-panel.ui:149
 msgid "Alarm Clock"
 msgstr "Будильник"
 
-#: src/ui/ms-feedback-panel.ui:162
+#: src/ui/ms-feedback-panel.ui:160
 msgid "Screen Wakeup"
 msgstr "Пробудження екрана"
 
-#: src/ui/ms-feedback-panel.ui:165
+#: src/ui/ms-feedback-panel.ui:163
 msgid "Notification urgency that lights up the screen"
 msgstr "Критичність сповіщення для засвічування екрана"
 
-#: src/ui/ms-feedback-panel.ui:183
+#: src/ui/ms-feedback-panel.ui:181
 msgid ""
 "Notification categories that wake up the screen independent from their "
 "urgency"
 msgstr ""
 "Категорії сповіщень, які засвічуватимуть екран, незалежно від терміновості"
 
-#: src/ui/ms-feedback-panel.ui:186
+#: src/ui/ms-feedback-panel.ui:184
 msgid "Calls"
 msgstr "Виклики"
 
-#: src/ui/ms-feedback-panel.ui:187
+#: src/ui/ms-feedback-panel.ui:185
 msgid "A generic audio or video call notification"
 msgstr "Загальне сповіщення про звуковий дзвінок або відеодзвінок"
 
-#: src/ui/ms-feedback-panel.ui:193
+#: src/ui/ms-feedback-panel.ui:191
 msgid "Device events"
 msgstr "Події пристрою"
 
-#: src/ui/ms-feedback-panel.ui:194
+#: src/ui/ms-feedback-panel.ui:192
 msgid "A generic device-related notification"
 msgstr "Загальне сповіщення щодо пристрою"
 
-#: src/ui/ms-feedback-panel.ui:200
+#: src/ui/ms-feedback-panel.ui:198
 msgid "Emails"
 msgstr "Ел. пошта"
 
-#: src/ui/ms-feedback-panel.ui:201
+#: src/ui/ms-feedback-panel.ui:199
 msgid "A generic e-mail-related notification"
 msgstr "Загальне сповіщення щодо електронної пошти"
 
-#: src/ui/ms-feedback-panel.ui:208
+#: src/ui/ms-feedback-panel.ui:206
 msgid "A generic instant message-related notification"
 msgstr "Загальне сповіщення щодо миттєвого обміну повідомленнями"
 
-#: src/ui/ms-feedback-panel.ui:214
+#: src/ui/ms-feedback-panel.ui:212
 msgid "Network events"
 msgstr "Події мережі"
 
-#: src/ui/ms-feedback-panel.ui:215
+#: src/ui/ms-feedback-panel.ui:213
 msgid "A generic network notification"
 msgstr "Загальне сповіщення щодо мережі"
 
 #. Translators: "presence change" means coming online or going offline,
 #. like in an instant messenger.
-#: src/ui/ms-feedback-panel.ui:223
+#: src/ui/ms-feedback-panel.ui:221
 msgid "Presence changes"
 msgstr "Зміни у присутності"
 
-#: src/ui/ms-feedback-panel.ui:224
+#: src/ui/ms-feedback-panel.ui:222
 msgid "A generic presence change notification"
 msgstr "Загальне сповіщення щодо зміни у присутності"
 
-#: src/ui/ms-feedback-panel.ui:230
+#: src/ui/ms-feedback-panel.ui:228
 msgid "File transfers"
 msgstr "Перенесення файлів"
 
-#: src/ui/ms-feedback-panel.ui:231
+#: src/ui/ms-feedback-panel.ui:229
 msgid "A generic file transfer or download notification"
 msgstr "Загальне сповіщення щодо перенесення або отримання файла"
 
@@ -933,77 +949,77 @@ msgstr "Приховані програми"
 msgid "No Apps are Currently Hidden"
 msgstr "Прихованих програм немає"
 
-#: src/ui/ms-lang-panel.ui:15
+#: src/ui/ms-lang-panel.ui:13
 msgid "The language of the user interface"
 msgstr "Мова інтерфейсу користувача"
 
-#: src/ui/ms-lang-panel.ui:18
+#: src/ui/ms-lang-panel.ui:16
 msgid "_Language"
 msgstr "_Мова"
 
-#: src/ui/ms-lang-panel.ui:45
+#: src/ui/ms-lang-panel.ui:41
 msgid "Language change requires logout or restart"
 msgstr "Зміна мови потребує виходу з системи або її перезапуску"
 
-#: src/ui/ms-lang-panel.ui:46
+#: src/ui/ms-lang-panel.ui:42
 msgid "Logout"
 msgstr "Вийти"
 
-#: src/ui/ms-lockscreen-panel.ui:14
+#: src/ui/ms-lockscreen-panel.ui:12
 msgid "Locking and unlocking"
 msgstr "Блокування і розблокування"
 
-#: src/ui/ms-lockscreen-panel.ui:18
+#: src/ui/ms-lockscreen-panel.ui:16
 msgid "Shuffle keypad"
 msgstr "Перемішати цифрову панель"
 
-#: src/ui/ms-lockscreen-panel.ui:19
+#: src/ui/ms-lockscreen-panel.ui:17
 msgid "Whether to shuffle the numbers on the keypad"
 msgstr "Визначає, чи слід пересунути числа на цифровій панелі"
 
-#: src/ui/ms-lockscreen-panel.ui:25
+#: src/ui/ms-lockscreen-panel.ui:23
 msgid "Require authentication to unlock"
 msgstr "Вимагати розпізнавання для розблокування"
 
-#: src/ui/ms-lockscreen-panel.ui:26
+#: src/ui/ms-lockscreen-panel.ui:24
 msgid "Require typing PIN or password to unlock the device"
 msgstr "Вимагати введення PIN-коду або пароля для розблокування пристрою"
 
-#: src/ui/ms-lockscreen-panel.ui:32
+#: src/ui/ms-lockscreen-panel.ui:30
 msgid "Automatic screen lock delay"
 msgstr "Затримка автоматичного блокування екрана"
 
-#: src/ui/ms-lockscreen-panel.ui:33
+#: src/ui/ms-lockscreen-panel.ui:31
 msgid "Seconds from screen blank to screen lock"
 msgstr "К-ть секунд від спорожнення до блокування екрана"
 
-#: src/ui/ms-lockscreen-panel.ui:52 src/ui/ms-overview-panel.ui:92
+#: src/ui/ms-lockscreen-panel.ui:50 src/ui/ms-overview-panel.ui:92
 msgid "Background"
 msgstr "Фонове зображення"
 
-#: src/ui/ms-lockscreen-panel.ui:58 src/ui/ms-overview-panel.ui:98
+#: src/ui/ms-lockscreen-panel.ui:56 src/ui/ms-overview-panel.ui:98
 msgid "_Select Wallpaper…"
 msgstr "_Вибрати фонове зображення…"
 
-#: src/ui/ms-lockscreen-panel.ui:70 src/ui/ms-overview-panel.ui:110
+#: src/ui/ms-lockscreen-panel.ui:68 src/ui/ms-overview-panel.ui:110
 msgid "Use wallpaper"
 msgstr "Використовувати фонове зображення"
 
-#: src/ui/ms-lockscreen-panel.ui:71 src/ui/ms-overview-panel.ui:111
+#: src/ui/ms-lockscreen-panel.ui:69 src/ui/ms-overview-panel.ui:111
 msgid "Whether to show a colorful wallpaper"
 msgstr "Визначає, чи слід використовувати кольорове фонове зображення"
 
-#: src/ui/ms-lockscreen-panel.ui:79 src/ui/ms-window.ui:205
+#: src/ui/ms-lockscreen-panel.ui:77 src/ui/ms-window.ui:205
 msgid "Widgets"
 msgstr "Віджети"
 
-#: src/ui/ms-lockscreen-panel.ui:80
+#: src/ui/ms-lockscreen-panel.ui:78
 msgid "Additional widgets for the lock screen"
 msgstr "Додаткові віджети для екрана блокування"
 
 #. Translators: Title for a dialog to add a new on-screen keyboard shortcut
 #. Translators: Label for a button that allows the user to add a new keyboard shortcut
-#: src/ui/ms-osk-add-shortcut-dialog.ui:7 src/ui/ms-osk-panel.ui:170
+#: src/ui/ms-osk-add-shortcut-dialog.ui:7 src/ui/ms-osk-panel.ui:168
 msgid "Add Shortcut"
 msgstr "Додати скорочення"
 
@@ -1031,19 +1047,19 @@ msgstr "С_корочення"
 msgid "Shortcut Preview"
 msgstr "Попередній перегляд скорочення"
 
-#: src/ui/ms-osk-panel.ui:15
+#: src/ui/ms-osk-panel.ui:13
 msgid "Enable _On Screen Keyboard"
 msgstr "Увімкнути _екранну клавіатуру"
 
-#: src/ui/ms-osk-panel.ui:16
+#: src/ui/ms-osk-panel.ui:14
 msgid "Whether to show the on screen keyboard when needed"
 msgstr "Визначає, чи слід показувати екранну клавіатуру, якщо потрібно"
 
-#: src/ui/ms-osk-panel.ui:22
+#: src/ui/ms-osk-panel.ui:20
 msgid "Unfold long-press"
 msgstr "Розгортання довгим натисканням"
 
-#: src/ui/ms-osk-panel.ui:23
+#: src/ui/ms-osk-panel.ui:21
 msgid ""
 "How long to press the center of the home bar to unfold the on screen keyboard"
 msgstr ""
@@ -1051,141 +1067,141 @@ msgstr ""
 "екранної клавіатури"
 
 #. Translators: abbreviation for less than or equal to 0.5 second interval of time
-#: src/ui/ms-osk-panel.ui:28
+#: src/ui/ms-osk-panel.ui:26
 msgid "short"
 msgstr "коротко"
 
 #. Translators: abbreviation for 1 second interval of time
-#: src/ui/ms-osk-panel.ui:30
+#: src/ui/ms-osk-panel.ui:28
 msgctxt "press interval"
 msgid "normal"
 msgstr "звичайний"
 
 #. Translators: abbreviation for greater than or equal to 1.5 second interval of time
-#: src/ui/ms-osk-panel.ui:32
+#: src/ui/ms-osk-panel.ui:30
 msgid "long"
 msgstr "довго"
 
-#: src/ui/ms-osk-panel.ui:40
+#: src/ui/ms-osk-panel.ui:38
 msgid "Ignore hardware keyboard"
 msgstr "Ігнорувати апаратну клавіатуру"
 
-#: src/ui/ms-osk-panel.ui:41
+#: src/ui/ms-osk-panel.ui:39
 msgid ""
 "Whether to show the on screen keyboard when a physical keyboard is present"
 msgstr ""
 "Визначає, чи слід показувати екранну клавіатуру, якщо наявна фізична "
 "клавіатура"
 
-#: src/ui/ms-osk-panel.ui:48
+#: src/ui/ms-osk-panel.ui:46
 msgid "Key indicator popup"
 msgstr "Контекстна панель індикатора клавіш"
 
-#: src/ui/ms-osk-panel.ui:49
+#: src/ui/ms-osk-panel.ui:47
 msgid "Whether to show a popover indicating the currently pressed key"
 msgstr ""
 "Визначає, чи слід показувати контекстну панель з індикацією поточної "
 "натиснутої клавіші"
 
-#: src/ui/ms-osk-panel.ui:61
+#: src/ui/ms-osk-panel.ui:59
 msgid "Keyboard height in portrait mode"
 msgstr "Висота клавіатури у книжковому режимі"
 
-#: src/ui/ms-osk-panel.ui:62
+#: src/ui/ms-osk-panel.ui:60
 msgid "When the screen is taller than wide"
 msgstr "Коли екран вищий, ніж ширший"
 
-#: src/ui/ms-osk-panel.ui:78
+#: src/ui/ms-osk-panel.ui:76
 msgid "Keyboard height in landscape mode"
 msgstr "Висота клавіатури у альбомному режимі"
 
-#: src/ui/ms-osk-panel.ui:79
+#: src/ui/ms-osk-panel.ui:77
 msgid "When the screen is wider than tall"
 msgstr "Коли екран ширший, ніж вищий"
 
-#: src/ui/ms-osk-panel.ui:103 src/ui/ms-window.ui:184
+#: src/ui/ms-osk-panel.ui:101 src/ui/ms-window.ui:184
 msgid "Scaling"
 msgstr "Масштабування"
 
-#: src/ui/ms-osk-panel.ui:106
+#: src/ui/ms-osk-panel.ui:104
 msgid "Keep physical size constant"
 msgstr "Зберігати сталий фізичний розмір"
 
-#: src/ui/ms-osk-panel.ui:107
+#: src/ui/ms-osk-panel.ui:105
 msgid "Ensure OSK is large enough in high screen resolutions"
 msgstr ""
 "Забезпечити достатню величину екранної клавіатури на високих роздільностях"
 
-#: src/ui/ms-osk-panel.ui:113
+#: src/ui/ms-osk-panel.ui:111
 msgid "Add empty space below keys"
 msgstr "Додати порожнє місце під клавішами"
 
-#: src/ui/ms-osk-panel.ui:114
+#: src/ui/ms-osk-panel.ui:112
 msgid "Whether to add an empty area below the OSK's keys to shift it upward."
 msgstr ""
 "Визначає, чи слід додавати порожнє місце під клавішами OSK для його "
 "пересування вгору."
 
-#: src/ui/ms-osk-panel.ui:124
+#: src/ui/ms-osk-panel.ui:122
 msgid "Text Completion"
 msgstr "Завершення тексту"
 
-#: src/ui/ms-osk-panel.ui:127
+#: src/ui/ms-osk-panel.ui:125
 msgid "Opportunistic word completion"
 msgstr "Гнучке автоматичне доповнення"
 
-#: src/ui/ms-osk-panel.ui:128
+#: src/ui/ms-osk-panel.ui:126
 msgid "Enable word completion when the app indicates it is useful"
 msgstr ""
 "Увімкнути автодоповнення слів, якщо програма вказує на його корисність"
 
-#: src/ui/ms-osk-panel.ui:135
+#: src/ui/ms-osk-panel.ui:133
 msgid "Toggle via OSK menu"
 msgstr "Перемикання за меню OSK"
 
-#: src/ui/ms-osk-panel.ui:136
+#: src/ui/ms-osk-panel.ui:134
 msgid "Allow to toggle word completion via the keyboard's menu button"
 msgstr ""
 "Уможливити перемикання автодоповнення слів за допомогою кнопки меню "
 "клавіатури"
 
-#: src/ui/ms-osk-panel.ui:142
+#: src/ui/ms-osk-panel.ui:140
 msgid "Default Completer"
 msgstr "Типовий доповнювач"
 
-#: src/ui/ms-osk-panel.ui:143
+#: src/ui/ms-osk-panel.ui:141
 msgid "The default completion engine to use"
 msgstr "Типовий рушій автоматичного доповнення"
 
 #. Translators: Space is the ' ' character here
-#: src/ui/ms-osk-panel.ui:152
+#: src/ui/ms-osk-panel.ui:150
 msgid "Handle space around punctuation characters"
 msgstr "Обробляти пробіл навколо символів пунктуації"
 
 #. Translators: Space is the ' ' character here
-#: src/ui/ms-osk-panel.ui:154
+#: src/ui/ms-osk-panel.ui:152
 msgid ""
 "This also swaps the space and punctuation characters after word completion"
 msgstr ""
 "Також міняє місцями пробіл і символи пунктуації після доповнення слова"
 
-#: src/ui/ms-osk-panel.ui:162
+#: src/ui/ms-osk-panel.ui:160
 msgid "Terminal Layout"
 msgstr "Компонування термінала"
 
-#: src/ui/ms-osk-panel.ui:181
+#: src/ui/ms-osk-panel.ui:179
 msgid "Shortcuts"
 msgstr "Скорочення"
 
-#: src/ui/ms-osk-panel.ui:182
+#: src/ui/ms-osk-panel.ui:180
 msgid "The shortcuts available in the shortcuts bar"
 msgstr "Скорочення, якими можна скористатися на панелі скорочень"
 
-#: src/ui/ms-osk-panel.ui:190
+#: src/ui/ms-osk-panel.ui:188
 msgid "Reset to default"
 msgstr "Повернення до типових параметрів"
 
-#: src/ui/ms-osk-panel.ui:191
+#: src/ui/ms-osk-panel.ui:189
 msgid "Reset the shortcut bar to its default layout"
 msgstr "Відновити типове компонування панелі скорочень"
 
@@ -1342,41 +1358,55 @@ msgstr "Піктограми стану"
 msgid "Enable additional status icons in the top bar"
 msgstr "Увімкнути додаткові піктограми стану на верхній панелі"
 
-#: src/ui/ms-updates-panel.ui:12
+#: src/ui/ms-updates-panel.ui:36 src/ui/ms-window.ui:362
+msgid "OS Updates"
+msgstr "Оновлення системи"
+
+#: src/ui/ms-updates-panel.ui:43
 msgid "OS updates require a system restart"
 msgstr "Оновлення ОС потребують перезапуску системи"
 
-#: src/ui/ms-updates-panel.ui:13
+#: src/ui/ms-updates-panel.ui:44
 msgid "Restart"
 msgstr "Перезапустити"
 
-#: src/ui/ms-updates-panel.ui:34
+#: src/ui/ms-updates-panel.ui:65
 msgid "Looking for updates…"
 msgstr "Шукаємо оновлення…"
 
-#: src/ui/ms-updates-panel.ui:45
+#: src/ui/ms-updates-panel.ui:76
 msgid "Everything up to date"
 msgstr "Усі частини є актуальними"
 
-#: src/ui/ms-updates-panel.ui:46
+#: src/ui/ms-updates-panel.ui:77
 msgid "There are no OS updates available"
 msgstr "Немає доступних оновлень ОС"
 
-#: src/ui/ms-updates-panel.ui:57
+#: src/ui/ms-updates-panel.ui:88
 msgid "Updates available"
 msgstr "Доступні оновлення"
 
-#: src/ui/ms-updates-panel.ui:58
+#: src/ui/ms-updates-panel.ui:89
 msgid "There are OS updates available"
 msgstr "Маємо оновлення ОС"
 
-#: src/ui/ms-updates-panel.ui:79
+#: src/ui/ms-updates-panel.ui:110
 msgid "Fetching OS update…"
 msgstr "Отримання оновлення ОС…"
 
-#: src/ui/ms-updates-panel.ui:122
+#: src/ui/ms-updates-panel.ui:153
 msgid "Installing OS update…"
 msgstr "Встановлення оновлення ОС…"
+
+#: src/ui/ms-updates-panel.ui:199
+#| msgid "Temperatures"
+msgid "OS Features"
+msgstr "Можливості ОС"
+
+#. translators: This is an OS feature. E.g. "development tools" or "Waydroid"
+#: src/ui/ms-updates-panel.ui:209
+msgid "Features become available after the next OS update"
+msgstr "Можливості стануть доступними після наступного оновлення ОС"
 
 #: src/ui/ms-welcome-panel.ui:8
 msgid "Welcome to Mobile Settings"
@@ -1532,102 +1562,98 @@ msgstr "гучномовець"
 msgid "microphone"
 msgstr "мікрофон"
 
-#: src/ui/ms-window.ui:362
-msgid "OS Updates"
-msgstr "Оновлення системи"
-
-#: src/ui/ms-window.ui:370
+#: src/ui/ms-window.ui:371
 msgid "Updates"
 msgstr "Оновлення"
 
-#: src/ui/ms-window.ui:382 src/ui/ms-window.ui:390
+#: src/ui/ms-window.ui:383 src/ui/ms-window.ui:391
 msgid "About"
 msgstr "Відомості"
 
-#: src/ui/ms-window.ui:401
+#: src/ui/ms-window.ui:402
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: src/ui/ms-window.ui:405
+#: src/ui/ms-window.ui:406
 msgid "Connectivity"
 msgstr "Можливість з'єднання"
 
-#: src/ui/ms-window.ui:412
+#: src/ui/ms-window.ui:413
 msgid "wifi"
 msgstr "wifi"
 
-#: src/ui/ms-window.ui:413
+#: src/ui/ms-window.ui:414
 msgid "wlan"
 msgstr "wlan"
 
 #. translators: network is used a a search keyword here
-#: src/ui/ms-window.ui:414 src/ui/ms-window.ui:436
+#: src/ui/ms-window.ui:415 src/ui/ms-window.ui:437
 msgid "network"
 msgstr "мережа"
 
-#: src/ui/ms-window.ui:426
+#: src/ui/ms-window.ui:427
 msgid "Network"
 msgstr "Мережа"
 
 #. translators: vpn is used a a search keyword here
-#: src/ui/ms-window.ui:438
+#: src/ui/ms-window.ui:439
 msgid "vpn"
 msgstr "vpn"
 
 #. translators: this is a network proxy
-#: src/ui/ms-window.ui:440
+#: src/ui/ms-window.ui:441
 msgid "proxy"
 msgstr "проксі"
 
-#: src/ui/ms-window.ui:452
+#: src/ui/ms-window.ui:453
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
-#: src/ui/ms-window.ui:461
+#: src/ui/ms-window.ui:462
 msgid "bluetooth"
 msgstr "bluetooth"
 
-#: src/ui/ms-window.ui:473
+#: src/ui/ms-window.ui:474
 msgid "Cellular"
 msgstr "Стільниковий"
 
-#: src/ui/ms-window.ui:482
+#: src/ui/ms-window.ui:483
 msgid "wwan"
 msgstr "wwan"
 
-#: src/ui/ms-window.ui:483
+#: src/ui/ms-window.ui:484
 msgid "modem"
 msgstr "модем"
 
-#: src/ui/ms-window.ui:484
+#: src/ui/ms-window.ui:485
 msgid "gesm"
 msgstr "gesm"
 
-#: src/ui/ms-window.ui:485
+#: src/ui/ms-window.ui:486
 msgid "lte"
 msgstr "lte"
 
-#: src/ui/ms-window.ui:497
+#: src/ui/ms-window.ui:498
 msgid "Online Accounts"
 msgstr "Облікові записи в інтернеті"
 
-#: src/ui/ms-window.ui:506
+#: src/ui/ms-window.ui:507
 msgid "account"
 msgstr "обліковий запис"
 
-#: src/ui/ms-window.ui:507
+#: src/ui/ms-window.ui:508
 msgid "email"
 msgstr "електронна пошта"
 
-#: src/ui/ms-window.ui:532
+#: src/ui/ms-window.ui:533
 msgid "_Show Configurable Tweaks"
 msgstr "По_казати налаштовувані коригування"
 
-#: src/ui/ms-window.ui:539
+#: src/ui/ms-window.ui:540
 msgid "_Keyboard Shortcuts"
 msgstr "_Клавіатурні скорочення"
 
-#: src/ui/ms-window.ui:543
+#: src/ui/ms-window.ui:544
 msgid "_About Mobile Settings"
 msgstr "_Про «Мобільні параметри»"
 
