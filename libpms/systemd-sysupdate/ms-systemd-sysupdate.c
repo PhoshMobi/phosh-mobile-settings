@@ -76,6 +76,8 @@ typedef struct _Version {
 
   MsDBusSysupdateJob *job_proxy;
   guint64     job_id;
+  /* The update's state while the job is running */
+  MsOsUpdateState job_state;
   gulong      progress_id;
 
   /* The task associated with the current job */
@@ -240,7 +242,8 @@ on_job_proxy_ready (GObject *source_object, GAsyncResult *res, gpointer user_dat
                                                    "notify::progress",
                                                    G_CALLBACK (on_job_progress),
                                                    version);
-
+  /* Only now the job can be canceled */
+  ms_os_update_set_state (version->os_update, version->job_state);
 
   self = version->target->sysupdate;
   object_path = g_dbus_proxy_get_object_path (G_DBUS_PROXY (job_proxy));
@@ -434,7 +437,7 @@ on_target_install_update_ready (GObject *source_object, GAsyncResult *res, gpoin
   }
 
   g_assert (g_task_get_source_tag (version->task) == ms_systemd_sysupdate_install_update);
-  ms_os_update_set_state (version->os_update, MS_OS_UPDATE_STATE_INSTALLING);
+  version->job_state = MS_OS_UPDATE_STATE_INSTALLING;
   g_debug ("Getting proxy for %" G_GUINT64_FORMAT " %s", job_id, job_path);
   version->job_id = job_id;
 
@@ -505,7 +508,7 @@ on_target_acquire_update_ready (GObject *source_object, GAsyncResult *res, gpoin
     return;
   }
 
-  ms_os_update_set_state (version->os_update, MS_OS_UPDATE_STATE_FETCHING);
+  version->job_state = MS_OS_UPDATE_STATE_FETCHING;
   g_debug ("Getting proxy for %" G_GUINT64_FORMAT " %s", job_id, job_path);
   version->job_id = job_id;
   ms_dbus_sysupdate_job_proxy_new (g_dbus_proxy_get_connection (G_DBUS_PROXY (source_object)),
