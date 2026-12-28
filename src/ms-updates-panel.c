@@ -59,6 +59,15 @@ uninhibit (MsUpdatesPanel *self)
 
 
 static void
+update_done (MsUpdatesPanel *self)
+{
+  gtk_widget_action_set_enabled (GTK_WIDGET (self), "updates-panel.start-update", TRUE);
+  gtk_widget_action_set_enabled (GTK_WIDGET (self), "updates-panel.cancel-update", TRUE);
+  uninhibit (self);
+}
+
+
+static void
 update_stack_page (MsUpdatesPanel *self)
 {
   MsOsUpdateState state;
@@ -204,7 +213,7 @@ on_os_updater_install_update_ready (GObject *source_object, GAsyncResult *res, g
     toast = adw_toast_new (msg);
     ms_panel_add_toast (MS_PANEL (self), toast);
 
-    uninhibit (self);
+    update_done (self);
     return;
   }
 
@@ -214,7 +223,7 @@ on_os_updater_install_update_ready (GObject *source_object, GAsyncResult *res, g
 
   ms_panel_set_needs_attention (MS_PANEL (self), TRUE);
   adw_banner_set_revealed (self->reboot_banner, TRUE);
-  uninhibit (self);
+  update_done (self);
 }
 
 
@@ -242,7 +251,7 @@ on_os_updater_fetch_update_ready (GObject *source_object, GAsyncResult *res, gpo
     toast = adw_toast_new (msg);
     ms_panel_add_toast (MS_PANEL (self), toast);
 
-    uninhibit (self);
+    update_done (self);
     return;
   }
 
@@ -253,7 +262,7 @@ on_os_updater_fetch_update_ready (GObject *source_object, GAsyncResult *res, gpo
   if (state != MS_OS_UPDATE_STATE_FETCHED) {
     g_debug ("Update not fetched (state %d), giving up.", state);
 
-    uninhibit (self);
+    update_done (self);
     return;
   }
 
@@ -291,11 +300,13 @@ on_os_updater_cancel_fetch_update_ready (GObject      *source_object,
     msg = g_strdup_printf (_("Canceling OS update failed: %s"), err->message);
     toast = adw_toast_new (msg);
     ms_panel_add_toast (MS_PANEL (self), toast);
-    uninhibit (self);
+    update_done (self);
     return;
   }
 
+  self = MS_UPDATES_PANEL (user_data);
   g_debug ("Canceled fetch");
+  update_done (self);
 }
 
 
@@ -314,6 +325,7 @@ on_cancel_update_activated (GtkWidget *widget, const char *action_name, GVariant
 
   if (g_strcmp0 (what, "fetch") == 0) {
     g_return_if_fail (state == MS_OS_UPDATE_STATE_FETCHING);
+    gtk_widget_action_set_enabled (GTK_WIDGET (self), "updates-panel.cancel-update", FALSE);
     ms_os_updater_cancel_fetch_update (self->os_updater,
                                        self->os_update,
                                        MS_OS_UPDATE_FLAG_NONE,
@@ -322,6 +334,7 @@ on_cancel_update_activated (GtkWidget *widget, const char *action_name, GVariant
                                        self);
   } else if (g_strcmp0 (what, "install") == 0) {
     g_return_if_fail (state == MS_OS_UPDATE_STATE_INSTALLING);
+    gtk_widget_action_set_enabled (GTK_WIDGET (self), "updates-panel.cancel-update", FALSE);
     ms_os_updater_cancel_install_update (self->os_updater,
                                          self->os_update,
                                          MS_OS_UPDATE_FLAG_NONE,
@@ -366,6 +379,8 @@ on_update_activated (GtkWidget *widget,  const char* action_name, GVariant *para
   adw_status_page_set_description (self->fetch_page, label);
   adw_status_page_set_description (self->install_page, label);
 
+  /* It takes a moment until the update starts, don't start another one meanwhile */
+  gtk_widget_action_set_enabled (GTK_WIDGET (self), "updates-panel.start-update", FALSE);
   ms_os_updater_fetch_update (self->os_updater,
                               self->os_update,
                               MS_OS_UPDATE_FLAG_NONE,

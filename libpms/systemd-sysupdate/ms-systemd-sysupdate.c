@@ -76,7 +76,10 @@ typedef struct _Version {
 
   MsDBusSysupdateJob *job_proxy;
   guint64     job_id;
+  /* The update's state while the job is running */
+  MsOsUpdateState job_state;
   gulong      progress_id;
+  gboolean    vacuumed;
 
   /* The task associated with the current job */
   GTask      *task;
@@ -171,15 +174,20 @@ job_finished (Version *version, int status)
 {
   MsOsUpdateState state;
   g_autoptr (GTask) task = NULL;
+  g_autoptr (GTask) cancel_task = NULL;
 
   g_return_if_fail (G_IS_TASK (version->task));
   task = g_steal_pointer (&version->task);
+  cancel_task = g_steal_pointer (&version->cancel_task);
 
   /* Clear progress, etc */
   clear_job_state (version);
 
   state = ms_os_update_get_state (version->os_update);
-  if (status == 0) {
+  if (cancel_task && (status != 0 || state == MS_OS_UPDATE_STATE_FETCHING)) {
+    ms_os_update_set_state (version->os_update, MS_OS_UPDATE_STATE_READY);
+    g_task_return_new_error (task, G_IO_ERROR, G_IO_ERROR_CANCELLED, "Job canceled");
+  } else if (status == 0) {
     state = ms_os_update_get_state (version->os_update);
     if (state == MS_OS_UPDATE_STATE_FETCHING)
       state = MS_OS_UPDATE_STATE_FETCHED;
@@ -208,6 +216,9 @@ job_finished (Version *version, int status)
     ms_os_update_set_state (version->os_update, MS_OS_UPDATE_STATE_FAILED);
     g_task_return_error (task, err);
   }
+
+  if (cancel_task)
+    g_task_return_boolean (cancel_task, TRUE);
 }
 
 
@@ -240,7 +251,8 @@ on_job_proxy_ready (GObject *source_object, GAsyncResult *res, gpointer user_dat
                                                    "notify::progress",
                                                    G_CALLBACK (on_job_progress),
                                                    version);
-
+  /* Only now the job can be canceled */
+  ms_os_update_set_state (version->os_update, version->job_state);
 
   self = version->target->sysupdate;
   object_path = g_dbus_proxy_get_object_path (G_DBUS_PROXY (job_proxy));
@@ -273,10 +285,10 @@ ms_systemd_sysupdate_cancel_job (MsOsUpdater        *updater,
   g_return_if_fail (version);
   g_return_if_fail (version->job_id > 0);
   g_return_if_fail (MS_DBUS_SYSUPDATE_IS_JOB_PROXY (version->job_proxy));
+  g_return_if_fail (version->cancel_task == NULL);
 
   task = g_task_new (self, cancel, callback, user_data);
   g_task_set_source_tag (task, ms_systemd_sysupdate_cancel_job);
-  version->cancel_task = g_steal_pointer (&task);
 
   if (ms_os_update_get_state (update) != state) {
     GError *err;
@@ -287,6 +299,8 @@ ms_systemd_sysupdate_cancel_job (MsOsUpdater        *updater,
     g_task_return_error (task, g_steal_pointer (&err));
     return;
   }
+
+  version->cancel_task = g_steal_pointer (&task);
 
   ms_dbus_sysupdate_job_call_cancel (version->job_proxy,
                                      G_DBUS_CALL_FLAGS_ALLOW_INTERACTIVE_AUTHORIZATION,
@@ -311,6 +325,9 @@ on_job_cancel_ready (GObject *source_object, GAsyncResult *res, gpointer user_da
   if (!success) {
     if (!g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED)) {
       task = g_steal_pointer (&version->cancel_task);
+      /* Job finished meanwhile */
+      if (task == NULL)
+        return;
 
       if (g_dbus_error_is_remote_error (err) &&
           g_strcmp0 (g_dbus_error_get_remote_error (err),
@@ -328,11 +345,7 @@ on_job_cancel_ready (GObject *source_object, GAsyncResult *res, gpointer user_da
     return;
   }
 
-  ms_os_update_set_state (version->os_update, MS_OS_UPDATE_STATE_READY);
-  /* Job state itself will be cleared when handling `job-removed` */
-  task = g_steal_pointer (&version->cancel_task);
-  g_assert (g_task_get_source_tag (task) == ms_systemd_sysupdate_cancel_job);
-  g_task_return_boolean (task, TRUE);
+  /* The job is still shutting down, we're done when handling `job-removed` */
 }
 
 
@@ -380,6 +393,8 @@ ms_systemd_sysupdate_install_update (MsOsUpdater        *updater,
   g_task_set_source_tag (task, ms_systemd_sysupdate_install_update);
   version->task = g_steal_pointer (&task);
 
+  /* Job ids start over when sysupdated restarts so don't match against old jobs */
+  g_hash_table_remove_all (self->finished_jobs);
   ms_dbus_sysupdate_target_call_install (version->target->target,
                                          new_version,
                                          0,
@@ -432,7 +447,7 @@ on_target_install_update_ready (GObject *source_object, GAsyncResult *res, gpoin
   }
 
   g_assert (g_task_get_source_tag (version->task) == ms_systemd_sysupdate_install_update);
-  ms_os_update_set_state (version->os_update, MS_OS_UPDATE_STATE_INSTALLING);
+  version->job_state = MS_OS_UPDATE_STATE_INSTALLING;
   g_debug ("Getting proxy for %" G_GUINT64_FORMAT " %s", job_id, job_path);
   version->job_id = job_id;
 
@@ -465,6 +480,92 @@ ms_systemd_sysupdate_cancel_fetch_update (MsOsUpdater        *updater,
 
 
 static void
+on_updatectl_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
+{
+  GSubprocess *updatectl = G_SUBPROCESS (source_object);
+  g_autoptr (GTask) task = G_TASK (user_data);
+  g_autofree char *stderr_buf = NULL;
+  g_autoptr (GError) err = NULL;
+
+  if (!g_subprocess_communicate_utf8_finish (updatectl, res, NULL, &stderr_buf, &err)) {
+    g_task_return_error (task, g_steal_pointer (&err));
+    return;
+  }
+
+  if (!g_subprocess_get_successful (updatectl)) {
+    g_task_return_new_error (task, G_IO_ERROR, G_IO_ERROR_FAILED, "%s",
+                             stderr_buf ? g_strstrip (stderr_buf) : "updatectl failed");
+    return;
+  }
+
+  g_task_return_boolean (task, TRUE);
+}
+
+
+static void
+run_updatectl (GTask *task, const char * const *argv)
+{
+  g_autoptr (GSubprocess) updatectl = NULL;
+  g_autoptr (GError) err = NULL;
+
+  /* This triggers an ugly polkit prompt atm */
+  updatectl = g_subprocess_newv (argv,
+                                 G_SUBPROCESS_FLAGS_STDIN_PIPE |
+                                 G_SUBPROCESS_FLAGS_STDOUT_SILENCE |
+                                 G_SUBPROCESS_FLAGS_STDERR_PIPE,
+                                 &err);
+  if (updatectl == NULL) {
+    g_task_return_error (task, g_steal_pointer (&err));
+    return;
+  }
+
+  g_subprocess_communicate_utf8_async (updatectl,
+                                       NULL,
+                                       g_task_get_cancellable (task),
+                                       on_updatectl_ready,
+                                       g_object_ref (task));
+}
+
+
+static void acquire_update (Version *version);
+
+
+static void
+on_vacuum_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
+{
+  g_autoptr (GError) err = NULL;
+  g_autoptr (GTask) task = NULL;
+  Version *version = user_data;
+
+  if (g_task_propagate_boolean (G_TASK (res), &err)) {
+    acquire_update (version);
+    return;
+  }
+
+  if (g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+    return;
+
+  g_warning ("Failed to clean up partial update: %s", err->message);
+  ms_os_update_set_state (version->os_update, MS_OS_UPDATE_STATE_FAILED);
+  task = g_steal_pointer (&version->task);
+  g_task_return_error (task, g_steal_pointer (&err));
+}
+
+
+static void
+vacuum (Version *version)
+{
+  const char *argv[] = { "updatectl", "vacuum", "host", NULL };
+  g_autoptr (GTask) task = NULL;
+
+  version->vacuumed = TRUE;
+  task = g_task_new (version->target->sysupdate, version->target->cancel, on_vacuum_ready, version);
+  g_task_set_source_tag (task, vacuum);
+  run_updatectl (task, argv);
+}
+
+
+static void
 on_target_acquire_update_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
   g_autofree char *new_version = NULL;
@@ -483,6 +584,12 @@ on_target_acquire_update_ready (GObject *source_object, GAsyncResult *res, gpoin
   if (!success) {
     if (g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED)) {
       g_debug ("Canceled acquire");
+    } else if (!version->vacuumed &&
+               g_dbus_error_is_remote_error (err) &&
+               g_strcmp0 (g_dbus_error_get_remote_error (err), "System.Error.EUCLEAN") == 0) {
+      /* sysupdate can't resume partial downloads, e.g. from a canceled update */
+      g_debug ("Version %s partially fetched, cleaning up", version->version);
+      vacuum (version);
     } else {
       g_autoptr (GTask) task = g_steal_pointer (&version->task);
 
@@ -503,7 +610,7 @@ on_target_acquire_update_ready (GObject *source_object, GAsyncResult *res, gpoin
     return;
   }
 
-  ms_os_update_set_state (version->os_update, MS_OS_UPDATE_STATE_FETCHING);
+  version->job_state = MS_OS_UPDATE_STATE_FETCHING;
   g_debug ("Getting proxy for %" G_GUINT64_FORMAT " %s", job_id, job_path);
   version->job_id = job_id;
   ms_dbus_sysupdate_job_proxy_new (g_dbus_proxy_get_connection (G_DBUS_PROXY (source_object)),
@@ -517,6 +624,27 @@ on_target_acquire_update_ready (GObject *source_object, GAsyncResult *res, gpoin
 
 
 static void
+acquire_update (Version *version)
+{
+  MsSystemdSysupdate *self = version->target->sysupdate;
+  /* We only know about the newest version. sysupdate1 allows the user
+   * to install that without creds */
+  const char *new_version = "";
+
+  /* Job ids start over when sysupdated restarts so don't match against old jobs */
+  g_hash_table_remove_all (self->finished_jobs);
+  ms_dbus_sysupdate_target_call_acquire (version->target->target,
+                                         new_version,
+                                         0,
+                                         G_DBUS_CALL_FLAGS_ALLOW_INTERACTIVE_AUTHORIZATION,
+                                         -1,
+                                         version->target->cancel,
+                                         on_target_acquire_update_ready,
+                                         version);
+}
+
+
+static void
 ms_systemd_sysupdate_fetch_update (MsOsUpdater        *updater,
                                    MsOsUpdate         *update,
                                    MsOsUpdateFlags     flags,
@@ -526,9 +654,6 @@ ms_systemd_sysupdate_fetch_update (MsOsUpdater        *updater,
 {
   MsSystemdSysupdate *self = MS_SYSTEMD_SYSUPDATE (updater);
   Version *version = g_object_get_data (G_OBJECT (update), "sysupdate-version");
-  /* We only know about the newest version. sysupdate1 allows the user
-   * to install that without creds */
-  const char *new_version = "";
   GTask *task;
 
   g_return_if_fail (version);
@@ -538,14 +663,8 @@ ms_systemd_sysupdate_fetch_update (MsOsUpdater        *updater,
   g_task_set_source_tag (task, ms_systemd_sysupdate_install_update);
   version->task = g_steal_pointer (&task);
 
-  ms_dbus_sysupdate_target_call_acquire (version->target->target,
-                                         new_version,
-                                         0,
-                                         G_DBUS_CALL_FLAGS_ALLOW_INTERACTIVE_AUTHORIZATION,
-                                         -1,
-                                         version->target->cancel,
-                                         on_target_acquire_update_ready,
-                                         version);
+  version->vacuumed = FALSE;
+  acquire_update (version);
 }
 
 
@@ -634,29 +753,6 @@ ms_systemd_sysupdate_list_features (MsOsUpdater        *updater,
 
 
 static void
-on_updatectl_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
-{
-  GSubprocess *updatectl = G_SUBPROCESS (source_object);
-  g_autoptr (GTask) task = G_TASK (user_data);
-  g_autofree char *stderr_buf = NULL;
-  g_autoptr (GError) err = NULL;
-
-  if (!g_subprocess_communicate_utf8_finish (updatectl, res, NULL, &stderr_buf, &err)) {
-    g_task_return_error (task, g_steal_pointer (&err));
-    return;
-  }
-
-  if (!g_subprocess_get_successful (updatectl)) {
-    g_task_return_new_error (task, G_IO_ERROR, G_IO_ERROR_FAILED, "%s",
-                             stderr_buf ? g_strstrip (stderr_buf) : "updatectl failed");
-    return;
-  }
-
-  g_task_return_boolean (task, TRUE);
-}
-
-
-static void
 ms_systemd_sysupdate_set_feature_enabled (MsOsUpdater        *updater,
                                           const char         *name,
                                           gboolean            enabled,
@@ -665,33 +761,14 @@ ms_systemd_sysupdate_set_feature_enabled (MsOsUpdater        *updater,
                                           gpointer            user_data)
 {
   MsSystemdSysupdate *self = MS_SYSTEMD_SYSUPDATE (updater);
-  g_autoptr (GSubprocess) updatectl = NULL;
+  const char *argv[] = { "updatectl", enabled ? "enable" : "disable", name, NULL };
   g_autoptr (GTask) task = NULL;
-  g_autoptr (GError) err = NULL;
 
   task = g_task_new (self, cancel, callback, user_data);
   g_task_set_source_tag (task, ms_systemd_sysupdate_set_feature_enabled);
 
   /* TODO: Use sysupdate's varlink API once available. */
-  /* This triggers an ugly polkit prompt atm */
-  updatectl = g_subprocess_new (G_SUBPROCESS_FLAGS_STDIN_PIPE |
-                                G_SUBPROCESS_FLAGS_STDOUT_SILENCE |
-                                G_SUBPROCESS_FLAGS_STDERR_PIPE,
-                                &err,
-                                "updatectl",
-                                enabled ? "enable" : "disable",
-                                name,
-                                NULL);
-  if (updatectl == NULL) {
-    g_task_return_error (task, g_steal_pointer (&err));
-    return;
-  }
-
-  g_subprocess_communicate_utf8_async (updatectl,
-                                       NULL,
-                                       cancel,
-                                       on_updatectl_ready,
-                                       g_steal_pointer (&task));
+  run_updatectl (task, argv);
 }
 
 
