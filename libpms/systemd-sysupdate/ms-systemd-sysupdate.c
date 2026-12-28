@@ -173,15 +173,20 @@ job_finished (Version *version, int status)
 {
   MsOsUpdateState state;
   g_autoptr (GTask) task = NULL;
+  g_autoptr (GTask) cancel_task = NULL;
 
   g_return_if_fail (G_IS_TASK (version->task));
   task = g_steal_pointer (&version->task);
+  cancel_task = g_steal_pointer (&version->cancel_task);
 
   /* Clear progress, etc */
   clear_job_state (version);
 
   state = ms_os_update_get_state (version->os_update);
-  if (status == 0) {
+  if (cancel_task && (status != 0 || state == MS_OS_UPDATE_STATE_FETCHING)) {
+    ms_os_update_set_state (version->os_update, MS_OS_UPDATE_STATE_READY);
+    g_task_return_new_error (task, G_IO_ERROR, G_IO_ERROR_CANCELLED, "Job canceled");
+  } else if (status == 0) {
     state = ms_os_update_get_state (version->os_update);
     if (state == MS_OS_UPDATE_STATE_FETCHING)
       state = MS_OS_UPDATE_STATE_FETCHED;
@@ -210,6 +215,9 @@ job_finished (Version *version, int status)
     ms_os_update_set_state (version->os_update, MS_OS_UPDATE_STATE_FAILED);
     g_task_return_error (task, err);
   }
+
+  if (cancel_task)
+    g_task_return_boolean (cancel_task, TRUE);
 }
 
 
@@ -276,10 +284,10 @@ ms_systemd_sysupdate_cancel_job (MsOsUpdater        *updater,
   g_return_if_fail (version);
   g_return_if_fail (version->job_id > 0);
   g_return_if_fail (MS_DBUS_SYSUPDATE_IS_JOB_PROXY (version->job_proxy));
+  g_return_if_fail (version->cancel_task == NULL);
 
   task = g_task_new (self, cancel, callback, user_data);
   g_task_set_source_tag (task, ms_systemd_sysupdate_cancel_job);
-  version->cancel_task = g_steal_pointer (&task);
 
   if (ms_os_update_get_state (update) != state) {
     GError *err;
@@ -290,6 +298,8 @@ ms_systemd_sysupdate_cancel_job (MsOsUpdater        *updater,
     g_task_return_error (task, g_steal_pointer (&err));
     return;
   }
+
+  version->cancel_task = g_steal_pointer (&task);
 
   ms_dbus_sysupdate_job_call_cancel (version->job_proxy,
                                      G_DBUS_CALL_FLAGS_ALLOW_INTERACTIVE_AUTHORIZATION,
@@ -314,6 +324,9 @@ on_job_cancel_ready (GObject *source_object, GAsyncResult *res, gpointer user_da
   if (!success) {
     if (!g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED)) {
       task = g_steal_pointer (&version->cancel_task);
+      /* Job finished meanwhile */
+      if (task == NULL)
+        return;
 
       if (g_dbus_error_is_remote_error (err) &&
           g_strcmp0 (g_dbus_error_get_remote_error (err),
@@ -331,11 +344,7 @@ on_job_cancel_ready (GObject *source_object, GAsyncResult *res, gpointer user_da
     return;
   }
 
-  ms_os_update_set_state (version->os_update, MS_OS_UPDATE_STATE_READY);
-  /* Job state itself will be cleared when handling `job-removed` */
-  task = g_steal_pointer (&version->cancel_task);
-  g_assert (g_task_get_source_tag (task) == ms_systemd_sysupdate_cancel_job);
-  g_task_return_boolean (task, TRUE);
+  /* The job is still shutting down, we're done when handling `job-removed` */
 }
 
 
