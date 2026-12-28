@@ -295,7 +295,9 @@ on_os_updater_cancel_fetch_update_ready (GObject      *source_object,
     return;
   }
 
+  self = MS_UPDATES_PANEL (user_data);
   g_debug ("Canceled fetch");
+  uninhibit (self);
 }
 
 
