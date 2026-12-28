@@ -1,0 +1,1620 @@
+# Latvian translation for phosh-mobile-settings.
+# This file is distributed under the same license as the phosh-mobile-settings package.
+#
+# Rihards Priedītis <rprieditis@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: phosh-mobile-settings main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/issues\n"
+"POT-Creation-Date: 2026-12-20 12:36+0000\n"
+"PO-Revision-Date: 2026-12-28 23:00+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
+"Language-Team: Latvian <translation-team-lv@googlegroups.com>\n"
+"Language: lv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==0 || (n%100>=11 && n%100<=19) ? 0 : n%10==1 && n%100!=11 ? 1 : 2);\n"
+
+#: data/mobi.phosh.MobileSettings.desktop.in:2 src/ui/ms-window.ui:6
+msgid "Mobile Settings"
+msgstr "Mobilie iestatījumi"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons. The list MUST also end with a semicolon.
+#: data/mobi.phosh.MobileSettings.desktop.in:12
+msgid "Mobile;Preferences;MobileSettings;Tweaks;"
+msgstr "Mobilais;Tālrunis;Iestatījumi;MobilieIestatījumi;Pielāgojumi;"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:4
+msgid "Phosh Mobile Settings"
+msgstr "Phosh mobilie iestatījumi"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:8
+msgid "This app allows you to configure some aspects of Phosh that would otherwise require command line usage."
+msgstr "Ar šo lietotni var konfigurēt dažus Phosh aspektus, kuriem citādi būtu jāizmanto komandrinda."
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:13
+msgid "Advanced settings for Mobile devices using Phosh"
+msgstr "Papildu iestatījumi mobilajām ierīcēm, kas izmanto Phosh"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:19
+msgid "Phosh developers"
+msgstr "Phosh izstrādātāji"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:40
+msgid "Available panels"
+msgstr "Pieejamie paneļi"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:44
+msgid "Compositor panel"
+msgstr "Kompozitora panelis"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:48
+msgid "Feedback panel"
+msgstr "Atgriezeniskās saites panelis"
+
+#: plugins/librem5/ms-plugin-librem5-panel.c:215
+#, c-format
+msgid "Critical temperature is %.2f°C"
+msgstr "Kritiskā temperatūra ir %.2f°C"
+
+#. Translators "Librem 5" is a smartphone model, usually no need to translate
+#. it
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:6 plugins/librem5/ui/ms-plugin-librem5-panel.ui:24
+msgid "Librem 5"
+msgstr "Librem 5"
+
+#. translators: U-boot is the brand of a bootloader
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:28
+msgid "U-Boot"
+msgstr "U-Boot"
+
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:40
+msgid "Suspend device"
+msgstr "Iesnaudināt ierīci"
+
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:42
+msgid "Suspend is experimental"
+msgstr "Iesnaudināšana ir eksperimentāla"
+
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:45
+msgid "suspend now"
+msgstr "iesnaudināt tūlīt"
+
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:60
+msgid "Temperatures"
+msgstr "Temperatūras"
+
+#. translators: The central processing unit of a smart phone
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:64
+msgid "CPU"
+msgstr "CPU"
+
+#. translators: The graphics processing unit of a smart phone
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:83
+msgid "GPU"
+msgstr "GPU"
+
+#. translators: The video processing unit of a smart phone
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:102
+msgid "VPU"
+msgstr "VPU"
+
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:120
+msgid "Fuel Gauge"
+msgstr "Uzlādes mērītājs"
+
+#: plugins/librem5/ui/ms-plugin-librem5-panel.ui:138
+msgid "Battery"
+msgstr "Baterija"
+
+#. Translators: Title for a dialog to add a new on-screen keyboard layout
+#. Translators: Label for a button that allows the user to add a new keyboard
+#. layout
+#: libpms/ms-osk-add-layout-dialog.ui:5 libpms/ms-osk-layout-prefs.ui:13
+msgid "Add Layout"
+msgstr "Pievienot izkārtojumu"
+
+#: libpms/ms-osk-add-layout-dialog.ui:14 src/ui/ms-osk-add-shortcut-dialog.ui:17 src/ui/ms-updates-panel.ui:127 src/ui/ms-updates-panel.ui:170
+msgid "Cancel"
+msgstr "Atcelt"
+
+#: libpms/ms-osk-add-layout-dialog.ui:20 src/ui/ms-osk-add-shortcut-dialog.ui:23
+msgid "Add"
+msgstr "Pievienot"
+
+#: libpms/ms-osk-add-layout-dialog.ui:40 src/ui/ms-lang-panel.ui:12 src/ui/ms-window.ui:318 src/ui/ms-window.ui:326
+msgid "Language"
+msgstr "Valoda"
+
+#: libpms/ms-osk-layout-prefs.ui:5
+msgctxt "on screen keyboard"
+msgid "Layouts"
+msgstr "Izkārtojumi"
+
+#. Translators: Message displayed when there are no keyboard layouts
+#. configured
+#: libpms/ms-osk-layout-prefs.ui:29
+msgid "No Layouts configured"
+msgstr "Nav konfigurēts neviens izkārtojums"
+
+#: libpms/ms-osk-layout-row.ui:26 src/ui/ms-plugin-row.ui:47
+msgid "More options…"
+msgstr "Vairāk opciju…"
+
+#: libpms/ms-osk-layout-row.ui:39 src/ui/ms-plugin-row.ui:60
+msgid "Move Up"
+msgstr "Pārvietot augšup"
+
+#: libpms/ms-osk-layout-row.ui:43 src/ui/ms-plugin-row.ui:64
+msgid "Move Down"
+msgstr "Pārvietot lejup"
+
+#: libpms/ms-osk-layout-row.ui:49
+msgid "Remove"
+msgstr "Noņemt"
+
+#: libpms/lang/ms-common-language.c:312
+msgid "Other…"
+msgstr "Cits…"
+
+#: libpms/lang/ms-language-chooser.ui:4
+msgid "Select Language"
+msgstr "Izvēlieties valodu"
+
+#: libpms/lang/ms-language-chooser.ui:15 src/ms-overview-panel.c:105 src/ui/ms-hidden-apps-dialog.ui:15
+msgid "_Cancel"
+msgstr "At_celt"
+
+#: libpms/lang/ms-language-chooser.ui:23 src/ui/ms-hidden-apps-dialog.ui:23
+msgid "_Select"
+msgstr "Izvēlētie_s"
+
+#: libpms/lang/ms-language-chooser.ui:44
+msgid "Language or country"
+msgstr "Valoda vai valsts"
+
+#: libpms/lang/ms-language-chooser.ui:68
+msgid "No languages found"
+msgstr "Nav atrasta neviena valoda"
+
+#: libpms/lang/ms-language-chooser.ui:79
+msgid "More…"
+msgstr "Vairāk…"
+
+#: libpms/lang/ms-util.c:130
+msgid "Today"
+msgstr "Šodien"
+
+#: libpms/lang/ms-util.c:134
+msgid "Yesterday"
+msgstr "Vakar"
+
+#. Translators: This is a date format string in the style of "Feb 24".
+#: libpms/lang/ms-util.c:142
+#, no-c-format
+msgid "%b %e"
+msgstr "%e. %b"
+
+#. Translators: This is a date format string in the style of "Feb 24, 2013".
+#: libpms/lang/ms-util.c:147
+msgid "%b %e, %Y"
+msgstr "%Y. gada %e. %b"
+
+#. TRANSLATORS: This is the datetime format in the style of
+#. "Aug 1, 10:10:10 PM", "Feb 24, 2013, 10:10:10 PM", "Today, 10:10:10 AM",
+#. and "Yesterday, 10:10:10 AM"
+#: libpms/lang/ms-util.c:166
+#, c-format
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+#: libpms/lang/ms-util.c:186
+#, c-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d stundu"
+msgstr[1] "%d stunda"
+msgstr[2] "%d stundas"
+
+#: libpms/lang/ms-util.c:187
+#, c-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d minūšu"
+msgstr[1] "%d minūte"
+msgstr[2] "%d minūtes"
+
+#: libpms/lang/ms-util.c:188
+#, c-format
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d sekunžu"
+msgstr[1] "%d sekunde"
+msgstr[2] "%d sekundes"
+
+#. 5 hours 2 minutes 12 seconds
+#: libpms/lang/ms-util.c:195
+#, c-format
+msgctxt "hours minutes seconds"
+msgid "%s %s %s"
+msgstr "%s %s %s"
+
+#. 5 hours 2 minutes
+#: libpms/lang/ms-util.c:200
+#, c-format
+msgctxt "hours minutes"
+msgid "%s %s"
+msgstr "%s %s"
+
+#. 5 hours
+#: libpms/lang/ms-util.c:205
+#, c-format
+msgctxt "hours"
+msgid "%s"
+msgstr "%s"
+
+#. 2 minutes 12 seconds
+#: libpms/lang/ms-util.c:213
+#, c-format
+msgctxt "minutes seconds"
+msgid "%s %s"
+msgstr "%s %s"
+
+#. 2 minutes
+#: libpms/lang/ms-util.c:218
+#, c-format
+msgctxt "minutes"
+msgid "%s"
+msgstr "%s"
+
+#. 0 seconds
+#: libpms/lang/ms-util.c:229
+msgid "0 seconds"
+msgstr "0 sekunžu"
+
+#: src/conf-tweaks/ms-tweaks-callback-handlers.c:61
+#, c-format
+msgid "Something went wrong: %s"
+msgstr "Kaut kas nogāja greizi: %s"
+
+#: src/conf-tweaks/ms-tweaks-preferences-page.c:479
+msgid "Authentication cancelled"
+msgstr "Autentifikācija ir atcelta"
+
+#. We had errors while running the commands, so inform the user of this.
+#: src/conf-tweaks/ms-tweaks-preferences-page.c:484
+#, c-format
+msgid "%i error occurred while saving"
+msgid_plural "%i errors occurred while saving"
+msgstr[0] "Saglabājot radās %i kļūdu"
+msgstr[1] "Saglabājot radās %i kļūda"
+msgstr[2] "Saglabājot radās %i kļūdas"
+
+#: src/conf-tweaks/ms-tweaks-preferences-page.c:903
+msgid "You need to authenticate as administrator to save some settings"
+msgstr "Lai saglabātu dažus iestatījumus, jāautentificējas kā administratoram"
+
+#: src/ms-alerts-panel.c:237
+msgid "Could not get list of cell broadcast messages"
+msgstr "Neizdevās iegūt šūnu apraides ziņojumu sarakstu"
+
+#: src/ms-application.c:37
+msgid "- Manage your mobile settings"
+msgstr "- Pārvaldiet savus mobilos iestatījumus"
+
+#. Translators: Replace "translator-credits" with your names, one name per
+#. line
+#: src/ms-application.c:548
+msgid "translator-credits"
+msgstr "Rihards Priedītis <rprieditis@gmail.com>"
+
+#: src/ms-audio-devices.c:179
+msgid "Media Volume"
+msgstr "Multivides skaļums"
+
+#: src/ms-audio-devices.c:182
+msgid "Notification Volume"
+msgstr "Paziņojumu skaļums"
+
+#: src/ms-audio-devices.c:185
+msgid "Voice Call Volume"
+msgstr "Balss zvanu skaļums"
+
+#: src/ms-audio-devices.c:188
+msgid "Ring Tone Volume"
+msgstr "Zvana signāla skaļums"
+
+#: src/ms-audio-devices.c:191
+msgid "Alarm Volume"
+msgstr "Modinātāja skaļums"
+
+#: src/ms-audio-devices.c:194
+msgid "Emergency Alerts Volume"
+msgstr "Ārkārtas brīdinājumu skaļums"
+
+#: src/ms-cb-message-row.c:114
+msgid "Message of unknown severity"
+msgstr "Nezināma svarīguma ziņojums"
+
+#: src/ms-feedback-panel.c:338
+msgid "Sound file does not exist"
+msgstr "Skaņas datne nepastāv"
+
+#: src/ms-feedback-panel.c:340
+msgid "Sound file is corrupt"
+msgstr "Skaņas datne ir bojāta"
+
+#: src/ms-feedback-panel.c:342
+msgid "Failed to play sound"
+msgstr "Neizdevās atskaņot skaņu"
+
+#: src/ms-feedback-panel.c:381
+#, c-format
+msgid "Playing %s"
+msgstr "Atskaņo %s"
+
+#. Translators: "low" categorizes notifications with minor importance
+#: src/ms-feedback-panel.c:579
+msgid "low"
+msgstr "zema"
+
+#. Translators: "normal" categorizes notifications with standard importance
+#: src/ms-feedback-panel.c:582
+msgid "normal"
+msgstr "parasta"
+
+#. Translators: "critical" categorizes notifications with urgent importance
+#: src/ms-feedback-panel.c:585
+msgid "critical"
+msgstr "kritiska"
+
+#. Translators: "none" is the default for notifications with no specified
+#. importance
+#: src/ms-feedback-panel.c:589
+msgid "none"
+msgstr "nav"
+
+#: src/ms-feedback-panel.c:1007
+msgid "Mobile Settings Volume Control"
+msgstr "Mobilo iestatījumu skaļuma vadība"
+
+#: src/ms-lang-panel.c:78
+msgid "Failed to set system locale"
+msgstr "Neizdevās iestatīt sistēmas lokāli"
+
+#: src/ms-lockscreen-panel.c:62
+msgid "Failed to set lockscreen wallpaper"
+msgstr "Neizdevās iestatīt slēgšanas ekrāna fona attēlu"
+
+#: src/ms-panel.c:56
+msgid "Copied to clipboard"
+msgstr "Nokopēts starpliktuvē"
+
+#: src/ms-osk-panel.c:549
+msgid "Shortcuts reset to defaults"
+msgstr "Saīsnes atiestatītas uz noklusējumu"
+
+#. Translators: This reverts resetting keyboard shortcuts to defaults
+#: src/ms-osk-panel.c:559
+msgctxt "undo shortcuts"
+msgid "_Undo"
+msgstr "_Atsaukt"
+
+#. Translators: The default completer
+#: src/ms-osk-panel.c:816
+msgid "Default"
+msgstr "Noklusējuma"
+
+#: src/ms-osk-panel.c:817
+msgid "The default completer selected by the OSK"
+msgstr "Ekrāna tastatūras izvēlētais noklusējuma pabeidzējs"
+
+#: src/ms-osk-panel.c:820
+msgid "No information available for this completer"
+msgstr "Par šo pabeidzēju nav pieejama informācija"
+
+#: src/ms-overview-panel.c:59
+#, c-format
+msgid "%u App Made Visible Again"
+msgid_plural "%u Apps Made Visible Again"
+msgstr[0] "%u lietotņu atkal ir redzamas"
+msgstr[1] "%u lietotne atkal ir redzama"
+msgstr[2] "%u lietotnes atkal ir redzamas"
+
+#: src/ms-overview-panel.c:99
+msgid "Reset favorites?"
+msgstr "Vai atiestatīt izlasi?"
+
+#: src/ms-overview-panel.c:102
+msgid "Reset list of favorite applications to the default?"
+msgstr "Vai atiestatīt izlases lietotņu sarakstu uz noklusējumu?"
+
+#: src/ms-overview-panel.c:106
+msgid "_Reset"
+msgstr "_Atiestatīt"
+
+#: src/ms-overview-panel.c:361
+msgid "Failed to set wallpaper for overview"
+msgstr "Neizdevās iestatīt pārskata fona attēlu"
+
+#. Translators: "Normal" represents the standard or default orientation
+#: src/ms-sensor-panel.c:93
+msgid "Normal"
+msgstr "Parasta"
+
+#. Translators: "Bottom up" indicates the orientation is flipped vertically
+#: src/ms-sensor-panel.c:96
+msgid "Bottom up"
+msgstr "Apgriezta otrādi"
+
+#. Translators: "Left up" indicates the orientation of a device with left side
+#. up
+#: src/ms-sensor-panel.c:99
+msgid "Left up"
+msgstr "Kreisā puse augšā"
+
+#. Translators: "Right up" indicates the orientation of a device with right
+#. side up
+#: src/ms-sensor-panel.c:102
+msgid "Right up"
+msgstr "Labā puse augšā"
+
+#. Translators: "Undefined" is shown when the orientation of the device is not
+#. recognized
+#: src/ms-sensor-panel.c:105
+msgid "Undefined"
+msgstr "Nenoteikta"
+
+#. Translators: "Near" indicates proximity close to the sensor
+#. * "Far" indicates some distance from the sensor
+#: src/ms-sensor-panel.c:142
+msgid "Near"
+msgstr "Tuvu"
+
+#: src/ms-sensor-panel.c:142
+msgid "Far"
+msgstr "Tālu"
+
+#: src/ms-sensor-panel.c:260
+msgid "Updating…"
+msgstr "Atjaunina…"
+
+#. Translators: "Not available" indicates that the proximity sensor data is
+#. unavailable
+#: src/ms-sensor-panel.c:277
+msgctxt "proximity sensor data"
+msgid "Not available"
+msgstr "Nav pieejams"
+
+#. Translators: "Not available" indicates that the light sensor data is
+#. unavailable
+#: src/ms-sensor-panel.c:279
+msgctxt "light sensor data"
+msgid "Not available"
+msgstr "Nav pieejams"
+
+#. Translators: "Not available" indicates that the accelerometer sensor data
+#. is unavailable
+#: src/ms-sensor-panel.c:281
+msgctxt "accelerometer sensor data"
+msgid "Not available"
+msgstr "Nav pieejams"
+
+#. Translators: "Custom" is the name of a user-defined sound theme
+#: src/ms-sound-row.c:130
+msgid "Custom"
+msgstr "Pielāgots"
+
+#: src/ms-sound-row.c:311
+msgid "Choose sound file"
+msgstr "Izvēlieties skaņas datni"
+
+#. Translators: %s is a OS version number like 0.20260614
+#: src/ms-updates-panel.c:169
+#, c-format
+msgid "Update to %s"
+msgstr "Atjaunināt uz %s"
+
+#: src/ms-updates-panel.c:203 src/ms-updates-panel.c:241
+#, c-format
+msgid "OS update failed: %s"
+msgstr "OS atjaunināšana neizdevās: %s"
+
+#: src/ms-updates-panel.c:291
+#, c-format
+msgid "Canceling OS update failed: %s"
+msgstr "OS atjaunināšanas atcelšana neizdevās: %s"
+
+#: src/ms-updates-panel.c:354
+msgid "OS Update already in progress"
+msgstr "OS atjaunināšana jau notiek"
+
+#. Translators %s is an os version number like 0.20260614
+#: src/ms-updates-panel.c:362
+#, c-format
+msgid "Updating to %s…"
+msgstr "Atjaunina uz %s…"
+
+#: src/ms-updates-panel.c:382
+msgid "OS update in progress"
+msgstr "Notiek OS atjaunināšana"
+
+#: src/ms-updates-panel.c:416
+#, c-format
+msgid "Changing OS feature failed: %s"
+msgstr "OS iespējas mainīšana neizdevās: %s"
+
+#: src/ms-updates-panel.c:473
+msgid "Documentation"
+msgstr "Dokumentācija"
+
+#: src/ms-updates-panel.c:518
+msgid "Failed to get OS features"
+msgstr "Neizdevās iegūt OS iespējas"
+
+#. Translators: "Full" represents the feedback profile with maximum haptic,
+#. led and sounds
+#: src/ms-util.c:170
+msgid "Full"
+msgstr "Pilns"
+
+#. Translators: "Quiet" represents a feedback profile with haptic and LED
+#: src/ms-util.c:173
+msgid "Quiet"
+msgstr "Kluss"
+
+#. Translators: "Silent" represents a feedback profile with LED only
+#: src/ms-util.c:176
+msgid "Silent"
+msgstr "Bez skaņas"
+
+#: src/ms-util.c:292
+msgid "Choose Wallpaper"
+msgstr "Izvēlieties fona attēlu"
+
+#: src/ms-window.c:227
+msgid "Configurable Tweaks"
+msgstr "Konfigurējami pielāgojumi"
+
+#: src/ms-window.c:265
+msgid "Device"
+msgstr "Ierīce"
+
+#: src/ui/ms-about-panel.ui:21
+msgid "Phosh logo"
+msgstr "Phosh logotips"
+
+#: src/ui/ms-about-panel.ui:32
+msgid "Phosh Version"
+msgstr "Phosh versija"
+
+#: src/ui/ms-about-panel.ui:40
+msgid "Operating System"
+msgstr "Operētājsistēma"
+
+#: src/ui/ms-about-panel.ui:48
+msgid "Operating System Version"
+msgstr "Operētājsistēmas versija"
+
+#: src/ui/ms-about-panel.ui:56
+msgid "Hardware Model"
+msgstr "Aparatūras modelis"
+
+#: src/ui/ms-about-panel.ui:78
+msgid "Support Phosh"
+msgstr "Atbalstīt Phosh"
+
+#: src/ui/ms-about-panel.ui:79
+msgid "Your donations make our work possible"
+msgstr "Mūsu darbu dara iespējamu jūsu ziedojumi"
+
+#: src/ui/ms-about-panel.ui:82
+msgid "D_onate"
+msgstr "Zie_dot"
+
+#: src/ui/ms-about-panel.ui:112
+msgid "Serial Number"
+msgstr "Sērijas numurs"
+
+#: src/ui/ms-about-panel.ui:123
+msgid "Copy serial number"
+msgstr "Kopēt sērijas numuru"
+
+#: src/ui/ms-alerts-panel.ui:15
+msgid "Unable To Receive Alerts"
+msgstr "Nevar saņemt brīdinājumus"
+
+#: src/ui/ms-alerts-panel.ui:16
+msgid "Cannot receive Emergency Alerts on this device as no usable cellular modem is detected."
+msgstr "Šajā ierīcē nevar saņemt ārkārtas brīdinājumus, jo nav atrasts neviens izmantojams mobilā tīkla modems."
+
+#: src/ui/ms-alerts-panel.ui:28
+msgid "Emergency and Governmental Alerts"
+msgstr "Ārkārtas un valdības brīdinājumi"
+
+#: src/ui/ms-alerts-panel.ui:31
+msgid "Extreme Threat Alerts"
+msgstr "Ārkārtēju draudu brīdinājumi"
+
+#: src/ui/ms-alerts-panel.ui:33
+msgid "Display alerts for extreme threats to life and safety"
+msgstr "Rādīt brīdinājumus par ārkārtējiem draudiem dzīvībai un drošībai"
+
+#: src/ui/ms-alerts-panel.ui:39
+msgid "Severe Threat Alerts"
+msgstr "Nopietnu draudu brīdinājumi"
+
+#: src/ui/ms-alerts-panel.ui:41
+msgid "Display alerts for severe threats to life and safety"
+msgstr "Rādīt brīdinājumus par nopietniem draudiem dzīvībai un drošībai"
+
+#: src/ui/ms-alerts-panel.ui:47
+msgid "Public Safety Alerts"
+msgstr "Sabiedrības drošības brīdinājumi"
+
+#: src/ui/ms-alerts-panel.ui:49
+msgid "Show recommended actions to take in situations with a risk to safety"
+msgstr "Rādīt ieteicamās darbības situācijās, kas apdraud drošību"
+
+#: src/ui/ms-alerts-panel.ui:55
+msgid "Test alerts"
+msgstr "Pārbaudes brīdinājumi"
+
+#: src/ui/ms-alerts-panel.ui:57
+msgid "Show periodic messages to test the alert system"
+msgstr "Rādīt periodiskus ziņojumus, ar kuriem pārbauda brīdināšanas sistēmu"
+
+#: src/ui/ms-alerts-panel.ui:63
+msgid "Amber alerts"
+msgstr "AMBER brīdinājumi"
+
+#: src/ui/ms-alerts-panel.ui:65
+msgid "Show messages about child abduction emergencies"
+msgstr "Rādīt ziņojumus par bērnu nolaupīšanas gadījumiem"
+
+#: src/ui/ms-alerts-panel.ui:74
+msgid "History of Emergency and Governmental Alerts"
+msgstr "Ārkārtas un valdības brīdinājumu vēsture"
+
+#: src/ui/ms-alerts-panel.ui:80
+msgid "No emergency alerts yet"
+msgstr "Ārkārtas brīdinājumu vēl nav"
+
+#: src/ui/ms-audio-device-row.ui:32
+msgid "Volume"
+msgstr "Skaļums"
+
+#: src/ui/ms-compositor-panel.ui:11
+msgid "Scaling down of running applications"
+msgstr "Darbojošos lietotņu samazināšana"
+
+#: src/ui/ms-compositor-panel.ui:12
+msgid "Only enable this for broken apps that don't fit the screen"
+msgstr "Iespējojiet to tikai nepareizi izveidotām lietotnēm, kas neietilpst ekrānā"
+
+#: src/ui/ms-compositor-panel.ui:25
+msgid "Scale down all applications"
+msgstr "Samazināt visas lietotnes"
+
+#: src/ui/ms-compositor-panel.ui:26
+msgid "Forcibly scale down all applications. Only use this as a last resort."
+msgstr "Piespiedu kārtā samazināt visas lietotnes. Izmantojiet to tikai kā pēdējo līdzekli."
+
+#: src/ui/ms-compositor-panel.ui:29
+msgid "Scale down all apps"
+msgstr "Samazināt visas lietotnes"
+
+#. Translators: setting to scale down all applications
+#. Translators: setting to scale down a single application
+#: src/ui/ms-compositor-panel.ui:36 src/ui/ms-scale-to-fit-row.ui:12
+msgctxt "scale to fit setting"
+msgid "Enabled"
+msgstr "Iespējots"
+
+#: src/ui/ms-convergence-panel.ui:15
+msgid "No known docks detected"
+msgstr "Nav konstatēta neviena zināma dokstacija"
+
+#: src/ui/ms-convergence-panel.ui:29
+msgid "Map built-in touch screen"
+msgstr "Piesaistīt iebūvēto skārienekrānu"
+
+#. Translators: setting to map built-in touch screen
+#: src/ui/ms-convergence-panel.ui:36
+msgctxt "touch setting"
+msgid "Enabled"
+msgstr "Iespējots"
+
+#: src/ui/ms-features-panel.ui:11
+msgid "Experimental Features"
+msgstr "Eksperimentālās iespējas"
+
+#: src/ui/ms-features-panel.ui:12
+msgid "Features not yet deemed fully stable"
+msgstr "Iespējas, kas vēl nav uzskatāmas par pilnīgi stabilām"
+
+#: src/ui/ms-features-panel.ui:16
+msgid "Emergency Calls"
+msgstr "Ārkārtas zvani"
+
+#: src/ui/ms-features-panel.ui:17
+msgid "Enable emergency calls. Please only enable this if you safely can ensure that it's working with your provider."
+msgstr "Iespējot ārkārtas zvanus. Lūdzu, iespējojiet to tikai tad, ja varat droši pārliecināties, ka tas darbojas ar jūsu operatoru."
+
+#. Translators: setting to enable emergency calls
+#: src/ui/ms-features-panel.ui:24
+msgctxt "emergency calls setting"
+msgid "Enabled"
+msgstr "Iespējoti"
+
+#: src/ui/ms-features-panel.ui:32
+msgid "Enable suspend via the system menu"
+msgstr "Iespējot iesnaudināšanu no sistēmas izvēlnes"
+
+#: src/ui/ms-features-panel.ui:34
+msgid "Please only enable this if you're aware of the limitations like data connection loss or missed alarms"
+msgstr "Lūdzu, iespējojiet to tikai tad, ja zināt par ierobežojumiem, piemēram, datu savienojuma zudumu vai nokavētiem modinātājiem"
+
+#. Translators: setting to enable suspend via the system menu
+#: src/ui/ms-features-panel.ui:40
+msgctxt "suspend setting"
+msgid "Enabled"
+msgstr "Iespējota"
+
+#: src/ui/ms-feedback-panel.ui:11
+msgid "Sound Settings"
+msgstr "Skaņas iestatījumi"
+
+#: src/ui/ms-feedback-panel.ui:15
+msgid "Play sound on adjusting volume sliders"
+msgstr "Atskaņot skaņu, pielāgojot skaļuma slīdņus"
+
+#: src/ui/ms-feedback-panel.ui:31
+msgid "Feedback Settings"
+msgstr "Atgriezeniskās saites iestatījumi"
+
+#: src/ui/ms-feedback-panel.ui:34
+msgid "Feedback profile"
+msgstr "Atgriezeniskās saites profils"
+
+#: src/ui/ms-feedback-panel.ui:35
+msgid "The global maximum feedback profile"
+msgstr "Globālais maksimālais atgriezeniskās saites profils"
+
+#: src/ui/ms-feedback-panel.ui:50
+msgid "Prefer flash"
+msgstr "Dot priekšroku zibspuldzei"
+
+#: src/ui/ms-feedback-panel.ui:51
+msgid "Prefer camera flash over status LED when available"
+msgstr "Ja pieejama, statusa LED vietā izmantot kameras zibspuldzi"
+
+#: src/ui/ms-feedback-panel.ui:57
+msgid "Silence by volume button press"
+msgstr "Apklusināt ar skaļuma pogu"
+
+#: src/ui/ms-feedback-panel.ui:58
+msgid "When locked put the phone in silent mode when pressing the button that lowers the volume on incoming calls"
+msgstr "Kad tālrunis ir slēgts, ienākoša zvana laikā nospiežot skaļuma samazināšanas pogu, pārslēgt tālruni klusuma režīmā"
+
+#. Translators: Strength of the haptic motor
+#: src/ui/ms-feedback-panel.ui:64
+msgid "Haptic strength"
+msgstr "Vibrācijas stiprums"
+
+#: src/ui/ms-feedback-panel.ui:65
+msgid "Maximum haptic feedback strength percentage"
+msgstr "Maksimālais vibrācijas stiprums procentos"
+
+#: src/ui/ms-feedback-panel.ui:84
+msgid "Per Application settings"
+msgstr "Lietotņu iestatījumi"
+
+#: src/ui/ms-feedback-panel.ui:97 src/ui/ms-window.ui:161
+msgid "Sounds"
+msgstr "Skaņas"
+
+#: src/ui/ms-feedback-panel.ui:98
+msgid "The sound to use for certain events"
+msgstr "Noteiktiem notikumiem izmantojamā skaņa"
+
+#: src/ui/ms-feedback-panel.ui:112
+msgid "Phone Calls"
+msgstr "Tālruņa zvani"
+
+#: src/ui/ms-feedback-panel.ui:124
+msgid "SMS"
+msgstr "SMS"
+
+#: src/ui/ms-feedback-panel.ui:136 src/ui/ms-feedback-panel.ui:205
+msgid "Instant Messages"
+msgstr "Tūlītējie ziņojumi"
+
+#: src/ui/ms-feedback-panel.ui:149
+msgid "Alarm Clock"
+msgstr "Modinātājs"
+
+#: src/ui/ms-feedback-panel.ui:160
+msgid "Screen Wakeup"
+msgstr "Ekrāna pamodināšana"
+
+#: src/ui/ms-feedback-panel.ui:163
+msgid "Notification urgency that lights up the screen"
+msgstr "Paziņojuma steidzamība, kas ieslēdz ekrānu"
+
+#: src/ui/ms-feedback-panel.ui:181
+msgid "Notification categories that wake up the screen independent from their urgency"
+msgstr "Paziņojumu kategorijas, kas pamodina ekrānu neatkarīgi no steidzamības"
+
+#: src/ui/ms-feedback-panel.ui:184
+msgid "Calls"
+msgstr "Zvani"
+
+#: src/ui/ms-feedback-panel.ui:185
+msgid "A generic audio or video call notification"
+msgstr "Vispārīgs audio vai video zvana paziņojums"
+
+#: src/ui/ms-feedback-panel.ui:191
+msgid "Device events"
+msgstr "Ierīces notikumi"
+
+#: src/ui/ms-feedback-panel.ui:192
+msgid "A generic device-related notification"
+msgstr "Vispārīgs ar ierīci saistīts paziņojums"
+
+#: src/ui/ms-feedback-panel.ui:198
+msgid "Emails"
+msgstr "E-pasta vēstules"
+
+#: src/ui/ms-feedback-panel.ui:199
+msgid "A generic e-mail-related notification"
+msgstr "Vispārīgs ar e-pastu saistīts paziņojums"
+
+#: src/ui/ms-feedback-panel.ui:206
+msgid "A generic instant message-related notification"
+msgstr "Vispārīgs ar tūlītējo ziņojumu saistīts paziņojums"
+
+#: src/ui/ms-feedback-panel.ui:212
+msgid "Network events"
+msgstr "Tīkla notikumi"
+
+#: src/ui/ms-feedback-panel.ui:213
+msgid "A generic network notification"
+msgstr "Vispārīgs tīkla paziņojums"
+
+#. Translators: "presence change" means coming online or going offline,
+#. like in an instant messenger.
+#: src/ui/ms-feedback-panel.ui:221
+msgid "Presence changes"
+msgstr "Klātbūtnes izmaiņas"
+
+#: src/ui/ms-feedback-panel.ui:222
+msgid "A generic presence change notification"
+msgstr "Vispārīgs klātbūtnes izmaiņu paziņojums"
+
+#: src/ui/ms-feedback-panel.ui:228
+msgid "File transfers"
+msgstr "Datņu pārsūtīšana"
+
+#: src/ui/ms-feedback-panel.ui:229
+msgid "A generic file transfer or download notification"
+msgstr "Vispārīgs datņu pārsūtīšanas vai lejupielādes paziņojums"
+
+#: src/ui/ms-hidden-app-row.ui:5 src/ui/ms-scale-to-fit-row.ui:5
+msgid "Application"
+msgstr "Lietotne"
+
+#: src/ui/ms-hidden-apps-dialog.ui:4
+msgid "Hidden Apps"
+msgstr "Paslēptās lietotnes"
+
+#: src/ui/ms-hidden-apps-dialog.ui:83
+msgid "No Apps are Currently Hidden"
+msgstr "Pašlaik nav paslēptu lietotņu"
+
+#: src/ui/ms-lang-panel.ui:13
+msgid "The language of the user interface"
+msgstr "Lietotāja saskarnes valoda"
+
+#: src/ui/ms-lang-panel.ui:16
+msgid "_Language"
+msgstr "_Valoda"
+
+#: src/ui/ms-lang-panel.ui:41
+msgid "Language change requires logout or restart"
+msgstr "Valodas maiņai nepieciešams izrakstīties vai pārstartēt ierīci"
+
+#: src/ui/ms-lang-panel.ui:42
+msgid "Logout"
+msgstr "Izrakstīties"
+
+#: src/ui/ms-lockscreen-panel.ui:12
+msgid "Locking and unlocking"
+msgstr "Slēgšana un atslēgšana"
+
+#: src/ui/ms-lockscreen-panel.ui:16
+msgid "Shuffle keypad"
+msgstr "Sajaukt cipartastatūru"
+
+#: src/ui/ms-lockscreen-panel.ui:17
+msgid "Whether to shuffle the numbers on the keypad"
+msgstr "Vai sajaukt ciparus cipartastatūrā"
+
+#: src/ui/ms-lockscreen-panel.ui:23
+msgid "Require authentication to unlock"
+msgstr "Pieprasīt autentifikāciju, lai atslēgtu"
+
+#: src/ui/ms-lockscreen-panel.ui:24
+msgid "Require typing PIN or password to unlock the device"
+msgstr "Pieprasīt PIN vai paroles ievadīšanu, lai atslēgtu ierīci"
+
+#: src/ui/ms-lockscreen-panel.ui:30
+msgid "Automatic screen lock delay"
+msgstr "Automātiskās ekrāna slēgšanas aizture"
+
+#: src/ui/ms-lockscreen-panel.ui:31
+msgid "Seconds from screen blank to screen lock"
+msgstr "Sekundes no ekrāna satumšošanas līdz ekrāna slēgšanai"
+
+#: src/ui/ms-lockscreen-panel.ui:50 src/ui/ms-overview-panel.ui:92
+msgid "Background"
+msgstr "Fons"
+
+#: src/ui/ms-lockscreen-panel.ui:56 src/ui/ms-overview-panel.ui:98
+msgid "_Select Wallpaper…"
+msgstr "I_zvēlēties fona attēlu…"
+
+#: src/ui/ms-lockscreen-panel.ui:68 src/ui/ms-overview-panel.ui:110
+msgid "Use wallpaper"
+msgstr "Izmantot fona attēlu"
+
+#: src/ui/ms-lockscreen-panel.ui:69 src/ui/ms-overview-panel.ui:111
+msgid "Whether to show a colorful wallpaper"
+msgstr "Vai rādīt krāsainu fona attēlu"
+
+#: src/ui/ms-lockscreen-panel.ui:77 src/ui/ms-window.ui:205
+msgid "Widgets"
+msgstr "Logrīki"
+
+#: src/ui/ms-lockscreen-panel.ui:78
+msgid "Additional widgets for the lock screen"
+msgstr "Papildu logrīki slēgšanas ekrānam"
+
+#. Translators: Title for a dialog to add a new on-screen keyboard shortcut
+#. Translators: Label for a button that allows the user to add a new keyboard
+#. shortcut
+#: src/ui/ms-osk-add-shortcut-dialog.ui:7 src/ui/ms-osk-panel.ui:168
+msgid "Add Shortcut"
+msgstr "Pievienot saīsni"
+
+#: src/ui/ms-osk-add-shortcut-dialog.ui:44
+msgid "Choose Shortcut Modifiers"
+msgstr "Izvēlieties saīsnes modificētājtaustiņus"
+
+#: src/ui/ms-osk-add-shortcut-dialog.ui:129
+msgid "Choose Shortcut Key"
+msgstr "Izvēlieties saīsnes taustiņu"
+
+#: src/ui/ms-osk-add-shortcut-dialog.ui:140
+msgid "Enter Shortcut Key"
+msgstr "Ievadiet saīsnes taustiņu"
+
+#: src/ui/ms-osk-add-shortcut-dialog.ui:141
+msgid "Type a key such as letters (like C or V), etc."
+msgstr "Ierakstiet taustiņu, piemēram, burtu (C, V u. c.)."
+
+#: src/ui/ms-osk-add-shortcut-dialog.ui:144
+msgid "_Shortcut Key"
+msgstr "_Saīsnes taustiņš"
+
+#: src/ui/ms-osk-add-shortcut-dialog.ui:167
+msgid "Shortcut Preview"
+msgstr "Saīsnes priekšskatījums"
+
+#: src/ui/ms-osk-panel.ui:13
+msgid "Enable _On Screen Keyboard"
+msgstr "Iespējot _ekrāna tastatūru"
+
+#: src/ui/ms-osk-panel.ui:14
+msgid "Whether to show the on screen keyboard when needed"
+msgstr "Vai vajadzības gadījumā rādīt ekrāna tastatūru"
+
+#: src/ui/ms-osk-panel.ui:20
+msgid "Unfold long-press"
+msgstr "Atvēršana ar ilgo nospiešanu"
+
+#: src/ui/ms-osk-panel.ui:21
+msgid "How long to press the center of the home bar to unfold the on screen keyboard"
+msgstr "Cik ilgi jātur nospiests sākuma joslas vidus, lai atvērtu ekrāna tastatūru"
+
+#. Translators: abbreviation for less than or equal to 0.5 second interval of
+#. time
+#: src/ui/ms-osk-panel.ui:26
+msgid "short"
+msgstr "īss"
+
+#. Translators: abbreviation for 1 second interval of time
+#: src/ui/ms-osk-panel.ui:28
+msgctxt "press interval"
+msgid "normal"
+msgstr "parasts"
+
+#. Translators: abbreviation for greater than or equal to 1.5 second interval
+#. of time
+#: src/ui/ms-osk-panel.ui:30
+msgid "long"
+msgstr "ilgs"
+
+#: src/ui/ms-osk-panel.ui:38
+msgid "Ignore hardware keyboard"
+msgstr "Ignorēt aparatūras tastatūru"
+
+#: src/ui/ms-osk-panel.ui:39
+msgid "Whether to show the on screen keyboard when a physical keyboard is present"
+msgstr "Vai rādīt ekrāna tastatūru, kad ir pieejama fiziskā tastatūra"
+
+#: src/ui/ms-osk-panel.ui:46
+msgid "Key indicator popup"
+msgstr "Taustiņa indikatora uznirstošais lodziņš"
+
+#: src/ui/ms-osk-panel.ui:47
+msgid "Whether to show a popover indicating the currently pressed key"
+msgstr "Vai rādīt uznirstošo lodziņu ar pašlaik nospiesto taustiņu"
+
+#: src/ui/ms-osk-panel.ui:59
+msgid "Keyboard height in portrait mode"
+msgstr "Tastatūras augstums portreta režīmā"
+
+#: src/ui/ms-osk-panel.ui:60
+msgid "When the screen is taller than wide"
+msgstr "Kad ekrāna augstums ir lielāks par platumu"
+
+#: src/ui/ms-osk-panel.ui:76
+msgid "Keyboard height in landscape mode"
+msgstr "Tastatūras augstums ainavas režīmā"
+
+#: src/ui/ms-osk-panel.ui:77
+msgid "When the screen is wider than tall"
+msgstr "Kad ekrāna platums ir lielāks par augstumu"
+
+#: src/ui/ms-osk-panel.ui:101 src/ui/ms-window.ui:184
+msgid "Scaling"
+msgstr "Mērogošana"
+
+#: src/ui/ms-osk-panel.ui:104
+msgid "Keep physical size constant"
+msgstr "Saglabāt nemainīgu fizisko izmēru"
+
+#: src/ui/ms-osk-panel.ui:105
+msgid "Ensure OSK is large enough in high screen resolutions"
+msgstr "Nodrošināt, ka ekrāna tastatūra ir pietiekami liela arī augstas izšķirtspējas ekrānos"
+
+#: src/ui/ms-osk-panel.ui:111
+msgid "Add empty space below keys"
+msgstr "Pievienot tukšu vietu zem taustiņiem"
+
+#: src/ui/ms-osk-panel.ui:112
+msgid "Whether to add an empty area below the OSK's keys to shift it upward."
+msgstr "Vai zem ekrāna tastatūras taustiņiem pievienot tukšu apgabalu, lai to paceltu augstāk."
+
+#: src/ui/ms-osk-panel.ui:122
+msgid "Text Completion"
+msgstr "Teksta pabeigšana"
+
+#: src/ui/ms-osk-panel.ui:125
+msgid "Opportunistic word completion"
+msgstr "Vārdu pabeigšana, kad tā noder"
+
+#: src/ui/ms-osk-panel.ui:126
+msgid "Enable word completion when the app indicates it is useful"
+msgstr "Iespējot vārdu pabeigšanu, kad lietotne norāda, ka tā ir noderīga"
+
+#: src/ui/ms-osk-panel.ui:133
+msgid "Toggle via OSK menu"
+msgstr "Pārslēgt ekrāna tastatūras izvēlnē"
+
+#: src/ui/ms-osk-panel.ui:134
+msgid "Allow to toggle word completion via the keyboard's menu button"
+msgstr "Ļaut pārslēgt vārdu pabeigšanu ar tastatūras izvēlnes pogu"
+
+#: src/ui/ms-osk-panel.ui:140
+msgid "Default Completer"
+msgstr "Noklusējuma pabeidzējs"
+
+#: src/ui/ms-osk-panel.ui:141
+msgid "The default completion engine to use"
+msgstr "Izmantojamais noklusējuma pabeigšanas dzinis"
+
+#. Translators: Space is the ' ' character here
+#: src/ui/ms-osk-panel.ui:150
+msgid "Handle space around punctuation characters"
+msgstr "Pārvaldīt atstarpes ap pieturzīmēm"
+
+#. Translators: Space is the ' ' character here
+#: src/ui/ms-osk-panel.ui:152
+msgid "This also swaps the space and punctuation characters after word completion"
+msgstr "Tas arī samaina vietām atstarpi un pieturzīmi pēc vārda pabeigšanas"
+
+#: src/ui/ms-osk-panel.ui:160
+msgid "Terminal Layout"
+msgstr "Termināļa izkārtojums"
+
+#: src/ui/ms-osk-panel.ui:179
+msgid "Shortcuts"
+msgstr "Saīsnes"
+
+#: src/ui/ms-osk-panel.ui:180
+msgid "The shortcuts available in the shortcuts bar"
+msgstr "Saīšņu joslā pieejamās saīsnes"
+
+#: src/ui/ms-osk-panel.ui:188
+msgid "Reset to default"
+msgstr "Atiestatīt uz noklusējumu"
+
+#: src/ui/ms-osk-panel.ui:189
+msgid "Reset the shortcut bar to its default layout"
+msgstr "Atiestatīt saīšņu joslu uz noklusējuma izkārtojumu"
+
+#: src/ui/ms-overview-panel.ui:11 src/ui/ms-window.ui:139
+msgid "Favorites"
+msgstr "Izlase"
+
+#: src/ui/ms-overview-panel.ui:20
+msgid "Organize Favorites"
+msgstr "Kārtot izlasi"
+
+#: src/ui/ms-overview-panel.ui:21
+msgid "Drag and drop the apps below to rearrange your favorite apps"
+msgstr "Velciet un nometiet tālāk redzamās lietotnes, lai pārkārtotu izlasi"
+
+#: src/ui/ms-overview-panel.ui:46
+msgid "Reset Favorites"
+msgstr "Atiestatīt izlasi"
+
+#: src/ui/ms-overview-panel.ui:47
+msgid "Set list of favorite apps back to the default"
+msgstr "Iestatīt izlases lietotņu sarakstu atpakaļ uz noklusējumu"
+
+#: src/ui/ms-overview-panel.ui:51
+msgid "Reset"
+msgstr "Atiestatīt"
+
+#: src/ui/ms-overview-panel.ui:62
+msgid "App Filtering and Hiding"
+msgstr "Lietotņu filtrēšana un paslēpšana"
+
+#: src/ui/ms-overview-panel.ui:65
+msgid "Set Application Filter Mode"
+msgstr "Iestatīt lietotņu filtra režīmu"
+
+#: src/ui/ms-overview-panel.ui:66
+msgid "Show only mobile apps in the overview"
+msgstr "Pārskatā rādīt tikai mobilās lietotnes"
+
+#: src/ui/ms-overview-panel.ui:72
+msgid "_Manage Hidden Apps"
+msgstr "Pārvaldīt pa_slēptās lietotnes"
+
+#: src/ui/ms-overview-panel.ui:73
+msgid "Make apps you disabled in the overview visible again"
+msgstr "Padarīt pārskatā atspējotās lietotnes atkal redzamas"
+
+#: src/ui/ms-panel-switcher.ui:11
+msgid "No Matching Panels"
+msgstr "Nav atbilstošu paneļu"
+
+#: src/ui/ms-panel-switcher.ui:12
+msgid "Try a different search"
+msgstr "Mēģiniet meklēt citādi"
+
+#: src/ui/ms-sensor-panel.ui:16
+msgid "No Sensors found"
+msgstr "Nav atrasts neviens sensors"
+
+#: src/ui/ms-sensor-panel.ui:17
+msgid "Either there are no sensors installed on your device or they are disabled by a killswitch."
+msgstr "Ierīcē nav uzstādīts neviens sensors, vai arī tie ir atspējoti ar fizisko slēdzi."
+
+#: src/ui/ms-sensor-panel.ui:28 src/ui/ms-window.ui:278
+msgid "Sensors"
+msgstr "Sensori"
+
+#: src/ui/ms-sensor-panel.ui:32
+msgid "Sensor Readings"
+msgstr "Sensoru rādījumi"
+
+#: src/ui/ms-sensor-panel.ui:40
+msgid "Proximity"
+msgstr "Tuvums"
+
+#: src/ui/ms-sensor-panel.ui:49
+msgid "Light"
+msgstr "Gaisma"
+
+#: src/ui/ms-sensor-panel.ui:58
+msgid "Orientation"
+msgstr "Orientācija"
+
+#: src/ui/ms-sensor-panel.ui:69 src/ui/ms-window.ui:286
+msgid "High Contrast"
+msgstr "Augsts kontrasts"
+
+#: src/ui/ms-sensor-panel.ui:72
+msgid "Automatic High Contrast"
+msgstr "Automātisks augsts kontrasts"
+
+#: src/ui/ms-sensor-panel.ui:73
+msgid "Controlled by the Ambient Light Sensor"
+msgstr "Vada apkārtējās gaismas sensors"
+
+#: src/ui/ms-sensor-panel.ui:84
+msgid "Light intensity threshold"
+msgstr "Gaismas intensitātes slieksnis"
+
+#: src/ui/ms-sensor-panel.ui:85
+msgid "Theme will switch to high contrast above the threshold"
+msgstr "Virs sliekšņa motīvs pārslēgsies uz augstu kontrastu"
+
+#: src/ui/ms-sound-row.ui:33
+msgid "Toggle Play"
+msgstr "Pārslēgt atskaņošanu"
+
+#: src/ui/ms-sound-row.ui:54
+msgid "Sound files (ogg)"
+msgstr "Skaņas datnes (ogg)"
+
+#: src/ui/ms-topbar-panel.ui:12
+msgid "UI Elements"
+msgstr "Saskarnes elementi"
+
+#: src/ui/ms-topbar-panel.ui:16
+msgid "Show battery percentage"
+msgstr "Rādīt baterijas procentus"
+
+#: src/ui/ms-topbar-panel.ui:17
+msgid "Show exact charge level in the top bar"
+msgstr "Rādīt precīzu uzlādes līmeni augšējā joslā"
+
+#: src/ui/ms-topbar-panel.ui:23
+msgid "Avoid notches"
+msgstr "Izvairīties no izgriezumiem"
+
+#: src/ui/ms-topbar-panel.ui:24
+msgid "Don't place UI elements beneath notches and display cutouts"
+msgstr "Neizvietot saskarnes elementus zem ekrāna izgriezumiem"
+
+#: src/ui/ms-topbar-panel.ui:34 src/ui/ms-window.ui:119
+msgid "Quick Settings"
+msgstr "Ātrie iestatījumi"
+
+#: src/ui/ms-topbar-panel.ui:35
+msgid "Organize your additional Quick Settings"
+msgstr "Kārtojiet savus papildu ātros iestatījumus"
+
+#: src/ui/ms-topbar-panel.ui:49
+msgid "Status Icons"
+msgstr "Statusa ikonas"
+
+#: src/ui/ms-topbar-panel.ui:50
+msgid "Enable additional status icons in the top bar"
+msgstr "Iespējot papildu statusa ikonas augšējā joslā"
+
+#: src/ui/ms-updates-panel.ui:36 src/ui/ms-window.ui:362
+msgid "OS Updates"
+msgstr "OS atjauninājumi"
+
+#: src/ui/ms-updates-panel.ui:43
+msgid "OS updates require a system restart"
+msgstr "Pēc OS atjaunināšanas sistēma jāpārstartē"
+
+#: src/ui/ms-updates-panel.ui:44
+msgid "Restart"
+msgstr "Pārstartēt"
+
+#: src/ui/ms-updates-panel.ui:65
+msgid "Looking for updates…"
+msgstr "Meklē atjauninājumus…"
+
+#: src/ui/ms-updates-panel.ui:76
+msgid "Everything up to date"
+msgstr "Viss ir atjaunināts"
+
+#: src/ui/ms-updates-panel.ui:77
+msgid "There are no OS updates available"
+msgstr "Nav pieejamu OS atjauninājumu"
+
+#: src/ui/ms-updates-panel.ui:88
+msgid "Updates available"
+msgstr "Ir pieejami atjauninājumi"
+
+#: src/ui/ms-updates-panel.ui:89
+msgid "There are OS updates available"
+msgstr "Ir pieejami OS atjauninājumi"
+
+#: src/ui/ms-updates-panel.ui:110
+msgid "Fetching OS update…"
+msgstr "Lejupielādē OS atjauninājumu…"
+
+#: src/ui/ms-updates-panel.ui:153
+msgid "Installing OS update…"
+msgstr "Instalē OS atjauninājumu…"
+
+#: src/ui/ms-updates-panel.ui:199
+msgid "OS Features"
+msgstr "OS iespējas"
+
+#. translators: This is an OS feature. E.g. "development tools" or "Waydroid"
+#: src/ui/ms-updates-panel.ui:209
+msgid "Features become available after the next OS update"
+msgstr "Iespējas kļūst pieejamas pēc nākamās OS atjaunināšanas"
+
+#: src/ui/ms-welcome-panel.ui:8
+msgid "Welcome to Mobile Settings"
+msgstr "Laipni lūdzam mobilajos iestatījumos"
+
+#: src/ui/ms-welcome-panel.ui:9
+msgid "Tweak advanced mobile settings"
+msgstr "Pielāgojiet papildu mobilos iestatījumus"
+
+#. Translators: this is a verb.
+#: src/ui/ms-window.ui:32
+msgid "Search"
+msgstr "Meklēt"
+
+#. Translators: Placeholder text for the search bar input
+#: src/ui/ms-window.ui:50
+msgid "Search settings"
+msgstr "Meklēt iestatījumus"
+
+#: src/ui/ms-window.ui:100
+msgid "Welcome"
+msgstr "Laipni lūdzam"
+
+#: src/ui/ms-window.ui:111
+msgid "Top Bar"
+msgstr "Augšējā josla"
+
+#: src/ui/ms-window.ui:120
+msgid "Notches"
+msgstr "Izgriezumi"
+
+#: src/ui/ms-window.ui:131
+msgid "Overview"
+msgstr "Pārskats"
+
+#: src/ui/ms-window.ui:140
+msgid "Filter"
+msgstr "Filtrs"
+
+#: src/ui/ms-window.ui:141 src/ui/ms-window.ui:203
+msgid "Wallpaper"
+msgstr "Fona attēls"
+
+#: src/ui/ms-window.ui:152 src/ui/ms-window.ui:160
+msgid "Feedback"
+msgstr "Atgriezeniskā saite"
+
+#: src/ui/ms-window.ui:162
+msgid "Wakeup"
+msgstr "Pamodināšana"
+
+#: src/ui/ms-window.ui:163
+msgid "Vibra"
+msgstr "Vibrācija"
+
+#: src/ui/ms-window.ui:164
+msgid "Haptic"
+msgstr "Vibrēšana"
+
+#: src/ui/ms-window.ui:165
+msgid "LED"
+msgstr "LED"
+
+#: src/ui/ms-window.ui:176
+msgid "Compositor"
+msgstr "Kompozitors"
+
+#: src/ui/ms-window.ui:195
+msgid "Lockscreen"
+msgstr "Slēgšanas ekrāns"
+
+#: src/ui/ms-window.ui:204
+msgid "Shuffle"
+msgstr "Sajaukt"
+
+#: src/ui/ms-window.ui:206
+msgid "Password"
+msgstr "Parole"
+
+#: src/ui/ms-window.ui:217
+msgid "Convergence"
+msgstr "Konverģence"
+
+#: src/ui/ms-window.ui:235
+msgid "On Screen Keyboard"
+msgstr "Ekrāna tastatūra"
+
+#: src/ui/ms-window.ui:243
+msgid "Keyboard"
+msgstr "Tastatūra"
+
+#: src/ui/ms-window.ui:244
+msgid "Unfold"
+msgstr "Atvērt"
+
+#: src/ui/ms-window.ui:245
+msgid "OSK"
+msgstr "Ekrāna tastatūra"
+
+#: src/ui/ms-window.ui:246
+msgid "Word Completion"
+msgstr "Vārdu pabeigšana"
+
+#: src/ui/ms-window.ui:257
+msgid "Emergency Alerts"
+msgstr "Ārkārtas brīdinājumi"
+
+#: src/ui/ms-window.ui:265 src/ui/ms-window.ui:305
+msgid "Emergency"
+msgstr "Ārkārtas situācija"
+
+#: src/ui/ms-window.ui:266
+msgid "Cell Broadcast"
+msgstr "Šūnu apraide"
+
+#: src/ui/ms-window.ui:267
+msgid "Danger"
+msgstr "Bīstami"
+
+#: src/ui/ms-window.ui:297
+msgid "Experimental features"
+msgstr "Eksperimentālās iespējas"
+
+#: src/ui/ms-window.ui:306
+msgid "Suspend"
+msgstr "Iesnaudināt"
+
+#: src/ui/ms-window.ui:307
+msgid "Experimental"
+msgstr "Eksperimentāls"
+
+#: src/ui/ms-window.ui:327
+msgid "Locale"
+msgstr "Lokāle"
+
+#: src/ui/ms-window.ui:338
+msgid "Sound"
+msgstr "Skaņa"
+
+#: src/ui/ms-window.ui:347
+msgid "sound"
+msgstr "skaņa"
+
+#: src/ui/ms-window.ui:348
+msgid "audio"
+msgstr "audio"
+
+#: src/ui/ms-window.ui:349
+msgid "speaker"
+msgstr "skaļrunis"
+
+#: src/ui/ms-window.ui:350
+msgid "microphone"
+msgstr "mikrofons"
+
+#: src/ui/ms-window.ui:371
+msgid "Updates"
+msgstr "Atjauninājumi"
+
+#: src/ui/ms-window.ui:383 src/ui/ms-window.ui:391
+msgid "About"
+msgstr "Par"
+
+#: src/ui/ms-window.ui:402
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: src/ui/ms-window.ui:406
+msgid "Connectivity"
+msgstr "Savienojamība"
+
+#: src/ui/ms-window.ui:413
+msgid "wifi"
+msgstr "wifi"
+
+#: src/ui/ms-window.ui:414
+msgid "wlan"
+msgstr "wlan"
+
+#. translators: network is used a a search keyword here
+#: src/ui/ms-window.ui:415 src/ui/ms-window.ui:437
+msgid "network"
+msgstr "tīkls"
+
+#: src/ui/ms-window.ui:427
+msgid "Network"
+msgstr "Tīkls"
+
+#. translators: vpn is used a a search keyword here
+#: src/ui/ms-window.ui:439
+msgid "vpn"
+msgstr "vpn"
+
+#. translators: this is a network proxy
+#: src/ui/ms-window.ui:441
+msgid "proxy"
+msgstr "starpniekserveris"
+
+#: src/ui/ms-window.ui:453
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: src/ui/ms-window.ui:462
+msgid "bluetooth"
+msgstr "bluetooth"
+
+#: src/ui/ms-window.ui:474
+msgid "Cellular"
+msgstr "Mobilais tīkls"
+
+#: src/ui/ms-window.ui:483
+msgid "wwan"
+msgstr "wwan"
+
+#: src/ui/ms-window.ui:484
+msgid "modem"
+msgstr "modems"
+
+#: src/ui/ms-window.ui:485
+msgid "gesm"
+msgstr "gsm"
+
+#: src/ui/ms-window.ui:486
+msgid "lte"
+msgstr "lte"
+
+#: src/ui/ms-window.ui:498
+msgid "Online Accounts"
+msgstr "Tiešsaistes konti"
+
+#: src/ui/ms-window.ui:507
+msgid "account"
+msgstr "konts"
+
+#: src/ui/ms-window.ui:508
+msgid "email"
+msgstr "e-pasts"
+
+#: src/ui/ms-window.ui:533
+msgid "_Show Configurable Tweaks"
+msgstr "Rādīt _konfigurējamus pielāgojumus"
+
+#: src/ui/ms-window.ui:540
+msgid "_Keyboard Shortcuts"
+msgstr "_Tastatūras saīsnes"
+
+#: src/ui/ms-window.ui:544
+msgid "_About Mobile Settings"
+msgstr "_Par mobilajiem iestatījumiem"
+
+#: src/ui/shortcuts-dialog.ui:6
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Vispārīgi"
+
+#: src/ui/shortcuts-dialog.ui:9
+msgctxt "shortcut window"
+msgid "Show Shortcuts"
+msgstr "Rādīt saīsnes"
+
+#: src/ui/shortcuts-dialog.ui:15
+msgctxt "shortcut window"
+msgid "Search"
+msgstr "Meklēt"
+
+#: src/ui/shortcuts-dialog.ui:21
+msgctxt "shortcut window"
+msgid "Quit"
+msgstr "Iziet"
