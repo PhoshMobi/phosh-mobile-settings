@@ -479,6 +479,54 @@ ms_systemd_sysupdate_cancel_fetch_update (MsOsUpdater        *updater,
 
 
 static void
+on_updatectl_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
+{
+  GSubprocess *updatectl = G_SUBPROCESS (source_object);
+  g_autoptr (GTask) task = G_TASK (user_data);
+  g_autofree char *stderr_buf = NULL;
+  g_autoptr (GError) err = NULL;
+
+  if (!g_subprocess_communicate_utf8_finish (updatectl, res, NULL, &stderr_buf, &err)) {
+    g_task_return_error (task, g_steal_pointer (&err));
+    return;
+  }
+
+  if (!g_subprocess_get_successful (updatectl)) {
+    g_task_return_new_error (task, G_IO_ERROR, G_IO_ERROR_FAILED, "%s",
+                             stderr_buf ? g_strstrip (stderr_buf) : "updatectl failed");
+    return;
+  }
+
+  g_task_return_boolean (task, TRUE);
+}
+
+
+static void
+run_updatectl (GTask *task, const char * const *argv)
+{
+  g_autoptr (GSubprocess) updatectl = NULL;
+  g_autoptr (GError) err = NULL;
+
+  /* This triggers an ugly polkit prompt atm */
+  updatectl = g_subprocess_newv (argv,
+                                 G_SUBPROCESS_FLAGS_STDIN_PIPE |
+                                 G_SUBPROCESS_FLAGS_STDOUT_SILENCE |
+                                 G_SUBPROCESS_FLAGS_STDERR_PIPE,
+                                 &err);
+  if (updatectl == NULL) {
+    g_task_return_error (task, g_steal_pointer (&err));
+    return;
+  }
+
+  g_subprocess_communicate_utf8_async (updatectl,
+                                       NULL,
+                                       g_task_get_cancellable (task),
+                                       on_updatectl_ready,
+                                       g_object_ref (task));
+}
+
+
+static void
 on_target_acquire_update_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
   g_autofree char *new_version = NULL;
@@ -650,29 +698,6 @@ ms_systemd_sysupdate_list_features (MsOsUpdater        *updater,
 
 
 static void
-on_updatectl_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
-{
-  GSubprocess *updatectl = G_SUBPROCESS (source_object);
-  g_autoptr (GTask) task = G_TASK (user_data);
-  g_autofree char *stderr_buf = NULL;
-  g_autoptr (GError) err = NULL;
-
-  if (!g_subprocess_communicate_utf8_finish (updatectl, res, NULL, &stderr_buf, &err)) {
-    g_task_return_error (task, g_steal_pointer (&err));
-    return;
-  }
-
-  if (!g_subprocess_get_successful (updatectl)) {
-    g_task_return_new_error (task, G_IO_ERROR, G_IO_ERROR_FAILED, "%s",
-                             stderr_buf ? g_strstrip (stderr_buf) : "updatectl failed");
-    return;
-  }
-
-  g_task_return_boolean (task, TRUE);
-}
-
-
-static void
 ms_systemd_sysupdate_set_feature_enabled (MsOsUpdater        *updater,
                                           const char         *name,
                                           gboolean            enabled,
@@ -681,33 +706,14 @@ ms_systemd_sysupdate_set_feature_enabled (MsOsUpdater        *updater,
                                           gpointer            user_data)
 {
   MsSystemdSysupdate *self = MS_SYSTEMD_SYSUPDATE (updater);
-  g_autoptr (GSubprocess) updatectl = NULL;
+  const char *argv[] = { "updatectl", enabled ? "enable" : "disable", name, NULL };
   g_autoptr (GTask) task = NULL;
-  g_autoptr (GError) err = NULL;
 
   task = g_task_new (self, cancel, callback, user_data);
   g_task_set_source_tag (task, ms_systemd_sysupdate_set_feature_enabled);
 
   /* TODO: Use sysupdate's varlink API once available. */
-  /* This triggers an ugly polkit prompt atm */
-  updatectl = g_subprocess_new (G_SUBPROCESS_FLAGS_STDIN_PIPE |
-                                G_SUBPROCESS_FLAGS_STDOUT_SILENCE |
-                                G_SUBPROCESS_FLAGS_STDERR_PIPE,
-                                &err,
-                                "updatectl",
-                                enabled ? "enable" : "disable",
-                                name,
-                                NULL);
-  if (updatectl == NULL) {
-    g_task_return_error (task, g_steal_pointer (&err));
-    return;
-  }
-
-  g_subprocess_communicate_utf8_async (updatectl,
-                                       NULL,
-                                       cancel,
-                                       on_updatectl_ready,
-                                       g_steal_pointer (&task));
+  run_updatectl (task, argv);
 }
 
 
