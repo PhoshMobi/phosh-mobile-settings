@@ -380,6 +380,8 @@ ms_systemd_sysupdate_install_update (MsOsUpdater        *updater,
   g_task_set_source_tag (task, ms_systemd_sysupdate_install_update);
   version->task = g_steal_pointer (&task);
 
+  /* Job ids start over when sysupdated restarts so don't match against old jobs */
+  g_hash_table_remove_all (self->finished_jobs);
   ms_dbus_sysupdate_target_call_install (version->target->target,
                                          new_version,
                                          0,
@@ -538,6 +540,8 @@ ms_systemd_sysupdate_fetch_update (MsOsUpdater        *updater,
   g_task_set_source_tag (task, ms_systemd_sysupdate_install_update);
   version->task = g_steal_pointer (&task);
 
+  /* Job ids start over when sysupdated restarts so don't match against old jobs */
+  g_hash_table_remove_all (self->finished_jobs);
   ms_dbus_sysupdate_target_call_acquire (version->target->target,
                                          new_version,
                                          0,
