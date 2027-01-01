@@ -1,6 +1,6 @@
 include:
  - project: 'World/Phosh/meta-phosh'
-   ref: '561d49ceb84e6f585e60f05e59e2c7e180d007f5'
+   ref: 'b3b3c7e26d27a982105e4b7077abb079879facfb'
    file: '/ci/phosh-common-jobs.yml'
  - project: 'Infrastructure/freedesktop-ci-templates'
    ref: 'd03cddbcff35f26861429fc816c00323f48e99af'
