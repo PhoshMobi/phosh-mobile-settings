@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
- * Author: Stefan Hansson <newbyte@postmarketos.org>
+ * Author: Stefan Hansson <newbyte@nura.eco>
  */
 #pragma once
 
