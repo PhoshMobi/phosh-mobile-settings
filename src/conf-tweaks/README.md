@@ -13,7 +13,7 @@ settings applications implementing them. As such, they have not been implemented
 
 If you see any justification for re-adding these features, patches are welcome!
 
- [1]: https://gitlab.postmarketos.org/postmarketOS/postmarketos-tweaks
+ [1]: https://gitlab.nura.eco/nura/postmarketos-tweaks
 
 ## Backends
 

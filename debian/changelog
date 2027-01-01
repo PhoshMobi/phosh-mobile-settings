@@ -1638,7 +1638,7 @@ phosh-mobile-settings (0.49~rc1) experimental; urgency=medium
     to not fail the entire test check over this.
   * pmos-tweaks: Add initial UI code parts.
     Based on the original postmarketOS Tweaks:
-    https://gitlab.postmarketos.org/postmarketOS/postmarketos-tweaks
+    https://gitlab.nura.eco/nura/postmarketos-tweaks
     Split off from:
     https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/merge_requests/193
   * tests: Add tests for tweaks widget construction and utilities
