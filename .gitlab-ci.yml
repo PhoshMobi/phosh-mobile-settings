@@ -226,6 +226,7 @@ check-markdown:
   stage: style-checks
   variables:
     PHOSH_MARKDOWN_PATHS: "*.md src/conf-tweaks/*.md"
+    PHOSH_MARKDOWN_OPTS: "-s .mdl.rb"
   extends: .phosh-check-markdown
 
 package-deb-debian-forky:
